@@ -1,0 +1,61 @@
+slug: price-slider
+title: "Price Slider: Hartwell Home & Garden"
+company: Hartwell Home & Garden (fictional DIY and garden retailer, synthetic data)
+layer: diy-retail-pricing
+summary: >-
+  A pricing analyst at a DIY and garden retailer picks a product, drags one price slider and sees
+  weekly units, revenue, profit and the stock-out day move on a demand curve learned from 52 weeks
+  of sales. The profit-maximising price is marked, guardrails (minimum margin, largest move) are
+  checked as the slider moves, and Send for approval runs a mocked propose, approve, go live and
+  undo trail. Every number, including the price grid and the best price, comes from the layer.
+industry: retail
+function: planning
+persona: Pricing analyst at a DIY and garden retailer; Head of Trading approves
+archetype: workbench
+look: >-
+  light; pale grey-blue page with a slow WebGL shader of iso-revenue curves (paused under
+  prefers-reduced-motion); dark ink (#12263A) header with pill tabs, an "As: Analyst / Approver"
+  select, Undo, "Where numbers come from" and Export to Excel; a product rail sorted by profit
+  upside on the left; a big orange (#F2701D) new price with the slider, green (#0F8F6F) for gains
+  and red (#C8402F) for losses; white KPI cards with native area sparklines; Inter and Sora
+tabs:
+  - Pricing board — what happens if I change this product's price? The product rail, today's price against the new one, the slider with today and the profit-maximising price marked, 8-week profit change, last 4 weeks against the 4 before, units, revenue, profit and stock-out day at the new price, the demand and profit curves with the chosen points coloured, an 8-week forecast at today's price against the new one, 52 weeks of sales split by promotion, and the guardrails
+  - Range — where are the biggest pricing prizes? The six largest upsides, range KPIs, profit available at best prices, and every product with price, best price, margin, elasticity, stock-out day and sales and profit trend columns
+  - Approvals — what is waiting for a decision? Every proposal with its stage (proposed, approved, live), its trail and the actions the current role may take
+patterns:
+  - kpi-sparkline-comparison
+  - table-sparklines
+  - role-switcher
+  - xlsx-export
+charts: [kpi, sparkline, area, bar, stacked-bar, line, table, table-sparklines]
+interactions: [tabs, range-slider, role-switcher, approve-decline, compare]
+workflows: [maker-checker-approval]
+writeback: false
+exports: [xlsx]
+objects: 13  # Pricing board: 2 curves, the 8-week forecast, the sales history, 4 outcome sparklines and 3 last-4-weeks sparklines, plus the tiles' governed numbers; the Range table carries 2 sparkline columns
+start_here:
+  - project/src/board.ts — the pricing board: the product rail, the slider, the outcome tiles, the guardrails and every chart that follows the slider
+  - project/src/data.ts — every governed query the app makes: products, the 41-point price grid for one product, its last 4 weeks, the range totals
+  - project/src/charts.ts — the chart factory: a spec compiled to a native object, themed, mounted in a queue, and updated in place with new filters
+  - project/src/approvals.ts and project/src/store.ts — the mocked propose, approve, go live and undo workflow, kept in localStorage
+capabilities:
+  - what-if — project/src/board.ts:321
+  - simulated-workflow — project/src/approvals.ts:26
+  - role-switcher — project/src/app.ts:57
+  - excel-export — project/src/xlsx.ts:142
+stealable:
+  - "A what-if with no browser maths: the layer holds a 41-point price grid per product (units, revenue, profit, margin, stock-out day and their changes on today), so the slider only picks a row of governed numbers — project/src/data.ts:83"
+  - "Charts that follow a slider without remounting: each chart keeps a filters callback and an optional patch, and the board pushes new filters to every live chart 170 ms after the slider settles — project/src/board.ts:214"
+  - "Colouring today, the chosen price and the best price on a demand curve with per-value colours, recomputed on every move — project/src/board.ts:184"
+  - "Guardrails as plain inputs beside governed numbers: margin and move limits are checked against the grid row, and a breach sends the change as an exception with the reason — project/src/board.ts:145"
+  - "An undo stack of snapshots taken before each price change or workflow step — project/src/store.ts:48"
+  - "\"Where numbers come from\": a dialog that names the layer measures behind each part of the screen and what is still worked out in the browser — project/src/app.ts:19"
+caveats:
+  - "Built from one prompt as a demo, not to the playbook's standard: the layer has three dimensions and no stored business questions; charts are built from raw fields and measures."
+  - "Synthetic data: 30 invented products, 52 weeks of sales, and a price grid and 8-week forecast materialised from a fitted elasticity curve. The generator and loader are not included."
+  - "Nothing is written back. Proposals, the trail, live prices and the undo stack live in localStorage (key price-slider-v1, src/store.ts:35); going live is a mock write-back to a pricing system."
+  - "The approver and analyst are role labels only; anyone can switch role with the As: select."
+  - "The header of charts.ts still calls the app \"Time Machine\" and mentions a replay scrubber; it was copied from another app."
+  - "The live demo shows two invented people's names in the approval trail; this copy shows the role names instead."
+  - "Moved from @astrato/* 0.2–0.6 to @astrato-io/app-runtime 0.8, @astrato-io/sdk 0.7 and @astrato-io/visualizations 0.8 by renaming the imports; it builds and was screenshotted against the live layer, but no kit smoke test was run."
+  - "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."

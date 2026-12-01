@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dispatch Board — Astrato App</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23274c77'/%3E%3Ccircle cx='11' cy='20' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='22' cy='11' r='3.5' fill='%23e5484d'/%3E%3Cpath d='M11 20c0-6 11-3 11-9' stroke='%231f9d8a' stroke-width='2.4' fill='none'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas id="shader" aria-hidden="true"></canvas>
+    <div id="root" class="shell"></div>
+    <div class="fault" id="fault" hidden>
+      <h2>This app could not start</h2>
+      <pre id="fault-text"></pre>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

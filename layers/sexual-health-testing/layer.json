@@ -1,0 +1,700 @@
+{
+  "fileVersion": 3,
+  "name": "Sexual Health Testing",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Areas": {
+      "fields": {
+        "Region": {
+          "source": "REGION",
+          "dataType": "string"
+        },
+        "Area ID": {
+          "source": "AREA_ID",
+          "dataType": "int"
+        },
+        "Area Name": {
+          "source": "AREA_NAME",
+          "dataType": "string"
+        },
+        "Population": {
+          "source": "POPULATION",
+          "dataType": "int"
+        },
+        "Urban Rural": {
+          "source": "URBAN_RURAL",
+          "dataType": "string"
+        },
+        "Clinic Count": {
+          "source": "CLINIC_COUNT",
+          "dataType": "int"
+        },
+        "Commissioner": {
+          "source": "COMMISSIONER",
+          "dataType": "string"
+        },
+        "Clinics Per 100K": {
+          "source": "CLINICS_PER_100K",
+          "dataType": "float"
+        },
+        "Deprivation Decile": {
+          "source": "DEPRIVATION_DECILE",
+          "dataType": "int"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "TEST_AREAS",
+        "schema": "SEXUAL_HEALTH",
+        "database": "DEMO_DATA"
+      },
+      "description": "Local authority areas with population, deprivation and clinic counts"
+    },
+    "Customers": {
+      "fields": {
+        "Age": {
+          "source": "AGE",
+          "dataType": "int"
+        },
+        "Gender": {
+          "source": "GENDER",
+          "dataType": "string"
+        },
+        "Area ID": {
+          "source": "AREA_ID",
+          "dataType": "int"
+        },
+        "Age Band": {
+          "source": "AGE_BAND",
+          "dataType": "string"
+        },
+        "Ethnicity": {
+          "source": "ETHNICITY",
+          "dataType": "string"
+        },
+        "Sexuality": {
+          "source": "SEXUALITY",
+          "dataType": "string"
+        },
+        "Customer ID": {
+          "source": "CUSTOMER_ID",
+          "dataType": "int"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "TEST_CUSTOMERS",
+        "schema": "SEXUAL_HEALTH",
+        "database": "DEMO_DATA"
+      },
+      "description": "One row per customer"
+    },
+    "Kits": {
+      "fields": {
+        "Lab": {
+          "source": "LAB",
+          "dataType": "string"
+        },
+        "Brand": {
+          "source": "BRAND",
+          "dataType": "string"
+        },
+        "Kit ID": {
+          "source": "KIT_ID",
+          "dataType": "int"
+        },
+        "Reason": {
+          "source": "REASON",
+          "dataType": "string"
+        },
+        "Area ID": {
+          "source": "AREA_ID",
+          "dataType": "int"
+        },
+        "Channel": {
+          "source": "CHANNEL",
+          "dataType": "string"
+        },
+        "Reactive": {
+          "source": "REACTIVE",
+          "dataType": "boolean"
+        },
+        "Returned": {
+          "source": "RETURNED",
+          "dataType": "boolean"
+        },
+        "Test Type": {
+          "source": "TEST_TYPE",
+          "dataType": "string"
+        },
+        "Order Date": {
+          "source": "ORDER_DATE",
+          "dataType": "date"
+        },
+        "Customer ID": {
+          "source": "CUSTOMER_ID",
+          "dataType": "int"
+        },
+        "Result Date": {
+          "source": "RESULT_DATE",
+          "dataType": "date"
+        },
+        "Returned Date": {
+          "source": "RETURNED_DATE",
+          "dataType": "date"
+        },
+        "Sample Status": {
+          "source": "SAMPLE_STATUS",
+          "dataType": "string"
+        },
+        "Clinic Offered": {
+          "source": "CLINIC_OFFERED",
+          "dataType": "boolean"
+        },
+        "Days To Return": {
+          "source": "DAYS_TO_RETURN",
+          "dataType": "int"
+        },
+        "Dispatched Date": {
+          "source": "DISPATCHED_DATE",
+          "dataType": "date"
+        },
+        "Turnaround Days": {
+          "source": "TURNAROUND_DAYS",
+          "dataType": "int"
+        },
+        "Rejection Reason": {
+          "source": "REJECTION_REASON",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "TEST_KITS",
+        "schema": "SEXUAL_HEALTH",
+        "database": "DEMO_DATA"
+      },
+      "description": "One row per testing kit ordered"
+    }
+  },
+  "joins": [
+    {
+      "views": [
+        "Kits",
+        "Areas"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Kits",
+                "field": "Area ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Areas",
+                "field": "Area ID"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Kits",
+        "Customers"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Kits",
+                "field": "Customer ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Customers",
+                "field": "Customer ID"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    }
+  ],
+  "dimensions": {
+    "Order Month": {
+      "kind": "field",
+      "reference": {
+        "view": "Kits",
+        "field": "Order Date"
+      },
+      "dateLevel": "month",
+      "format": {
+        "pattern": "mmm yy"
+      },
+      "resultType": "date",
+      "description": "Month the kit was ordered"
+    }
+  },
+  "measures": {
+    "Avg Days To Return": {
+      "description": "Average days between dispatch and the sample coming back",
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Days To Return"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0.0"
+      }
+    },
+    "Avg Turnaround Days": {
+      "description": "Average days from sample return to result",
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Turnaround Days"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0.0"
+      }
+    },
+    "Clinic Referral Rate": {
+      "description": "Share of reactive results where the person was offered a clinic appointment",
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Kits",
+                  "field": "Clinic Offered"
+                }
+              },
+              {
+                "value": true,
+                "dataType": "boolean"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Kits",
+                  "field": "Reactive"
+                }
+              },
+              {
+                "value": true,
+                "dataType": "boolean"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "##0.0%"
+      }
+    },
+    "Kits Ordered": {
+      "description": "Number of testing kits ordered",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Kits Per 1000 People": {
+      "description": "Kits ordered per 1,000 residents of the area, to compare access between areas",
+      "resultType": "float",
+      "expression": "{m1} / {m2} * 1000",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ]
+      },
+      "m2": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Areas",
+              "field": "Population"
+            }
+          }
+        ],
+        "allowFanOut": true,
+        "reduceToRelationDimensionality": true
+      },
+      "format": {
+        "pattern": "#,##0.0"
+      }
+    },
+    "Positivity Rate": {
+      "description": "Share of valid results that were reactive",
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Kits",
+                  "field": "Reactive"
+                }
+              },
+              {
+                "value": true,
+                "dataType": "boolean"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Kits",
+                  "field": "Sample Status"
+                }
+              },
+              {
+                "value": "Valid",
+                "dataType": "string"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "##0.0%"
+      }
+    },
+    "Rejection Rate": {
+      "description": "Share of returned samples the lab rejected as unusable",
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Kits",
+                  "field": "Sample Status"
+                }
+              },
+              {
+                "value": "Rejected",
+                "dataType": "string"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Kits",
+                  "field": "Returned"
+                }
+              },
+              {
+                "value": true,
+                "dataType": "boolean"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "##0.0%"
+      }
+    },
+    "Return Rate": {
+      "description": "Share of ordered kits that were posted back",
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Kits",
+                  "field": "Returned"
+                }
+              },
+              {
+                "value": true,
+                "dataType": "boolean"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "##0.0%"
+      }
+    },
+    "Samples Rejected": {
+      "description": "Returned samples the lab rejected as unusable",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Kits",
+              "field": "Kit ID"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Kits",
+                  "field": "Sample Status"
+                }
+              },
+              {
+                "value": "Rejected",
+                "dataType": "string"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    }
+  },
+  "udfs": {},
+  "businessQuestions": {},
+  "layout": {}
+}

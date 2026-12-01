@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Northwind Billing — Subscription revenue</title>
+  </head>
+  <body>
+    <div class="splash" id="splash">
+      <div class="splash-mark" aria-hidden="true"></div>
+      <p class="splash-title">Northwind Billing</p>
+      <p id="splash-status">Connecting to Astrato…</p>
+    </div>
+    <canvas id="shader" aria-hidden="true"></canvas>
+    <div id="root"></div>
+    <div class="fault" id="fault" hidden>
+      <h2>This app could not start</h2>
+      <pre id="fault-text"></pre>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

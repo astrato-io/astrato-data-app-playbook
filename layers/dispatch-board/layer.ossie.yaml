@@ -1,0 +1,785 @@
+# Apache Ossie projection of "Dispatch Board", written from the layer's MCP read tools and the measure definitions
+# in the script that created them. Each metric is SQL over the source columns of its one view.
+version: 0.1.1
+name: Dispatch Board
+datasets:
+  - name: Driver History
+    source: '"YOUR_SCHEMA"."DRIVER_HISTORY_FLAT"'
+    description: 'One row per driver per day for the 14 days before the board day: jobs, on-time rate and overtime hours, for the driver sparklines.'
+    fields:
+      - name: Day
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAY"'
+      - name: Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOBS"'
+      - name: Day Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAY_LABEL"'
+      - name: Driver ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DRIVER_ID"'
+      - name: Driver Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DRIVER_NAME"'
+      - name: On Time Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ON_TIME_PCT"'
+      - name: Overtime Hours
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OVERTIME_HOURS"'
+  - name: Grid
+    source: '"YOUR_SCHEMA"."GRID_FLAT"'
+    description: 'One row per job and candidate driver in each scenario: what the whole day looks like if that one job moves from its baseline driver to the candidate (ETA, lateness, plan totals and the change against the baseline).'
+    fields:
+      - name: Skill
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SKILL"'
+      - name: Job ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOB_ID"'
+      - name: Is Best
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_BEST"'
+      - name: To Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TO_NAME"'
+      - name: Cand Key
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CAND_KEY"'
+      - name: From Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FROM_NAME"'
+      - name: Job Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOB_LABEL"'
+      - name: Plan Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PLAN_JOBS"'
+      - name: To Driver
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TO_DRIVER"'
+      - name: From Driver
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FROM_DRIVER"'
+      - name: Job Is Late
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOB_IS_LATE"'
+      - name: Rank In Job
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RANK_IN_JOB"'
+      - name: Scenario ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCENARIO_ID"'
+      - name: Eta After Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ETA_AFTER_MIN"'
+      - name: Eta Before Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ETA_BEFORE_MIN"'
+      - name: Late After Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LATE_AFTER_MIN"'
+      - name: Plan Late Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PLAN_LATE_JOBS"'
+      - name: Delta Drive Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELTA_DRIVE_MIN"'
+      - name: Delta Late Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELTA_LATE_JOBS"'
+      - name: Eta After Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ETA_AFTER_LABEL"'
+      - name: Late Before Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LATE_BEFORE_MIN"'
+      - name: Source Route Key
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SOURCE_ROUTE_KEY"'
+      - name: Target Route Key
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TARGET_ROUTE_KEY"'
+      - name: Plan On Time Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PLAN_ON_TIME_JOBS"'
+      - name: Plan Overtime Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PLAN_OVERTIME_MIN"'
+      - name: Delta On Time Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELTA_ON_TIME_JOBS"'
+      - name: Delta Overtime Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELTA_OVERTIME_MIN"'
+      - name: Plan Overtime Cost
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PLAN_OVERTIME_COST"'
+      - name: Delta Overtime Cost
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELTA_OVERTIME_COST"'
+  - name: History
+    source: '"YOUR_SCHEMA"."HISTORY_FLAT"'
+    description: 'One row per day for the 14 days before the board day: fleet jobs, late jobs, on-time rate and overtime, for the KPI sparklines.'
+    fields:
+      - name: Day
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAY"'
+      - name: Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOBS"'
+      - name: Day Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAY_LABEL"'
+      - name: Late Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LATE_JOBS"'
+      - name: On Time Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ON_TIME_PCT"'
+      - name: Overtime Cost
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OVERTIME_COST"'
+      - name: Overtime Hours
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OVERTIME_HOURS"'
+  - name: Routes
+    source: '"YOUR_SCHEMA"."ROUTES_FLAT"'
+    description: 'One row per driver route version: a driver''s whole day in a scenario if they hand over up to three jobs (Rem Job), take on one (Add Job), or swap one for one. Plan totals are additive across drivers, so any plan is the sum over its twelve route keys.'
+    fields:
+      - name: Home
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOME"'
+      - name: Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOBS"'
+      - name: Skills
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SKILLS"'
+      - name: Status
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATUS"'
+      - name: Add Job
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ADD_JOB"'
+      - name: Is Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_BASE"'
+      - name: Rem Job
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REM_JOB"'
+      - name: Van Lat
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"VAN_LAT"'
+      - name: Van Lon
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"VAN_LON"'
+      - name: Scenario
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCENARIO"'
+      - name: Drive Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DRIVE_MIN"'
+      - name: Driver ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DRIVER_ID"'
+      - name: Late Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LATE_JOBS"'
+      - name: Route Key
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROUTE_KEY"'
+      - name: Van State
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"VAN_STATE"'
+      - name: Finish Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FINISH_MIN"'
+      - name: Load Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LOAD_UNITS"'
+      - name: Driver Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DRIVER_NAME"'
+      - name: Scenario ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCENARIO_ID"'
+      - name: At Risk Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AT_RISK_JOBS"'
+      - name: Finish Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FINISH_LABEL"'
+      - name: On Time Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ON_TIME_JOBS"'
+      - name: Overtime Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OVERTIME_MIN"'
+      - name: Overtime Cost
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OVERTIME_COST"'
+      - name: Van Now Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"VAN_NOW_LABEL"'
+      - name: Capacity Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CAPACITY_UNITS"'
+      - name: Late Min Total
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LATE_MIN_TOTAL"'
+      - name: Yday Late Jobs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YDAY_LATE_JOBS"'
+      - name: Yday On Time Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YDAY_ON_TIME_PCT"'
+      - name: Yday Overtime Cost
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YDAY_OVERTIME_COST"'
+      - name: Yday Overtime Hours
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YDAY_OVERTIME_HOURS"'
+  - name: Stops
+    source: '"YOUR_SCHEMA"."STOPS_FLAT"'
+    description: 'One row per stop of every route version (ETA, lateness, time window, status, coordinates and the previous stop for route lines), plus landmark towns and the depot for the map.'
+    fields:
+      - name: Lat
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LAT"'
+      - name: Lon
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LON"'
+      - name: Seq
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SEQ"'
+      - name: Town
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TOWN"'
+      - name: Skill
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SKILL"'
+      - name: Job ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOB_ID"'
+      - name: Status
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATUS"'
+      - name: Eta Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ETA_MIN"'
+      - name: Customer
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CUSTOMER"'
+      - name: Eta Slot
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ETA_SLOT"'
+      - name: Is Moved
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_MOVED"'
+      - name: Late Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LATE_MIN"'
+      - name: Prev Lat
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PREV_LAT"'
+      - name: Prev Lon
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PREV_LON"'
+      - name: Driver ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DRIVER_ID"'
+      - name: Eta Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ETA_LABEL"'
+      - name: Job Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOB_LABEL"'
+      - name: Route Key
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROUTE_KEY"'
+      - name: Load Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LOAD_UNITS"'
+      - name: Driver Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DRIVER_NAME"'
+      - name: Scenario ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCENARIO_ID"'
+      - name: Service Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SERVICE_MIN"'
+      - name: Win End Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WIN_END_MIN"'
+      - name: Status Level
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATUS_LEVEL"'
+      - name: Window Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WINDOW_LABEL"'
+      - name: Origin Driver
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ORIGIN_DRIVER"'
+      - name: Win Start Min
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WIN_START_MIN"'
+metrics:
+  - name: Cand Delta Drive Min
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("GRID_FLAT"."DELTA_DRIVE_MIN")'
+  - name: Cand Delta Late Jobs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("GRID_FLAT"."DELTA_LATE_JOBS")'
+  - name: Cand Delta On-Time Jobs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("GRID_FLAT"."DELTA_ON_TIME_JOBS")'
+  - name: Cand Delta Overtime Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("GRID_FLAT"."DELTA_OVERTIME_COST")'
+  - name: Cand Delta Overtime Hours
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("GRID_FLAT"."DELTA_OVERTIME_MIN")/60'
+  - name: Cand Job ETA Minute
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'MAX("GRID_FLAT"."ETA_AFTER_MIN")'
+  - name: Cand Job Late After Min
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'MAX("GRID_FLAT"."LATE_AFTER_MIN")'
+  - name: Cand Job Late Before Min
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'MAX("GRID_FLAT"."LATE_BEFORE_MIN")'
+  - name: Cand Late Jobs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("GRID_FLAT"."PLAN_LATE_JOBS")'
+  - name: Cand On-Time %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("GRID_FLAT"."PLAN_ON_TIME_JOBS")/SUM("GRID_FLAT"."PLAN_JOBS")'
+    description: 'Whole-day on-time rate if this one job is moved to this driver.'
+  - name: Cand Overtime Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("GRID_FLAT"."PLAN_OVERTIME_COST")'
+  - name: Cand Overtime Hours
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("GRID_FLAT"."PLAN_OVERTIME_MIN")/60'
+  - name: Cand Rank
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'MIN("GRID_FLAT"."RANK_IN_JOB")'
+  - name: DH On-Time %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("DRIVER_HISTORY_FLAT"."ON_TIME_PCT")/100'
+  - name: DH Overtime Hours
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("DRIVER_HISTORY_FLAT"."OVERTIME_HOURS")'
+  - name: Driver Load %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."LOAD_UNITS")/SUM("ROUTES_FLAT"."CAPACITY_UNITS")'
+    description: 'Van load units over capacity.'
+  - name: Hist Late Jobs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("HISTORY_FLAT"."LATE_JOBS")'
+  - name: Hist On-Time %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("HISTORY_FLAT"."ON_TIME_PCT")/100'
+  - name: Hist Overtime Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("HISTORY_FLAT"."OVERTIME_COST")'
+  - name: Hist Overtime Hours
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("HISTORY_FLAT"."OVERTIME_HOURS")'
+  - name: Late Jobs vs Yesterday
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."LATE_JOBS")-AVG("ROUTES_FLAT"."YDAY_LATE_JOBS")'
+  - name: Map Lat
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("STOPS_FLAT"."LAT")'
+  - name: Map Lon
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("STOPS_FLAT"."LON")'
+  - name: Map Status
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'MAX("STOPS_FLAT"."STATUS_LEVEL")'
+    description: '0 on time, 1 at risk, 2 late, 3 town, 4 depot.'
+  - name: Moved Stops
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("STOPS_FLAT"."IS_MOVED")'
+  - name: On-Time vs Yesterday
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: '(SUM("ROUTES_FLAT"."ON_TIME_JOBS")/SUM("ROUTES_FLAT"."JOBS"))*100-AVG("ROUTES_FLAT"."YDAY_ON_TIME_PCT")'
+    description: 'On-time rate minus yesterday, in percentage points.'
+  - name: Overtime Cost vs Yesterday
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."OVERTIME_COST")-AVG("ROUTES_FLAT"."YDAY_OVERTIME_COST")'
+  - name: Overtime Hours vs Yesterday
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."OVERTIME_MIN")/60-AVG("ROUTES_FLAT"."YDAY_OVERTIME_HOURS")'
+  - name: Plan At-Risk Jobs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."AT_RISK_JOBS")'
+  - name: Plan Drive Hours
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."DRIVE_MIN")/60'
+  - name: Plan Jobs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."JOBS")'
+    description: 'Jobs in the plan (sum over the selected route versions).'
+  - name: Plan Late Jobs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."LATE_JOBS")'
+    description: 'Jobs whose ETA is after the end of their time window.'
+  - name: Plan Late Minutes
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."LATE_MIN_TOTAL")'
+  - name: Plan On-Time %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."ON_TIME_JOBS")/SUM("ROUTES_FLAT"."JOBS")'
+    description: 'Share of jobs reached inside their time window.'
+  - name: Plan On-Time Jobs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."ON_TIME_JOBS")'
+  - name: Plan Overtime Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."OVERTIME_COST")'
+    description: 'Overtime hours at 1.5x basic.'
+  - name: Plan Overtime Hours
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("ROUTES_FLAT"."OVERTIME_MIN")/60'
+    description: 'Driver hours worked after the 16:30 shift end.'
+  - name: Prev Lat
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("STOPS_FLAT"."PREV_LAT")'
+    description: 'Latitude of the previous stop on the route (the depot for the first stop).'
+  - name: Prev Lon
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("STOPS_FLAT"."PREV_LON")'
+    description: 'Longitude of the previous stop on the route.'
+  - name: Stop Count
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'COUNT("STOPS_FLAT"."JOB_ID")'
+  - name: Stop ETA Minute
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'MAX("STOPS_FLAT"."ETA_MIN")'
+  - name: Stop Late Minutes
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("STOPS_FLAT"."LATE_MIN")'
+  - name: Stop Sequence
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'MAX("STOPS_FLAT"."SEQ")'
+    description: 'Position of the stop in its driver''s route.'
+  - name: Stop Service Minutes
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("STOPS_FLAT"."SERVICE_MIN")'
+  - name: Stop Window End Minute
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'MAX("STOPS_FLAT"."WIN_END_MIN")'
+  - name: Van Lat
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("ROUTES_FLAT"."VAN_LAT")'
+    description: 'Van latitude at the live moment (11:30), from the route version.'
+  - name: Van Lon
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("ROUTES_FLAT"."VAN_LON")'
+    description: 'Van longitude at the live moment (11:30).'
+  - name: Yesterday On-Time %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("ROUTES_FLAT"."YDAY_ON_TIME_PCT")/100'

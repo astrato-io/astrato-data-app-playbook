@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Superhero Map — Astrato App</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230b1f33'/%3E%3Cg%20stroke='%2329b5e8'%20stroke-width='2.6'%20stroke-linecap='round'%3E%3Cpath%20d='M16%205v22M6.5%2010.5l19%2011M6.5%2021.5l19-11'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" />
+  </head>
+  <body>
+    <div id="app"><p class="boot">Connecting to Astrato…</p></div>
+    <div class="fault" id="fault" hidden>
+      <h2>This app could not start</h2>
+      <pre id="fault-text"></pre>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

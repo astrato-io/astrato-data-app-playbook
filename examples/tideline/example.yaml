@@ -1,0 +1,52 @@
+slug: tideline
+title: "Tideline: river levels and flood warnings"
+company: None (public Environment Agency flood-monitoring data)
+layer: uk-river-levels
+summary: >-
+  River levels and flood warnings across England from Environment Agency open data, for someone
+  watching a catchment through a wet week: which stations are rising, which sit above their
+  typical range, and where warnings are in force. One scrolling page: a headline band of
+  day-over-day KPIs, a day picker, a station map, station detail, movers, buckets, rising rivers,
+  warnings and a station table, all on one selection.
+industry: public-sector
+function: operations
+persona: Flood duty officer or catchment analyst
+archetype: monitor
+look: >-
+  light editorial page; navy hero with a slowly drifting tide (off under prefers-reduced-motion),
+  Source Serif headings and Inter body, warm paper cards, a sticky section nav; stations coloured
+  by level band (below typical low to above typical high) or by day-over-day change; one page,
+  responsive to phone width
+tabs:
+  - Headline — how are levels moving today: median day-over-day change, share rising and falling, stations above typical high and below typical low, warnings in force, and the governed latest day against the previous day?
+  - Explore stations — which stations, on which river or catchment, are rising or above their range on the chosen day? (day picker, filters, chips, map)
+  - Station — how has this station's level moved over the week against its typical range?
+  - Movers, buckets, rivers — which stations moved most, how many sit in each level band and trend bucket, and which rivers are rising?
+  - Warnings and table — which flood warnings are listed, and what does every station in view read?
+patterns: [selection-bar]
+charts: [bar, table]
+interactions: [click-to-filter, selection-bar]
+workflows: []
+writeback: false
+exports: [csv]
+objects: 2  # a mounted bar (top rising rivers) and a mounted table (stations in view); the KPIs, map, station charts, movers, buckets and warnings are HTML/SVG and Leaflet drawn from governed queries
+start_here:
+  - project/src/app.ts — the page, the one selection group, raw-column selections, the day picker, the map and every governed query
+  - project/tools/layer.mjs — the whole semantic layer as data (dimensions, measures, questions) and how it was authored and published through MCP
+  - project/src/fields.ts — loading the layer's fields, with the SQL-view schema patch
+capabilities:
+  - map — project/src/app.ts:219
+stealable:
+  - "Selections from mounted charts land on stored dimensions, but runtime queries refuse a filter on a dimension key (HTTP 400): a table maps each dimension key to the raw column behind it, so one selection group drives charts and queries alike — project/src/app.ts:143"
+  - "A date selection written typed, { dataType: 'date', valueDate }, not as epoch milliseconds — project/src/app.ts:189"
+  - "Map markers as selections: clicking a station selects its Station ID in the shared group and clicking again clears it; the station filter is left out of the map's own query so every marker stays visible, the selected one ringed — project/src/app.ts:271"
+  - "SQL-view columns arrive without a schema, which createVisualizationAvailableFields refuses; a non-empty placeholder fixes it — project/src/fields.ts:66"
+  - "A whole layer (SQL view, joins, bucket, drill-through and time-axis dimensions, conditional and period-comparison measures, questions, publish) authored in one script through MCP — project/tools/layer.mjs:51"
+caveats:
+  - "Public data, one download: 3,603 stations and 593,384 hourly readings for 29 Sep to 5 Oct 2026 (UTC), 2 flood warnings, 4,208 flood areas. Not live; the page says so and points to the official flood service."
+  - "Seven days only, so there is no year-on-year or week-on-week figure: every change is day over day. The governed latest-vs-previous-day KPI is anchored at the latest day and ignores the day picker."
+  - "Rivers are ranked by the median day-over-day change of all their stations, not only stage stations."
+  - "Only two native Astrato objects; most of the page is HTML and SVG drawn from governed queries, and the map is Leaflet on OpenStreetMap tiles. Read it for the selection and query techniques, not as an example of native objects."
+  - "Runs on @astrato-io/visualizations 0.8, app-runtime 0.8 and sdk 0.7 with Vite and TypeScript. Image export is disabled in the card menu; CSV export works."
+  - "The layer files were written from MCP read tools, not the engine's V3 export: dimension and measure definitions come from tools/layer.mjs, and the Station Days SQL is described, not included (see the layer README)."
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

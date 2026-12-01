@@ -1,0 +1,63 @@
+slug: crew-pocket
+title: Crew Pocket
+company: None (fictional crews on synthetic data)
+layer: crew-pocket
+summary: >-
+  A phone-first app for site crews, cleaners and drivers who have never had data, with an office
+  board behind it. A crew member picks their name and sees one answer: what is my next job, and is
+  it ready? Ready is defined once in the layer (materials, permit, access, weather), a blocked job
+  goes to the office with a reason, and the office sees what needs it today and what happens if a
+  delivery slips. Built from one prompt; the app shows that prompt under its "?" button.
+industry: field-services
+function: operations
+persona: Crew member on a phone; operations coordinator in the office
+archetype: workbench
+look: >-
+  light, phone-first at 390 px; warm paper background (#FBF7F0) with a slow WebGL hi-vis orange
+  glow and a faint safety-tape stripe (paused under prefers-reduced-motion); orange accent
+  (#F26A1B), green (#1F9D62) for ready and red (#D8423A) for blocked; Barlow and Barlow Condensed;
+  big tap targets, a bottom tab bar (Next job, My week, Office), bottom sheets and toasts with Undo;
+  on a desktop the same single column sits centred
+tabs:
+  - Who is checking in? — tap your name (grouped by crew), or "I am in the office"
+  - Next job — what is my next job, is it ready, and if not, what is missing? A hero card with a READY / BLOCKED badge and the four checks, Done and Blocked buttons, then the rest of the day in order and the next 8 working days ready against blocked
+  - My week — how did my week go? A streak of days with every job done, three KPIs with a change on last week and a mini area chart, this week day by day, wins, and a spreadsheet of my week
+  - Office — what needs me today? Three KPIs, the queue of blocked requests and finished jobs to approve or sign off, a what-if for a delivery that slips one or two days, what is holding jobs up by crew, and every crew's ready rate with a mini chart; a spreadsheet of the job board
+patterns:
+  - kpi-sparkline-comparison
+  - role-switcher
+  - xlsx-export
+charts: [kpi, sparkline, area, bar, stacked-bar]
+interactions: [tabs, role-switcher, compare]
+workflows: [blocked-job-request, completion-sign-off, crew-warning]
+writeback: false
+exports: [xlsx]
+objects: 12  # native charts on screen at once at most (the Office tab: 3 KPI minis, the slip chart, the held-up chart and a mini per crew); the job cards, badges and checks are HTML from one governed query
+start_here:
+  - project/src/app.ts — the whole app: the name picker, the three tabs, the blocked-job sheet, the office queue, the slip what-if and both spreadsheets; browser-only state in localStorage
+  - project/src/data.ts — the two governed queries (every job in the coming days with Jobs Ready per row, and history by worker and day) and the four checks in plain words
+  - project/src/charts.ts — every chart as a small spec compiled into a native object, themed with operations, mounted in a queue and cleared per screen
+  - project/src/layer.ts — field lookup by name and the direct engine query that returns plain rows
+capabilities:
+  - what-if — project/src/app.ts:678
+  - simulated-workflow — project/src/app.ts:630
+  - role-switcher — project/src/app.ts:213
+  - excel-export — project/src/app.ts:594
+stealable:
+  - "One governed definition of \"ready\" read per row: the jobs query groups by Job ID and asks for Jobs Ready, so each job's READY / BLOCKED badge is the layer's measure, not an app rule — project/src/data.ts:75"
+  - "Checks in plain words: the four flags become sentences (\"Concrete blocks x300 here by Mon 12 Oct\", \"Facilities desk confirmed access\") and a short reason for the badge — project/src/data.ts:107"
+  - "A blocked button that opens a bottom sheet of reasons, the likeliest first, and sends the request to the office queue — project/src/app.ts:279"
+  - "Delivery-slip what-if: the office picks 1 or 2 days and a supplier, sees which ready jobs turn red, can warn the crew members affected, and the result is checked against the governed Jobs Ready If Delivery Slips measures — project/src/app.ts:678"
+  - "A chart queue per screen: mount() queues a spec, flush() compiles and mounts them, clear() removes the screen's instances before the next render — project/src/charts.ts:61"
+  - "A shader background that pauses under prefers-reduced-motion — project/src/shader.ts:73"
+caveats:
+  - "Built from one prompt as a demo, not to the playbook's standard: the layer has no stored business questions and no dimensions; charts are built from measures and raw fields directly."
+  - "Runs on the older package names @astrato/app-runtime 0.2, @astrato/sdk 0.4 and @astrato/visualizations 0.6.0, not the @astrato-io packages the other examples use. Moving it means renaming the imports and re-checking the chart operations."
+  - "Nothing is written back. Who you are, finished jobs, blocked requests, approvals and crew warnings live in localStorage (key crew-pocket-v1, src/app.ts:29); two blocked requests are seeded so the office queue is never empty."
+  - "\"Today\" is fixed at Wed 14 Oct 2026 in src/data.ts:5 to match the synthetic data, with the weeks hard-coded beside it."
+  - "KPI values and their changes on last week are worked out in the browser from the history query; the mini charts beside them are native objects on the same measures."
+  - "The per-supplier what-if is an app calculation on the delivery slack; only the all-suppliers case is checked against the governed slip measures."
+  - "No selections or click-to-filter: every chart is fixed to the signed-in worker or to all crews."
+  - "The charts.ts header mentions a Gantt that the app does not draw."
+  - "Worker, site and supplier names are invented by the data generator, which is not included."
+  - "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."

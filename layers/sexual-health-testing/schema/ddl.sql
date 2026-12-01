@@ -1,0 +1,50 @@
+-- Tables behind the "Sexual Health Testing" semantic layer.
+-- Generated from layer.json. Column types are the layer's logical types mapped to Snowflake;
+-- the real warehouse may use narrower types. Point the layer at your own database and schema.
+
+-- Layer view: Areas
+CREATE TABLE IF NOT EXISTS "TEST_AREAS" (
+  "REGION" VARCHAR,
+  "AREA_ID" NUMBER(38,0),
+  "AREA_NAME" VARCHAR,
+  "POPULATION" NUMBER(38,0),
+  "URBAN_RURAL" VARCHAR,
+  "CLINIC_COUNT" NUMBER(38,0),
+  "COMMISSIONER" VARCHAR,
+  "CLINICS_PER_100K" FLOAT,
+  "DEPRIVATION_DECILE" NUMBER(38,0)
+);
+
+-- Layer view: Customers
+CREATE TABLE IF NOT EXISTS "TEST_CUSTOMERS" (
+  "AGE" NUMBER(38,0),
+  "GENDER" VARCHAR,
+  "AREA_ID" NUMBER(38,0),
+  "AGE_BAND" VARCHAR,
+  "ETHNICITY" VARCHAR,
+  "SEXUALITY" VARCHAR,
+  "CUSTOMER_ID" NUMBER(38,0)
+);
+
+-- Layer view: Kits
+CREATE TABLE IF NOT EXISTS "TEST_KITS" (
+  "LAB" VARCHAR,
+  "BRAND" VARCHAR,
+  "KIT_ID" NUMBER(38,0),
+  "REASON" VARCHAR,
+  "AREA_ID" NUMBER(38,0),
+  "CHANNEL" VARCHAR,
+  "REACTIVE" BOOLEAN,
+  "RETURNED" BOOLEAN,
+  "TEST_TYPE" VARCHAR,
+  "ORDER_DATE" DATE,
+  "CUSTOMER_ID" NUMBER(38,0),
+  "RESULT_DATE" DATE,
+  "RETURNED_DATE" DATE,
+  "SAMPLE_STATUS" VARCHAR,
+  "CLINIC_OFFERED" BOOLEAN,
+  "DAYS_TO_RETURN" NUMBER(38,0),
+  "DISPATCHED_DATE" DATE,
+  "TURNAROUND_DAYS" NUMBER(38,0),
+  "REJECTION_REASON" VARCHAR
+);

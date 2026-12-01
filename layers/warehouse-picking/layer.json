@@ -1,0 +1,963 @@
+{
+  "fileVersion": 3,
+  "name": "Warehouse picking (illustrative synthetic data)",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Aisles": {
+      "description": "One row per aisle and working day.",
+      "fields": {
+        "Week": {
+          "source": "WEEK",
+          "dataType": "string"
+        },
+        "Zone": {
+          "source": "ZONE",
+          "dataType": "string"
+        },
+        "Aisle": {
+          "source": "AISLE",
+          "dataType": "string"
+        },
+        "Weekday": {
+          "source": "WEEKDAY",
+          "dataType": "string"
+        },
+        "Row Count": {
+          "source": "ROW_COUNT",
+          "dataType": "int"
+        },
+        "Work Date": {
+          "source": "WORK_DATE",
+          "dataType": "string"
+        },
+        "Aisle Lines": {
+          "source": "AISLE_LINES",
+          "dataType": "int"
+        },
+        "Short Picks": {
+          "source": "SHORT_PICKS",
+          "dataType": "int"
+        },
+        "Secs Per Line": {
+          "source": "SECS_PER_LINE",
+          "dataType": "float"
+        },
+        "Congestion Pct": {
+          "source": "CONGESTION_PCT",
+          "dataType": "float"
+        },
+        "Blocked Minutes": {
+          "source": "BLOCKED_MINUTES",
+          "dataType": "float"
+        },
+        "Difficulty Score": {
+          "source": "DIFFICULTY_SCORE",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "AISLES_FLAT",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Forecast": {
+      "description": "Tomorrow's forecast, one row per aisle and volume scenario.",
+      "fields": {
+        "Why": {
+          "source": "WHY",
+          "dataType": "string"
+        },
+        "Zone": {
+          "source": "ZONE",
+          "dataType": "string"
+        },
+        "Aisle": {
+          "source": "AISLE",
+          "dataType": "string"
+        },
+        "Is Tough": {
+          "source": "IS_TOUGH",
+          "dataType": "int"
+        },
+        "Scenario": {
+          "source": "SCENARIO",
+          "dataType": "string"
+        },
+        "Peak Hour": {
+          "source": "PEAK_HOUR",
+          "dataType": "string"
+        },
+        "Row Count": {
+          "source": "ROW_COUNT",
+          "dataType": "int"
+        },
+        "Scenario Pct": {
+          "source": "SCENARIO_PCT",
+          "dataType": "int"
+        },
+        "Difficulty Band": {
+          "source": "DIFFICULTY_BAND",
+          "dataType": "string"
+        },
+        "Predicted Lines": {
+          "source": "PREDICTED_LINES",
+          "dataType": "int"
+        },
+        "Difficulty Score": {
+          "source": "DIFFICULTY_SCORE",
+          "dataType": "float"
+        },
+        "Predicted Secs Per Line": {
+          "source": "PREDICTED_SECS_PER_LINE",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "AISLE_FORECAST_FLAT",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Picks": {
+      "description": "One row per picker, working day and hour of shift.",
+      "fields": {
+        "Week": {
+          "source": "WEEK",
+          "dataType": "string"
+        },
+        "Zone": {
+          "source": "ZONE",
+          "dataType": "string"
+        },
+        "Lines": {
+          "source": "LINES",
+          "dataType": "int"
+        },
+        "Shift": {
+          "source": "SHIFT",
+          "dataType": "string"
+        },
+        "Units": {
+          "source": "UNITS",
+          "dataType": "int"
+        },
+        "Errors": {
+          "source": "ERRORS",
+          "dataType": "int"
+        },
+        "Picker": {
+          "source": "PICKER",
+          "dataType": "string"
+        },
+        "Weekday": {
+          "source": "WEEKDAY",
+          "dataType": "string"
+        },
+        "Row Count": {
+          "source": "ROW_COUNT",
+          "dataType": "int"
+        },
+        "Team Lead": {
+          "source": "TEAM_LEAD",
+          "dataType": "string"
+        },
+        "Work Date": {
+          "source": "WORK_DATE",
+          "dataType": "string"
+        },
+        "Err Damaged": {
+          "source": "ERR_DAMAGED",
+          "dataType": "int"
+        },
+        "Pick Minutes": {
+          "source": "PICK_MINUTES",
+          "dataType": "float"
+        },
+        "Err Short Qty": {
+          "source": "ERR_SHORT_QTY",
+          "dataType": "int"
+        },
+        "Hour Of Shift": {
+          "source": "HOUR_OF_SHIFT",
+          "dataType": "string"
+        },
+        "Err Wrong Item": {
+          "source": "ERR_WRONG_ITEM",
+          "dataType": "int"
+        },
+        "Travel Minutes": {
+          "source": "TRAVEL_MINUTES",
+          "dataType": "float"
+        },
+        "Standard Minutes": {
+          "source": "STANDARD_MINUTES",
+          "dataType": "float"
+        },
+        "Personal Best Rate": {
+          "source": "PERSONAL_BEST_RATE",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "PICKS_FLAT",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Roster": {
+      "description": "Tomorrow's roster against forecast demand, one row per shift, zone and volume scenario.",
+      "fields": {
+        "Zone": {
+          "source": "ZONE",
+          "dataType": "string"
+        },
+        "Shift": {
+          "source": "SHIFT",
+          "dataType": "string"
+        },
+        "Scenario": {
+          "source": "SCENARIO",
+          "dataType": "string"
+        },
+        "Row Count": {
+          "source": "ROW_COUNT",
+          "dataType": "int"
+        },
+        "Picker Gap": {
+          "source": "PICKER_GAP",
+          "dataType": "int"
+        },
+        "Scenario Pct": {
+          "source": "SCENARIO_PCT",
+          "dataType": "int"
+        },
+        "Lines At Risk": {
+          "source": "LINES_AT_RISK",
+          "dataType": "int"
+        },
+        "Pickers Short": {
+          "source": "PICKERS_SHORT",
+          "dataType": "int"
+        },
+        "Capacity Lines": {
+          "source": "CAPACITY_LINES",
+          "dataType": "int"
+        },
+        "Pickers Needed": {
+          "source": "PICKERS_NEEDED",
+          "dataType": "int"
+        },
+        "Predicted Lines": {
+          "source": "PREDICTED_LINES",
+          "dataType": "int"
+        },
+        "Pickers Rostered": {
+          "source": "PICKERS_ROSTERED",
+          "dataType": "int"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "ROSTER_FORECAST_FLAT",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Routes": {
+      "description": "One row per leg of the usual and the suggested walk through a zone.",
+      "fields": {
+        "Zone": {
+          "source": "ZONE",
+          "dataType": "string"
+        },
+        "Aisle": {
+          "source": "AISLE",
+          "dataType": "string"
+        },
+        "Route": {
+          "source": "ROUTE",
+          "dataType": "string"
+        },
+        "Leg No": {
+          "source": "LEG_NO",
+          "dataType": "string"
+        },
+        "Metres": {
+          "source": "METRES",
+          "dataType": "float"
+        },
+        "Minutes": {
+          "source": "MINUTES",
+          "dataType": "float"
+        },
+        "Row Count": {
+          "source": "ROW_COUNT",
+          "dataType": "int"
+        },
+        "Cum Metres": {
+          "source": "CUM_METRES",
+          "dataType": "float"
+        },
+        "Cum Minutes": {
+          "source": "CUM_MINUTES",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "ROUTES_FLAT",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    }
+  },
+  "joins": [],
+  "dimensions": {},
+  "measures": {
+    "Lines Picked": {
+      "description": "Order lines picked.",
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Lines"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Units Picked": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Units"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Pick Minutes Total": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Pick Minutes"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Picking Hours": {
+      "description": "Active picking hours (minutes / 60).",
+      "resultType": "float",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Pick Minutes"
+            }
+          }
+        ]
+      },
+      "expression": "{a}/60"
+    },
+    "Pick Rate": {
+      "description": "THE pick rate: order lines picked per active picking hour. Defined once; pickers and managers see the same figure.",
+      "resultType": "float",
+      "l": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Lines"
+            }
+          }
+        ]
+      },
+      "m": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Pick Minutes"
+            }
+          }
+        ]
+      },
+      "expression": "{l}/{m}*60"
+    },
+    "Errors Made": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Errors"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Accuracy": {
+      "description": "THE accuracy: share of order lines picked without an error, as a percentage.",
+      "resultType": "float",
+      "l": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Lines"
+            }
+          }
+        ]
+      },
+      "e": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Errors"
+            }
+          }
+        ]
+      },
+      "expression": "({l}-{e})/l*100"
+    },
+    "Pace Vs Standard": {
+      "description": "Fair pace: standard minutes earned over minutes taken, so cold or heavy zones are not penalised. 100 = on standard.",
+      "resultType": "float",
+      "s": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Standard Minutes"
+            }
+          }
+        ]
+      },
+      "m": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Pick Minutes"
+            }
+          }
+        ]
+      },
+      "expression": "{s}/{m}*100"
+    },
+    "Travel Share": {
+      "description": "Share of picking time spent walking.",
+      "resultType": "float",
+      "t": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Travel Minutes"
+            }
+          }
+        ]
+      },
+      "m": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Pick Minutes"
+            }
+          }
+        ]
+      },
+      "expression": "{t}/{m}*100"
+    },
+    "Personal Best Rate": {
+      "description": "A picker's best day pick rate to date.",
+      "resultType": "float",
+      "a": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Personal Best Rate"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Wrong Item Errors": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Err Wrong Item"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Short Qty Errors": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Err Short Qty"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Damaged Errors": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Picks",
+              "field": "Err Damaged"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Aisle Lines": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Aisles",
+              "field": "Aisle Lines"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Aisle Difficulty": {
+      "description": "0-100 difficulty score for an aisle on a day.",
+      "resultType": "float",
+      "a": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Aisles",
+              "field": "Difficulty Score"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Aisle Congestion": {
+      "resultType": "float",
+      "a": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Aisles",
+              "field": "Congestion Pct"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Aisle Secs Per Line": {
+      "resultType": "float",
+      "a": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Aisles",
+              "field": "Secs Per Line"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Blocked Minutes Total": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Aisles",
+              "field": "Blocked Minutes"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Short Picks Total": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Aisles",
+              "field": "Short Picks"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Forecast Lines": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Forecast",
+              "field": "Predicted Lines"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Forecast Difficulty": {
+      "resultType": "float",
+      "a": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Forecast",
+              "field": "Difficulty Score"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Forecast Secs Per Line": {
+      "resultType": "float",
+      "a": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Forecast",
+              "field": "Predicted Secs Per Line"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Tough Aisles": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Forecast",
+              "field": "Is Tough"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Roster Predicted Lines": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Roster",
+              "field": "Predicted Lines"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Roster Capacity": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Roster",
+              "field": "Capacity Lines"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Pickers Rostered": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Roster",
+              "field": "Pickers Rostered"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Pickers Needed": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Roster",
+              "field": "Pickers Needed"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Pickers Short": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Roster",
+              "field": "Pickers Short"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Lines At Risk": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Roster",
+              "field": "Lines At Risk"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Coverage Pct": {
+      "description": "Rostered capacity as a percentage of predicted lines.",
+      "resultType": "float",
+      "c": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Roster",
+              "field": "Capacity Lines"
+            }
+          }
+        ]
+      },
+      "p": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Roster",
+              "field": "Predicted Lines"
+            }
+          }
+        ]
+      },
+      "expression": "{c}/{p}*100"
+    },
+    "Leg Metres": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Routes",
+              "field": "Metres"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Cumulative Metres": {
+      "resultType": "float",
+      "a": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Routes",
+              "field": "Cum Metres"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Route Minutes": {
+      "resultType": "int",
+      "a": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Routes",
+              "field": "Minutes"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    },
+    "Cumulative Minutes": {
+      "resultType": "float",
+      "a": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Routes",
+              "field": "Cum Minutes"
+            }
+          }
+        ]
+      },
+      "expression": "{a}"
+    }
+  },
+  "udfs": {},
+  "businessQuestions": {},
+  "dataActions": {},
+  "layout": {}
+}

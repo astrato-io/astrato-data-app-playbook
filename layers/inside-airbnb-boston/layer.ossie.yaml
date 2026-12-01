@@ -1,0 +1,834 @@
+version: 0.1.1
+name: Inside Airbnb – Boston
+description: Inside Airbnb listings, calendar and reviews for Boston, with review scores by category, amenities, review
+  keywords and zip code boundaries.
+datasets:
+  - name: Listings
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."LISTINGS"'
+    description: One row per listing (Inside Airbnb listings file). Many numeric-looking columns are text.
+    fields:
+      - name: Id
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ID"'
+      - name: Beds
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BEDS"'
+        dimension: {}
+      - name: Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NAME"'
+        dimension: {}
+      - name: Notes
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NOTES"'
+        dimension: {}
+      - name: Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE"'
+        dimension: {}
+      - name: Space
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SPACE"'
+        dimension: {}
+      - name: State
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATE"'
+        dimension: {}
+      - name: Access
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ACCESS"'
+        dimension: {}
+      - name: Market
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MARKET"'
+        dimension: {}
+      - name: Street
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STREET"'
+        dimension: {}
+      - name: Country
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COUNTRY"'
+        dimension: {}
+      - name: Geocode
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GEOCODE"'
+        dimension: {}
+      - name: Host Id
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_ID"'
+        dimension: {}
+      - name: License
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LICENSE"'
+      - name: Summary
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SUMMARY"'
+        dimension: {}
+      - name: Transit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TRANSIT"'
+        dimension: {}
+      - name: Zipcode
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ZIPCODE"'
+        dimension: {}
+      - name: Bed Type
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BED_TYPE"'
+        dimension: {}
+      - name: Bedrooms
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BEDROOMS"'
+        dimension: {}
+      - name: City xyz
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CITY"'
+        dimension: {}
+      - name: Host Url
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_URL"'
+        dimension: {}
+      - name: Latitude
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LATITUDE"'
+        dimension: {}
+      - name: Bathrooms
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BATHROOMS"'
+        dimension: {}
+      - name: Host Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_NAME"'
+        dimension: {}
+      - name: Longitude
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LONGITUDE"'
+        dimension: {}
+      - name: Room Type
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROOM_TYPE"'
+        dimension: {}
+      - name: Scrape Id
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCRAPE_ID"'
+      - name: Host About
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_ABOUT"'
+        dimension: {}
+      - name: Host Since
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_SINCE"'
+        dimension: {}
+      - name: Medium Url
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MEDIUM_URL"'
+        dimension: {}
+      - name: Description
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DESCRIPTION"'
+        dimension: {}
+      - name: House Rules
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOUSE_RULES"'
+        dimension: {}
+      - name: Interaction
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"INTERACTION"'
+        dimension: {}
+      - name: Listing Url
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LISTING_URL"'
+        dimension: {}
+      - name: Picture Url
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PICTURE_URL"'
+        dimension: {}
+      - name: Score Value
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCORE_VALUE"'
+      - name: Square Feet
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SQUARE_FEET"'
+        dimension: {}
+      - name: zipcode_len
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: len(zipcode)
+      - name: Accommodates
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ACCOMMODATES"'
+        dimension: {}
+      - name: Cleaning Fee
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CLEANING_FEE"'
+        dimension: {}
+      - name: Country Code
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COUNTRY_CODE"'
+        dimension: {}
+      - name: Extra People
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EXTRA_PEOPLE"'
+        dimension: {}
+      - name: Join Key One
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOIN_KEY_ONE"'
+      - name: Last Scraped
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LAST_SCRAPED"'
+        dimension: {}
+      - name: Price Number
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE_NUMBER"'
+      - name: Score Rating
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCORE_RATING"'
+      - name: Weekly Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEKLY_PRICE"'
+        dimension: {}
+      - name: Host Location
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_LOCATION"'
+        dimension: {}
+      - name: Monthly Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTHLY_PRICE"'
+        dimension: {}
+      - name: Neighbourhood
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NEIGHBOURHOOD"'
+        dimension: {}
+      - name: Property Type
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROPERTY_TYPE"'
+        dimension: {}
+      - name: Score Checkin
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCORE_CHECKIN"'
+      - name: Summary Short
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: LTRIM("SUMMARY", '15')
+      - name: Thumbnail Url
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"THUMBNAIL_URL"'
+        dimension: {}
+      - name: Maximum Nights
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MAXIMUM_NIGHTS"'
+        dimension: {}
+      - name: Minimum Nights
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MINIMUM_NIGHTS"'
+        dimension: {}
+      - name: Score Accuracy
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCORE_ACCURACY"'
+      - name: Score Location
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCORE_LOCATION"'
+      - name: Smart Location
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SMART_LOCATION"'
+        dimension: {}
+      - name: Xl Picture Url
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"XL_PICTURE_URL"'
+        dimension: {}
+      - name: Amenities_Array
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AMENITIES"'
+        dimension: {}
+      - name: Availability 30
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AVAILABILITY_30"'
+      - name: Availability 60
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AVAILABILITY_60"'
+        dimension: {}
+      - name: Availability 90
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AVAILABILITY_90"'
+        dimension: {}
+      - name: Guests Included
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GUESTS_INCLUDED"'
+        dimension: {}
+      - name: Availability 365
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AVAILABILITY_365"'
+        dimension: {}
+      - name: Calendar Updated
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CALENDAR_UPDATED"'
+        dimension: {}
+      - name: Has Availability
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HAS_AVAILABILITY"'
+      - name: Host Picture Url
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_PICTURE_URL"'
+        dimension: {}
+      - name: Instant Bookable
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"INSTANT_BOOKABLE"'
+        dimension: {}
+      - name: Security Deposit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SECURITY_DEPOSIT"'
+        dimension: {}
+      - name: Host Is Superhost
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_IS_SUPERHOST"'
+        dimension: {}
+      - name: Is Location Exact
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_LOCATION_EXACT"'
+        dimension: {}
+      - name: Number Of Reviews
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NUMBER_OF_REVIEWS"'
+        dimension: {}
+      - name: Reviews Per Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REVIEWS_PER_MONTH"'
+      - name: Score Cleanliness
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCORE_CLEANLINESS"'
+      - name: Host Neighbourhood
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_NEIGHBOURHOOD"'
+        dimension: {}
+      - name: Host Response Rate
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_RESPONSE_RATE"'
+        dimension: {}
+      - name: Host Response Time
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_RESPONSE_TIME"'
+        dimension: {}
+      - name: Host Thumbnail Url
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_THUMBNAIL_URL"'
+        dimension: {}
+      - name: Host Verifications
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_VERIFICATIONS"'
+        dimension: {}
+      - name: Jurisdiction Names
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JURISDICTION_NAMES"'
+        dimension: {}
+      - name: Accommodates Number
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ACCOMMODATES_NUMBER"'
+      - name: Cancellation Policy
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CANCELLATION_POLICY"'
+        dimension: {}
+      - name: Experiences Offered
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EXPERIENCES_OFFERED"'
+        dimension: {}
+      - name: Host Listings Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_LISTINGS_COUNT"'
+        dimension: {}
+      - name: Pct Availability 30
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PCT_AVAILABILITY_30"'
+      - name: Pct Availability 60
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PCT_AVAILABILITY_60"'
+      - name: Pct Availability 90
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PCT_AVAILABILITY_90"'
+      - name: Score Communication
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCORE_COMMUNICATION"'
+      - name: AVAILABILITY_365_INT
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: CAST(AVAILABILITY_365 AS INTEGER)
+      - name: Host Acceptance Rate
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_ACCEPTANCE_RATE"'
+        dimension: {}
+      - name: Host Has Profile Pic
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_HAS_PROFILE_PIC"'
+        dimension: {}
+      - name: Pct Availability 365
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PCT_AVAILABILITY_365"'
+      - name: Calendar Last Scraped
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CALENDAR_LAST_SCRAPED"'
+        dimension: {}
+      - name: Neighborhood Overview
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NEIGHBORHOOD_OVERVIEW"'
+        dimension: {}
+      - name: Host Identity Verified
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_IDENTITY_VERIFIED"'
+        dimension: {}
+      - name: Neighbourhood Cleansed
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NEIGHBOURHOOD_CLEANSED"'
+        dimension: {}
+      - name: Host Total Listings Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOST_TOTAL_LISTINGS_COUNT"'
+        dimension: {}
+      - name: Neighbourhood Group Cleansed
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NEIGHBOURHOOD_GROUP_CLEANSED"'
+        dimension: {}
+      - name: Require Guest Profile Picture
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REQUIRE_GUEST_PROFILE_PICTURE"'
+        dimension: {}
+      - name: Calculated Host Listings Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CALCULATED_HOST_LISTINGS_COUNT"'
+      - name: Require Guest Phone Verification
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REQUIRE_GUEST_PHONE_VERIFICATION"'
+        dimension: {}
+  - name: Calendar
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."CALENDAR"'
+    description: One row per listing and night (Inside Airbnb calendar file).
+    fields:
+      - name: Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DATE"'
+        dimension:
+          is_time: true
+      - name: Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE"'
+      - name: Days Ago
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAYS_AGO"'
+      - name: Price 30
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE_30"'
+      - name: Available
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AVAILABLE"'
+      - name: Listing Id
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LISTING_ID"'
+      - name: Listing Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE"'
+  - name: Reviews
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."REVIEWS"'
+    description: One row per guest review (Inside Airbnb reviews file).
+    fields:
+      - name: Id
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ID"'
+      - name: Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DATE"'
+        dimension:
+          is_time: true
+      - name: Comments
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COMMENTS"'
+        dimension: {}
+      - name: Listing Id
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LISTING_ID"'
+      - name: Reviewer Id
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REVIEWER_ID"'
+      - name: Reviewer Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REVIEWER_NAME"'
+        dimension: {}
+  - name: Scores By Category
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."SCORES_BY_CATEGORY"'
+    description: "The listing review scores unpivoted: one row per listing and score category."
+    fields:
+      - name: Score
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCORE"'
+      - name: Category
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CATEGORY"'
+        dimension: {}
+      - name: Listing ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LISTING_ID"'
+      - name: Neighbourhood
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NEIGHBOURHOOD"'
+        dimension: {}
+  - name: Vw Amenities
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."VW_AMENITIES"'
+    description: "Amenities split out: one row per listing and amenity (a database view over Listings)."
+    fields:
+      - name: ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ID"'
+      - name: Amenities
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AMENITIES"'
+        dimension: {}
+  - name: Reviews Wordcloud
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."REVIEWS_WORDCLOUD"'
+    description: Cleaned words from review comments with their frequency.
+    fields:
+      - name: Keyword
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CLEANED_WORD"'
+        dimension: {}
+      - name: Commentid
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COMMENTID"'
+      - name: Frequency
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FREQUENCY"'
+      - name: Listing ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LISTING_ID"'
+  - name: Bnb Zips
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."BNB_ZIPS"'
+    description: Zip code boundaries (a separate geography schema in the original).
+    fields:
+      - name: ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ID"'
+      - name: Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NAME"'
+        dimension: {}
+      - name: Zipcode
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ZIPCODE"'
+        dimension: {}
+      - name: Geography
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GEOGRAPHY"'
+relationships:
+  - name: relationship_1_Calendar_to_Listings
+    from: Calendar
+    to: Listings
+    from_columns:
+      - Listing Id
+    to_columns:
+      - Id
+  - name: relationship_2_Reviews_to_Listings
+    from: Reviews
+    to: Listings
+    from_columns:
+      - Listing Id
+    to_columns:
+      - Id
+  - name: relationship_3_Scores By Category_to_Listings
+    from: Scores By Category
+    to: Listings
+    from_columns:
+      - Listing ID
+    to_columns:
+      - Id
+  - name: relationship_4_Vw Amenities_to_Listings
+    from: Vw Amenities
+    to: Listings
+    from_columns:
+      - ID
+    to_columns:
+      - Id
+  - name: relationship_5_Reviews Wordcloud_to_Listings
+    from: Reviews Wordcloud
+    to: Listings
+    from_columns:
+      - Listing ID
+    to_columns:
+      - Id
+  - name: relationship_6_Listings_to_Bnb Zips
+    from: Listings
+    to: Bnb Zips
+    from_columns:
+      - Zipcode
+    to_columns:
+      - Zipcode
+metrics:
+  - name: "# Listings"
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(DISTINCT Reviews."LISTING_ID")
+    description: "Listings with at least one review: a distinct count of Listing Id in Reviews."
+    ai_context:
+      instructions: "Listings with at least one review: a distinct count of Listing Id in Reviews."
+  - name: Avg Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(Calendar."PRICE")
+    description: Average nightly price from the calendar.
+    ai_context:
+      instructions: Average nightly price from the calendar.

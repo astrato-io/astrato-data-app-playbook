@@ -1,0 +1,60 @@
+slug: dispatch-board
+title: Dispatch Board
+company: Northline Field Services (fictional field-service operator)
+layer: dispatch-board
+summary: >-
+  A field-service dispatcher at 11:30 on a working day sees which of 80 jobs across Greater
+  Manchester will miss their time window and decides which van should take each late job. Pick a
+  late job and a driver, or drag the job onto a driver row, and the whole day's on-time rate, late
+  jobs and overtime cost are recalculated in the semantic layer before the move is confirmed. One
+  screen: KPIs with 14-day sparklines, a live map, a late-job queue with the best fix for each, a
+  timeline by driver, a driver table and an approval trail with undo.
+industry: transport
+function: operations
+persona: Dispatcher, field-service operations
+archetype: workbench
+look: >-
+  light; white cards with soft shadows on a pale grey-green page with a slow, restrained background
+  shader; navy (#274C77) for vans and routes, teal (#1F9D8A) on time, amber (#F0A02E) at risk, red
+  (#E5484D) late; Manrope from a public font CDN; a header with the operator and day, a "+15% jobs"
+  switch, an "Off sick" driver picker, Undo and Export Excel; one long page at 1440, no tabs
+tabs:
+  - Board — which jobs are running late right now, where are the vans, and which driver should take each late job?
+patterns:
+  - kpi-sparkline-comparison
+  - table-sparklines
+  - xlsx-export
+charts: [kpi, sparkline, line, heatmap, map, table, table-sparklines]
+interactions: [click-to-filter, drag-and-drop, compare, scenario-picker, toggle]
+workflows: [approve-decline]
+writeback: false
+exports: [xlsx]
+objects: 30  # 4 KPI sparklines, 1 timeline heat map, 12 driver sparklines and the job map (Leaflet, not a native object) on one page; KPI values, the late-job queue and the driver table are HTML from governed queries
+start_here:
+  - project/src/model.ts — a plan as twelve route keys (one per driver), the reassignment rule, the mocked approval trail and undo
+  - project/src/app.ts — governed queries per plan, the late-job candidates and the preview, the timeline filtered to the plan through a selection, rendering and export
+  - project/src/layer.ts — field lookup by name per view and a small engine query helper returning plain rows
+  - project/src/map.ts — the Leaflet map on OpenStreetMap tiles: jobs, vans and the selected driver's route
+capabilities:
+  - what-if — project/src/app.ts:556
+  - map — project/src/map.ts:56
+  - excel-export — project/src/app.ts:645
+  - simulated-workflow — project/src/app.ts:584
+stealable:
+  - "Exact what-if without app maths: every possible driver day is precomputed as a route version with additive totals, so a plan is twelve route keys and its totals are one governed query filtered to those keys — project/src/model.ts:29"
+  - "Preview before confirm: the candidate drivers for a late job come from a job × driver grid in the layer; with other moves already staged, each candidate's plan is queried afresh — project/src/app.ts:200"
+  - "A native chart filtered to the current plan through a selection on the route key, so the timeline follows every staged move without a remount — project/src/app.ts:193"
+  - "KPI sparklines and per-driver sparklines as bare native line charts on a 14-day history view — project/src/app.ts:141"
+  - "Drag a job onto a driver row to preview the move, through the same path as click-to-pick — project/src/app.ts:374"
+  - "OpenStreetMap tiles with a per-tile referrer policy, so a host that sends no referrer does not get the tiles refused — project/src/map.ts:56"
+  - "A dependency-free .xlsx writer (one sheet, stored zip) for the export — project/src/xlsx.ts:179"
+caveats:
+  - "Dummy data: one working day (Fri 16 Oct) for a fictional operator, 12 drivers and 80 jobs in Greater Manchester, generated for the demo. The driver and customer names are invented; any match with a real person is a coincidence. The generator is not included."
+  - "The layer has no stored business questions and no dimensions: every chart and query is built from measures and raw view fields in the app (src/app.ts). It falls short of the playbook's 'every object on a stored question' rule."
+  - "The KPI values, the late-job queue and the driver table are HTML drawn from governed queries; only the sparklines and the timeline heat map are native objects. The map is Leaflet, not an Astrato object."
+  - "The what-if is exact only within the route-version library: a driver may hand over up to three jobs, or swap one for one, or take on one. Plans outside that rule are refused on screen ('Driver is at the change limit')."
+  - "Nothing is written back. Confirming a move adds it to an approval trail in the page, and Approve says 'Written back (mock)'; undo is in memory only."
+  - "Scenarios (+15% jobs, any one driver off sick) are 26 precomputed baselines, not a re-plan: the layer holds every route version for each."
+  - "The original was built on an earlier package scope; this copy imports the public @astrato-io packages (app-runtime 0.5, visualizations 0.6) and was checked to type-check, build and render the board against the original layer. Not checked with the kit smoke test."
+  - "Map tiles load from the OpenStreetMap tile service and the font from a public font CDN at run time."
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

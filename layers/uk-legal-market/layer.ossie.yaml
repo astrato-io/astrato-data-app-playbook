@@ -1,0 +1,923 @@
+version: 0.1.1
+name: UK Legal Market (synthetic)
+datasets:
+  - name: Market
+    source: '"YOUR_SCHEMA"."LAWYER_MARKET"'
+    fields:
+      - name: Days To Fill Sum
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAYS_TO_FILL_SUM"'
+      - name: Fees Gbp
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FEES_GBP"'
+      - name: Firm
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FIRM"'
+      - name: Firm Type
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FIRM_TYPE"'
+      - name: Headcount
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HEADCOUNT"'
+      - name: Hq Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HQ_REGION"'
+      - name: Joiners
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOINERS"'
+      - name: Leavers
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LEAVERS"'
+      - name: Month Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTH_LABEL"'
+      - name: Month Start
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTH_START"'
+      - name: Open Roles
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OPEN_ROLES"'
+      - name: Placements
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PLACEMENTS"'
+      - name: Pqe Band
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PQE_BAND"'
+      - name: Practice Area
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRACTICE_AREA"'
+metrics:
+  - name: Average Fee
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Average Fee uses advanced semantics that Apache Ossie cannot represent as
+            one reusable metric expression. The engine-generated query below is context for people and AI agents; it is
+            not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v1_FEES_GBP")) / NULLIF((SUM("v1_PLACEMENTS")), 0) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v1_FEES_GBP", "v1_PLACEMENTS"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Market
+
+            --       v1.FEES_GBP AS "v1_FEES_GBP",
+
+            --       v1.PLACEMENTS AS "v1_PLACEMENTS"
+
+            --     FROM YOUR_SCHEMA.LAWYER_MARKET AS v1
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+  - name: Churn Index
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Churn Index uses advanced semantics that Apache Ossie cannot represent as
+            one reusable metric expression. The engine-generated query below is context for people and AI agents; it is
+            not directly executable as this metric.
+
+            -- SELECT
+
+            --   (CASE WHEN COALESCE((SUM("v1_JOINERS")), (SUM("v1_LEAVERS"))) IS NULL THEN NULL ELSE
+            COALESCE((SUM("v1_JOINERS")), 0) + COALESCE((SUM("v1_LEAVERS")), 0) END) / NULLIF((SUM("v1_HEADCOUNT")), 0)
+            AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v1_JOINERS", "v1_LEAVERS", "v1_HEADCOUNT"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Market
+
+            --       v1.JOINERS AS "v1_JOINERS",
+
+            --       v1.LEAVERS AS "v1_LEAVERS",
+
+            --       v1.HEADCOUNT AS "v1_HEADCOUNT"
+
+            --     FROM YOUR_SCHEMA.LAWYER_MARKET AS v1
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+  - name: Days To Fill
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Days To Fill uses advanced semantics that Apache Ossie cannot represent
+            as one reusable metric expression. The engine-generated query below is context for people and AI agents; it
+            is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v1_DAYS_TO_FILL_SUM")) / NULLIF((SUM("v1_PLACEMENTS")), 0) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v1_DAYS_TO_FILL_SUM", "v1_PLACEMENTS"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Market
+
+            --       v1.DAYS_TO_FILL_SUM AS "v1_DAYS_TO_FILL_SUM",
+
+            --       v1.PLACEMENTS AS "v1_PLACEMENTS"
+
+            --     FROM YOUR_SCHEMA.LAWYER_MARKET AS v1
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+  - name: Days To Fill Total
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_DAYS_TO_FILL_SUM")
+  - name: Fees
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_FEES_GBP")
+  - name: Headcount Months
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_HEADCOUNT")
+  - name: Joiners
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_JOINERS")
+  - name: Lawyers Tracked
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Lawyers Tracked uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v1_HEADCOUNT")) / NULLIF((COUNT(DISTINCT "v1_MONTH_LABEL")), 0) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v1_HEADCOUNT", "v1_MONTH_LABEL"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Market
+
+            --       v1.HEADCOUNT AS "v1_HEADCOUNT",
+
+            --       v1.MONTH_LABEL AS "v1_MONTH_LABEL"
+
+            --     FROM YOUR_SCHEMA.LAWYER_MARKET AS v1
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+  - name: Leavers
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_LEAVERS")
+  - name: Monthly Attrition %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Monthly Attrition % uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v1_LEAVERS")) / NULLIF((SUM("v1_HEADCOUNT")), 0) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v1_LEAVERS", "v1_HEADCOUNT"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Market
+
+            --       v1.LEAVERS AS "v1_LEAVERS",
+
+            --       v1.HEADCOUNT AS "v1_HEADCOUNT"
+
+            --     FROM YOUR_SCHEMA.LAWYER_MARKET AS v1
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+  - name: Months In Scope
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(DISTINCT "v1_MONTH_LABEL")
+  - name: Net Moves
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Net Moves uses advanced semantics that Apache Ossie cannot represent as
+            one reusable metric expression. The engine-generated query below is context for people and AI agents; it is
+            not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE((SUM("v1_JOINERS")), (SUM("v1_LEAVERS"))) IS NULL THEN NULL ELSE
+            COALESCE((SUM("v1_JOINERS")), 0) - COALESCE((SUM("v1_LEAVERS")), 0) END AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v1_JOINERS", "v1_LEAVERS"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Market
+
+            --       v1.JOINERS AS "v1_JOINERS",
+
+            --       v1.LEAVERS AS "v1_LEAVERS"
+
+            --     FROM YOUR_SCHEMA.LAWYER_MARKET AS v1
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+  - name: Open Role Months
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_OPEN_ROLES")
+  - name: Open Roles
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Open Roles uses advanced semantics that Apache Ossie cannot represent as
+            one reusable metric expression. The engine-generated query below is context for people and AI agents; it is
+            not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v1_OPEN_ROLES")) / NULLIF((COUNT(DISTINCT "v1_MONTH_LABEL")), 0) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v1_OPEN_ROLES", "v1_MONTH_LABEL"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Market
+
+            --       v1.OPEN_ROLES AS "v1_OPEN_ROLES",
+
+            --       v1.MONTH_LABEL AS "v1_MONTH_LABEL"
+
+            --     FROM YOUR_SCHEMA.LAWYER_MARKET AS v1
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+  - name: Placements
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_PLACEMENTS")
+custom_extensions:
+  - vendor_name: COMMON
+    data: |-
+      {
+        "datasourceDriver": "snowflake",
+        "diagnostics": [
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Average Fee",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Churn Index",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Days To Fill",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Lawyers Tracked",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Monthly Attrition %",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Net Moves",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Open Roles",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          }
+        ],
+        "document": {
+          "businessQuestions": {},
+          "datasource": "00000000-0000-0000-0000-000000000000",
+          "dimensions": {},
+          "fileVersion": 3,
+          "joins": [],
+          "layout": {
+            "views": {
+              "Market": {
+                "column": 0,
+                "row": 0
+              }
+            }
+          },
+          "locale": {
+            "calendar": {
+              "dayNames": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "dayNamesAbbr": [
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu",
+                "Fri",
+                "Sat",
+                "Sun"
+              ],
+              "monthNames": [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December"
+              ],
+              "monthNamesAbbr": [
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug",
+                "Sep",
+                "Oct",
+                "Nov",
+                "Dec"
+              ]
+            },
+            "formats": {
+              "date": "yyyy-mm-dd",
+              "datetime": "yyyy-mm-dd hh:mm:ss",
+              "money": "$#,###.00",
+              "number": "#,##0.00",
+              "numberInt": "#,##0",
+              "time": "hh:mm:ss"
+            },
+            "number": {
+              "decimalSep": ".",
+              "thousandSep": ","
+            },
+            "timezone": "Europe/London"
+          },
+          "measures": {
+            "Average Fee": {
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Fees"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Placements"
+                }
+              },
+              "resultType": "float"
+            },
+            "Churn Index": {
+              "expression": "({m1} + {m2}) / {m3}",
+              "format": {
+                "pattern": "0.00%"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Joiners"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Leavers"
+                }
+              },
+              "m3": {
+                "reference": {
+                  "measure": "Headcount Months"
+                }
+              },
+              "resultType": "float"
+            },
+            "Days To Fill": {
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.0"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Days To Fill Total"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Placements"
+                }
+              },
+              "resultType": "float"
+            },
+            "Days To Fill Total": {
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Days To Fill Sum",
+                      "view": "Market"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Fees": {
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Fees Gbp",
+                      "view": "Market"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Headcount Months": {
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Headcount",
+                      "view": "Market"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Joiners": {
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Joiners",
+                      "view": "Market"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Lawyers Tracked": {
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Headcount Months"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Months In Scope"
+                }
+              },
+              "resultType": "float"
+            },
+            "Leavers": {
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Leavers",
+                      "view": "Market"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Monthly Attrition %": {
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.00%"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Leavers"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Headcount Months"
+                }
+              },
+              "resultType": "float"
+            },
+            "Months In Scope": {
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "COUNT",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Month Label",
+                      "view": "Market"
+                    }
+                  }
+                ],
+                "distinct": true
+              },
+              "resultType": "int"
+            },
+            "Net Moves": {
+              "expression": "{m1} - {m2}",
+              "format": {
+                "pattern": "#,##0;-#,##0"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Joiners"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Leavers"
+                }
+              },
+              "resultType": "float"
+            },
+            "Open Role Months": {
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Open Roles",
+                      "view": "Market"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Open Roles": {
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Open Role Months"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Months In Scope"
+                }
+              },
+              "resultType": "float"
+            },
+            "Placements": {
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Placements",
+                      "view": "Market"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            }
+          },
+          "name": "UK Legal Market (synthetic)",
+          "udfs": {},
+          "views": {
+            "Market": {
+              "fields": {
+                "Days To Fill Sum": {
+                  "dataType": "float",
+                  "source": "DAYS_TO_FILL_SUM"
+                },
+                "Fees Gbp": {
+                  "dataType": "float",
+                  "source": "FEES_GBP"
+                },
+                "Firm": {
+                  "dataType": "string",
+                  "source": "FIRM"
+                },
+                "Firm Type": {
+                  "dataType": "string",
+                  "source": "FIRM_TYPE"
+                },
+                "Headcount": {
+                  "dataType": "float",
+                  "source": "HEADCOUNT"
+                },
+                "Hq Region": {
+                  "dataType": "string",
+                  "source": "HQ_REGION"
+                },
+                "Joiners": {
+                  "dataType": "float",
+                  "source": "JOINERS"
+                },
+                "Leavers": {
+                  "dataType": "float",
+                  "source": "LEAVERS"
+                },
+                "Month Label": {
+                  "dataType": "string",
+                  "source": "MONTH_LABEL"
+                },
+                "Month Start": {
+                  "dataType": "date",
+                  "source": "MONTH_START"
+                },
+                "Open Roles": {
+                  "dataType": "float",
+                  "source": "OPEN_ROLES"
+                },
+                "Placements": {
+                  "dataType": "float",
+                  "source": "PLACEMENTS"
+                },
+                "Pqe Band": {
+                  "dataType": "string",
+                  "source": "PQE_BAND"
+                },
+                "Practice Area": {
+                  "dataType": "string",
+                  "source": "PRACTICE_AREA"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "LAWYER_MARKET",
+                "type": "table"
+              }
+            }
+          }
+        },
+        "documentRevision": "1",
+        "exportMode": "permissive",
+        "formatVersion": 1,
+        "measures": {
+          "Average Fee": {
+            "compiledSql": "SELECT\n  (SUM(\"v1_FEES_GBP\")) / NULLIF((SUM(\"v1_PLACEMENTS\")), 0) AS m1\nFROM (\n  SELECT\n    \"v1_FEES_GBP\", \"v1_PLACEMENTS\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.FEES_GBP AS \"v1_FEES_GBP\",\n      v1.PLACEMENTS AS \"v1_PLACEMENTS\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Churn Index": {
+            "compiledSql": "SELECT\n  (CASE WHEN COALESCE((SUM(\"v1_JOINERS\")), (SUM(\"v1_LEAVERS\"))) IS NULL THEN NULL ELSE COALESCE((SUM(\"v1_JOINERS\")), 0) + COALESCE((SUM(\"v1_LEAVERS\")), 0) END) / NULLIF((SUM(\"v1_HEADCOUNT\")), 0) AS m1\nFROM (\n  SELECT\n    \"v1_JOINERS\", \"v1_LEAVERS\", \"v1_HEADCOUNT\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.JOINERS AS \"v1_JOINERS\",\n      v1.LEAVERS AS \"v1_LEAVERS\",\n      v1.HEADCOUNT AS \"v1_HEADCOUNT\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Days To Fill": {
+            "compiledSql": "SELECT\n  (SUM(\"v1_DAYS_TO_FILL_SUM\")) / NULLIF((SUM(\"v1_PLACEMENTS\")), 0) AS m1\nFROM (\n  SELECT\n    \"v1_DAYS_TO_FILL_SUM\", \"v1_PLACEMENTS\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.DAYS_TO_FILL_SUM AS \"v1_DAYS_TO_FILL_SUM\",\n      v1.PLACEMENTS AS \"v1_PLACEMENTS\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Days To Fill Total": {
+            "compiledSql": "SELECT\n  SUM(\"v1_DAYS_TO_FILL_SUM\") AS m1\nFROM (\n  SELECT\n    \"v1_DAYS_TO_FILL_SUM\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.DAYS_TO_FILL_SUM AS \"v1_DAYS_TO_FILL_SUM\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Fees": {
+            "compiledSql": "SELECT\n  SUM(\"v1_FEES_GBP\") AS m1\nFROM (\n  SELECT\n    \"v1_FEES_GBP\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.FEES_GBP AS \"v1_FEES_GBP\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Headcount Months": {
+            "compiledSql": "SELECT\n  SUM(\"v1_HEADCOUNT\") AS m1\nFROM (\n  SELECT\n    \"v1_HEADCOUNT\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.HEADCOUNT AS \"v1_HEADCOUNT\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Joiners": {
+            "compiledSql": "SELECT\n  SUM(\"v1_JOINERS\") AS m1\nFROM (\n  SELECT\n    \"v1_JOINERS\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.JOINERS AS \"v1_JOINERS\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Lawyers Tracked": {
+            "compiledSql": "SELECT\n  (SUM(\"v1_HEADCOUNT\")) / NULLIF((COUNT(DISTINCT \"v1_MONTH_LABEL\")), 0) AS m1\nFROM (\n  SELECT\n    \"v1_HEADCOUNT\", \"v1_MONTH_LABEL\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.HEADCOUNT AS \"v1_HEADCOUNT\",\n      v1.MONTH_LABEL AS \"v1_MONTH_LABEL\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Leavers": {
+            "compiledSql": "SELECT\n  SUM(\"v1_LEAVERS\") AS m1\nFROM (\n  SELECT\n    \"v1_LEAVERS\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.LEAVERS AS \"v1_LEAVERS\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Monthly Attrition %": {
+            "compiledSql": "SELECT\n  (SUM(\"v1_LEAVERS\")) / NULLIF((SUM(\"v1_HEADCOUNT\")), 0) AS m1\nFROM (\n  SELECT\n    \"v1_LEAVERS\", \"v1_HEADCOUNT\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.LEAVERS AS \"v1_LEAVERS\",\n      v1.HEADCOUNT AS \"v1_HEADCOUNT\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Months In Scope": {
+            "compiledSql": "SELECT\n  COUNT(DISTINCT \"v1_MONTH_LABEL\") AS m1\nFROM (\n  SELECT\n    \"v1_MONTH_LABEL\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.MONTH_LABEL AS \"v1_MONTH_LABEL\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Net Moves": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE((SUM(\"v1_JOINERS\")), (SUM(\"v1_LEAVERS\"))) IS NULL THEN NULL ELSE COALESCE((SUM(\"v1_JOINERS\")), 0) - COALESCE((SUM(\"v1_LEAVERS\")), 0) END AS m1\nFROM (\n  SELECT\n    \"v1_JOINERS\", \"v1_LEAVERS\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.JOINERS AS \"v1_JOINERS\",\n      v1.LEAVERS AS \"v1_LEAVERS\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Open Role Months": {
+            "compiledSql": "SELECT\n  SUM(\"v1_OPEN_ROLES\") AS m1\nFROM (\n  SELECT\n    \"v1_OPEN_ROLES\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.OPEN_ROLES AS \"v1_OPEN_ROLES\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Open Roles": {
+            "compiledSql": "SELECT\n  (SUM(\"v1_OPEN_ROLES\")) / NULLIF((COUNT(DISTINCT \"v1_MONTH_LABEL\")), 0) AS m1\nFROM (\n  SELECT\n    \"v1_OPEN_ROLES\", \"v1_MONTH_LABEL\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.OPEN_ROLES AS \"v1_OPEN_ROLES\",\n      v1.MONTH_LABEL AS \"v1_MONTH_LABEL\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Placements": {
+            "compiledSql": "SELECT\n  SUM(\"v1_PLACEMENTS\") AS m1\nFROM (\n  SELECT\n    \"v1_PLACEMENTS\"\n  FROM (\n    SELECT -- GRAIN Market\n      v1.PLACEMENTS AS \"v1_PLACEMENTS\"\n    FROM YOUR_SCHEMA.LAWYER_MARKET AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          }
+        },
+        "namespace": "ASTRATO",
+        "ossieSpecVersion": "0.1.1",
+        "projectionFingerprint": {
+          "algorithm": "SHA-256",
+          "canonicalization": "astrato-stable-json-v1",
+          "value": "acd6f67b78e1279de5f106c03b05a549c4a6d9c8a28af187592556f5291bad95"
+        },
+        "runtimeVendor": "snowflake"
+      }

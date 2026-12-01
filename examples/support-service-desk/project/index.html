@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bug Reporter — Astrato App</title>
+    <!-- Before the stylesheets, so a reader who chose dark never sees a light first paint. -->
+    <script>
+      (() => {
+        let choice = null;
+        try {
+          choice = localStorage.getItem('bug-reporter.theme');
+        } catch {}
+        // Light by default, whatever the system prefers: only a stored choice opens dark.
+        document.documentElement.dataset.theme = choice === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Shown until the runtime is ready; main.ts turns it into the failure message if start-up fails. -->
+      <div class="boot" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <p class="boot__message">Connecting to Astrato…</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

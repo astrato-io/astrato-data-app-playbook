@@ -1,0 +1,144 @@
+# Partial Apache Ossie projection of "Companies by Town (Companies House)", written from the layer's MCP read tools.
+# Only plain-aggregate metrics are included; conditional, ratio and period-comparison measures are
+# in layer.json by name, description and format. Not included here: Active 5+ Years, Aged 20+ Share, Established Share, Incorporated Last 12 Months, Incorporations (Last 12 Months), Incorporations (Latest Year), Incorporations (Previous Year), Incorporations 12M vs Prior 12M %, Incorporations YoY %, New Company Share, Young Company Distress Rate.
+version: 0.1.1
+name: Companies by Town (Companies House)
+datasets:
+  - name: Companies
+    source: '"YOUR_SCHEMA"."COMPANIES"'
+    description: "Companies House Basic Company Data snapshot 1 Oct 2026: 5,000 sampled live companies in each of 12 English
+      towns. One row per company."
+    fields:
+      - name: County
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COUNTY"'
+        dimension: {}
+      - name: Country
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COUNTRY"'
+        dimension: {}
+      - name: Latitude
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LATITUDE"'
+      - name: Postcode
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"POSTCODE"'
+        dimension: {}
+      - name: SIC Code
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SIC_CODE"'
+        dimension: {}
+      - name: Age Years
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AGE_YEARS"'
+      - name: Is Active
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_ACTIVE"'
+      - name: Longitude
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LONGITUDE"'
+      - name: Post Town
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"POST_TOWN"'
+        dimension: {}
+      - name: Company Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COMPANY_NAME"'
+        dimension: {}
+      - name: Company Number
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COMPANY_NUMBER"'
+        dimension: {}
+      - name: Company Status
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COMPANY_STATUS"'
+        dimension: {}
+      - name: SIC Description
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SIC_DESCRIPTION"'
+        dimension: {}
+      - name: Company Category
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COMPANY_CATEGORY"'
+        dimension: {}
+      - name: Dissolution Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DISSOLUTION_DATE"'
+        dimension: {}
+      - name: Incorporation Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"INCORPORATION_DATE"'
+        dimension: {}
+metrics:
+  - name: Avg Age (Years)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("AGE_YEARS")
+    description: Average years since incorporation, survivors only (no dissolved companies in the extract).
+    ai_context:
+      instructions: Average years since incorporation, survivors only (no dissolved companies in the extract).
+  - name: Avg Latitude
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("LATITUDE")
+    description: Average postcode-centroid latitude (for map placement).
+    ai_context:
+      instructions: Average postcode-centroid latitude (for map placement).
+  - name: Avg Longitude
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("LONGITUDE")
+    description: Average postcode-centroid longitude (for map placement).
+    ai_context:
+      instructions: Average postcode-centroid longitude (for map placement).
+  - name: Companies
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(DISTINCT "COMPANY_NUMBER")
+    description: Number of companies (distinct company numbers) in the sample.
+    ai_context:
+      instructions: Number of companies (distinct company numbers) in the sample.
+  - name: Median Age (Years)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MEDIAN("AGE_YEARS")
+    description: Median years since incorporation, survivors only.
+    ai_context:
+      instructions: Median years since incorporation, survivors only.

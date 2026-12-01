@@ -1,0 +1,59 @@
+slug: recruitment-desk-market-pulse
+title: Recruitment Desk & Market Pulse
+company: None (synthetic lawyer moves; firm names are labels only)
+layer: uk-legal-market
+summary: >-
+  A UK legal recruitment desk reads the lateral market: where lawyers are moving, which firms are
+  winning and losing talent, and where the fee pool sits. Three pages: a market pulse of KPIs with
+  sparklines, a firm league table with trend sparklines, and a recruiter desk with fee KPIs, a
+  scenario model and an approach queue to approve, reject or ticket outreach to firms losing
+  lawyers. Built from one prompt as a demo; every chart is a native Astrato object on the layer.
+industry: hr
+function: sales
+persona: Legal recruiter or desk head at a UK recruitment firm
+archetype: command-centre
+look: >-
+  light; navy header band (#092952) with a text wordmark, pill tabs and an aqua "Export to Excel"
+  button; a period strip (3M / 6M / 12M / 36M) with the selection chips; white cards with a coloured
+  top edge on a pale page, a quiet WebGL contour shader behind them; KPI cards carry a native area
+  sparkline; violet, aqua, navy and orange series; Lato and Roboto from Google Fonts
+tabs:
+  - Market pulse — how is the lateral market moving? Six KPIs (lawyers tracked, joiners, leavers, net moves, open roles, churn index) against the prior period with sparklines, joiners and leavers by month, moves by firm type, net moves by practice area and joiners by PQE band
+  - Firms & practices — who is winning and losing talent? A firm league table with a net-moves trend column, the top 12 net gainers and open roles by HQ region
+  - Recruiter desk — where is the fee pool, and whom do we approach? Placements, fees, average fee and days to fill; fees by practice area; days to fill by firm type; a scenario model (lateral demand, fee rate, time to fill) and an approach queue to approve, reject or raise a ticket
+patterns:
+  - kpi-sparkline-comparison
+  - table-sparklines
+  - selection-bar
+  - xlsx-export
+charts: [kpi, sparkline, line, area, pie, bar, table, table-sparklines]
+interactions: [click-to-filter, tabs, period-picker, chips, sliders, approve-decline, deep-link]
+workflows: [outreach-approval]
+writeback: false
+exports: [xlsx]
+objects: 16  # Recruiter desk, the busiest page: 4 KPI sparklines, 2 bars; Market pulse has 6 sparklines and 4 charts; every number in the KPI cards and the scenario baseline is a direct governed query
+start_here:
+  - project/src/app.ts — the shell (period strip, selection chips, hash router, Excel export), the KPI row and the three pages, the mocked scenario and approach queue
+  - project/src/lib.ts — the field catalog, a cached query helper and the chart factory that compiles a small spec, themes it with operations and mounts it
+  - project/src/xlsx.ts — a multi-sheet .xlsx writer with no library
+  - project/src/shader.ts — the contour background shader
+capabilities:
+  - simulated-workflow — project/src/app.ts:281
+  - what-if — project/src/app.ts:228
+  - excel-export — project/src/xlsx.ts:90
+stealable:
+  - "A KPI row from one list of definitions: each card is a governed number, its change on the prior period of the same length (two queries) coloured by whether up is good, and a native area sparkline on the same measure — project/src/app.ts:86"
+  - "A period picker as a window over the months the layer holds: the current and the previous window of the same length become inList filters on Month Label, so every KPI has a like-for-like comparison — project/src/app.ts:450"
+  - "Click-to-filter across the page through one selection group: the app listens to the active selections, shows them as chips with Clear selection, and re-runs its own governed queries with them — project/src/app.ts:498"
+  - "A league table with a trend column: a native table whose extra measure column is drawn as a mini line over Month Label — project/src/app.ts:172"
+  - "One chart factory: a small ChartSpec (type, dims, measures, filters, colour) compiled to a definition and themed with the visualisation's own operations, filtered to the operations each chart type supports — project/src/lib.ts:174"
+  - "A background shader that stops under prefers-reduced-motion — project/src/shader.ts:29"
+caveats:
+  - "Built from one prompt as a demo, not to the playbook's standard: the layer has no dimensions and no stored business questions; charts are built from raw fields and measures."
+  - "Synthetic data. The firm names in the data are real UK and US law firms used as labels for invented figures (and two banks' in-house teams); no affiliation is implied, and the app says so in its footer. Replace them with your own firms before showing it to anyone."
+  - "The scenario model is browser maths over three governed baseline numbers (src/app.ts:228), not a layer parameter: placements, fees and days to fill move by fixed rules."
+  - "The approach queue is mocked: approvals, rejections and ticket numbers live in localStorage (keys rdmp-history and rdmp-status, src/app.ts:274)."
+  - "KPI changes are worked out in the app from two governed queries (this period and the one before); there is no stored change measure."
+  - "No smoke test or kit gate was run on this copy; it builds (tsc and vite) and was screenshotted against the live layer."
+  - "Runs on @astrato-io/app-runtime 0.8, @astrato-io/sdk 0.7 and @astrato-io/visualizations 0.8 with Vite."
+  - "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."

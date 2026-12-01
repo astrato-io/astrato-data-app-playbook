@@ -1,0 +1,688 @@
+{
+  "fileVersion": 3,
+  "name": "NHS A&E Performance",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Attendances": {
+      "description": "Monthly A&E attendances and waits by trust and department type (synthetic, modelled on NHS England statistics).",
+      "source": {
+        "type": "table",
+        "table": "AE_ATTENDANCES",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      },
+      "fields": {
+        "Period": {
+          "source": "PERIOD",
+          "dataType": "date"
+        },
+        "Trust ID": {
+          "source": "TRUST_ID",
+          "dataType": "int"
+        },
+        "Attendances": {
+          "source": "ATTENDANCES",
+          "dataType": "int"
+        },
+        "Over 4 Hours": {
+          "source": "OVER_4_HOURS",
+          "dataType": "int"
+        },
+        "Within 4 Hours": {
+          "source": "WITHIN_4_HOURS",
+          "dataType": "int"
+        },
+        "Department Type": {
+          "source": "DEPARTMENT_TYPE",
+          "dataType": "string"
+        },
+        "Dta Over 12 Hours": {
+          "source": "DTA_OVER_12_HOURS",
+          "dataType": "int"
+        },
+        "Ambulance Arrivals": {
+          "source": "AMBULANCE_ARRIVALS",
+          "dataType": "int"
+        },
+        "Emergency Admissions": {
+          "source": "EMERGENCY_ADMISSIONS",
+          "dataType": "int"
+        },
+        "Over 12 Hours From Arrival": {
+          "source": "OVER_12_HOURS_FROM_ARRIVAL",
+          "dataType": "int"
+        }
+      }
+    },
+    "Trusts": {
+      "description": "Trusts with region, size band and teaching status (synthetic).",
+      "source": {
+        "type": "table",
+        "table": "TRUSTS",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      },
+      "fields": {
+        "Town": {
+          "source": "TOWN",
+          "dataType": "string"
+        },
+        "Region": {
+          "source": "REGION",
+          "dataType": "string"
+        },
+        "Teaching": {
+          "source": "TEACHING",
+          "dataType": "string"
+        },
+        "Trust ID": {
+          "source": "TRUST_ID",
+          "dataType": "int"
+        },
+        "Size Band": {
+          "source": "SIZE_BAND",
+          "dataType": "string"
+        },
+        "Trust Name": {
+          "source": "TRUST_NAME",
+          "dataType": "string"
+        }
+      }
+    }
+  },
+  "joins": [
+    {
+      "views": [
+        "Attendances",
+        "Trusts"
+      ],
+      "cardinality": "many-to-one",
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Attendances",
+                "field": "Trust ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Trusts",
+                "field": "Trust ID"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dimensions": {
+    "Department Type": {
+      "kind": "field",
+      "reference": {
+        "view": "Attendances",
+        "field": "Department Type"
+      },
+      "resultType": "string",
+      "description": "Type 1 major A&E, Type 2 specialty, Type 3 urgent treatment centre / walk-in."
+    },
+    "Month": {
+      "kind": "field",
+      "reference": {
+        "view": "Attendances",
+        "field": "Period"
+      },
+      "resultType": "date",
+      "dateLevel": "month",
+      "format": {
+        "pattern": "mmm yyyy"
+      }
+    },
+    "Period Axis": {
+      "kind": "periodAxis",
+      "periodAxis": {
+        "level": "month",
+        "period": "yearToDate",
+        "sources": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Period"
+            }
+          }
+        ],
+        "periodEnd": "latest"
+      },
+      "resultType": "date"
+    },
+    "Region": {
+      "kind": "field",
+      "reference": {
+        "view": "Trusts",
+        "field": "Region"
+      },
+      "resultType": "string"
+    },
+    "Region Drill": {
+      "kind": "drillthrough",
+      "levels": [
+        {
+          "reference": {
+            "dimension": "Region"
+          }
+        },
+        {
+          "reference": {
+            "dimension": "Trust"
+          }
+        }
+      ]
+    },
+    "Size Band": {
+      "kind": "field",
+      "reference": {
+        "view": "Trusts",
+        "field": "Size Band"
+      },
+      "resultType": "string"
+    },
+    "Teaching Trust": {
+      "kind": "field",
+      "reference": {
+        "view": "Trusts",
+        "field": "Teaching"
+      },
+      "resultType": "string"
+    },
+    "Town": {
+      "kind": "field",
+      "reference": {
+        "view": "Trusts",
+        "field": "Town"
+      },
+      "resultType": "string"
+    },
+    "Trust": {
+      "kind": "field",
+      "reference": {
+        "view": "Trusts",
+        "field": "Trust Name"
+      },
+      "resultType": "string"
+    },
+    "Year": {
+      "kind": "field",
+      "reference": {
+        "view": "Attendances",
+        "field": "Period"
+      },
+      "resultType": "date",
+      "dateLevel": "year",
+      "format": {
+        "pattern": "yyyy"
+      }
+    }
+  },
+  "measures": {
+    "12-Hour Trolley Waits": {
+      "description": "Patients waiting over 12 hours from a decision to admit.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Dta Over 12 Hours"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "12-Hour Wait Rate": {
+      "description": "12-hour waits from arrival as a share of attendances.",
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Over 12 Hours From Arrival"
+            }
+          }
+        ]
+      },
+      "m2": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Attendances"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "0.00%"
+      }
+    },
+    "12-Hour Waits from Arrival": {
+      "description": "Attendances spending more than 12 hours in A&E from arrival.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Over 12 Hours From Arrival"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "4-Hour Breaches": {
+      "description": "Attendances that took longer than 4 hours.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Over 4 Hours"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "4-Hour Performance %": {
+      "description": "Share of attendances admitted, transferred or discharged within 4 hours. NHS standard: 95% (interim target 78%).",
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Within 4 Hours"
+            }
+          }
+        ]
+      },
+      "m2": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Attendances"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Admission Rate": {
+      "description": "Emergency admissions as a share of attendances.",
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Emergency Admissions"
+            }
+          }
+        ]
+      },
+      "m2": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Attendances"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Ambulance Arrivals": {
+      "description": "Patients arriving by ambulance.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Ambulance Arrivals"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Attendances": {
+      "description": "A&E attendances.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Attendances"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Attendances YoY %": {
+      "description": "Year-to-date attendance growth against the same window last year.",
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Attendances"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      },
+      "periodAxis": {
+        "reference": {
+          "dimension": "Period Axis"
+        },
+        "comparisonPeriod": "year"
+      },
+      "periodComparison": {
+        "type": "growth",
+        "reference": {
+          "dimension": "Period Axis"
+        }
+      }
+    },
+    "Emergency Admissions": {
+      "description": "Admissions via A&E.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Attendances",
+              "field": "Emergency Admissions"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    }
+  },
+  "udfs": {},
+  "businessQuestions": {
+    "A&E headline performance": {
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "period"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "attendances",
+          "reference": {
+            "measure": "Attendances"
+          }
+        },
+        {
+          "key": "four_hour_performance",
+          "reference": {
+            "measure": "4-Hour Performance %"
+          }
+        },
+        {
+          "key": "trolley_waits",
+          "reference": {
+            "measure": "12-Hour Trolley Waits"
+          }
+        },
+        {
+          "key": "arrival_waits",
+          "reference": {
+            "measure": "12-Hour Waits from Arrival"
+          }
+        },
+        {
+          "key": "emergency_admissions",
+          "reference": {
+            "measure": "Emergency Admissions"
+          }
+        }
+      ],
+      "question": "A&E headline performance",
+      "dimensions": [
+        {
+          "key": "period",
+          "reference": {
+            "dimension": "Period Axis"
+          }
+        }
+      ],
+      "description": "Monthly A&E performance through the latest reporting date: attendances, four-hour performance, waits over 12 hours from decision to admit, waits over 12 hours from arrival, and emergency admissions."
+    },
+    "A&E monthly performance trend": {
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "month"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "attendances",
+          "reference": {
+            "measure": "Attendances"
+          }
+        },
+        {
+          "key": "four_hour_performance",
+          "reference": {
+            "measure": "4-Hour Performance %"
+          }
+        },
+        {
+          "key": "trolley_waits",
+          "reference": {
+            "measure": "12-Hour Trolley Waits"
+          }
+        },
+        {
+          "key": "arrival_waits",
+          "reference": {
+            "measure": "12-Hour Waits from Arrival"
+          }
+        },
+        {
+          "key": "emergency_admissions",
+          "reference": {
+            "measure": "Emergency Admissions"
+          }
+        }
+      ],
+      "question": "A&E monthly performance trend",
+      "dimensions": [
+        {
+          "key": "month",
+          "reference": {
+            "dimension": "Month"
+          }
+        }
+      ],
+      "description": "Monthly A&E trend for attendances, four-hour performance, 12-hour trolley waits after decision to admit, 12-hour waits from arrival, and emergency admissions."
+    },
+    "A&E trust performance league table": {
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "attendances"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "attendances",
+          "reference": {
+            "measure": "Attendances"
+          }
+        },
+        {
+          "key": "four_hour_performance",
+          "reference": {
+            "measure": "4-Hour Performance %"
+          }
+        },
+        {
+          "key": "trolley_waits",
+          "reference": {
+            "measure": "12-Hour Trolley Waits"
+          }
+        },
+        {
+          "key": "emergency_admissions",
+          "reference": {
+            "measure": "Emergency Admissions"
+          }
+        }
+      ],
+      "question": "A&E trust performance league table",
+      "dimensions": [
+        {
+          "key": "trust",
+          "reference": {
+            "dimension": "Trust"
+          }
+        },
+        {
+          "key": "region",
+          "reference": {
+            "dimension": "Region"
+          }
+        }
+      ],
+      "description": "A&E trust league table by region, showing attendances, four-hour performance, 12-hour trolley waits after decision to admit, and emergency admissions."
+    }
+  },
+  "layout": {}
+}

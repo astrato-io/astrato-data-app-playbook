@@ -1,0 +1,71 @@
+slug: airbnb-explorer
+title: Airbnb explorer
+company: None (public Inside Airbnb data for Boston)
+layer: inside-airbnb-boston
+summary: >-
+  A short-let market analyst explores every Boston listing in the public Inside Airbnb data: where
+  listings sit and what they charge, how hosts behave, how guests rate them, and how much of the
+  year they stay free. Clicking any bar opens a drill menu (keep only, exclude, or drill into the
+  next field), a Filters panel and a price-range histogram work like a booking site's, a Map tab
+  plots every listing, a Report tab builds a table or chart from ticked fields, and an Ask panel
+  answers questions through an OpenAI model that queries the layer with the page's filters.
+industry: leisure
+function: strategy
+persona: Short-let market analyst
+archetype: explorer
+look: >-
+  light; white page, one coral accent (#FF385C) after the booking-site look, Inter, a pill-shaped
+  metric switcher (Listings, Avg price, Rating, Nights free / yr) in the header, underlined icon
+  tabs, the Astrato app filter bar with the Ask and Filters buttons at its right, a four-number KPI
+  row; the Overview's charts are drawn by the app in IBCS notation (titles naming who, what, unit
+  and scope, grey context bars, the selected bar in the accent), the other tabs use native objects
+tabs:
+  - Overview — how many listings are there, at what price and rating, which neighbourhoods, room types and price bands hold them, and how has the market grown, by the date of its reviews?
+  - Map — where is every listing, and how does price, rating, availability or review count vary across the city?
+  - Neighbourhoods — which neighbourhoods are dearest, best rated and least booked, and which property types dominate?
+  - Hosts — how many hosts are Superhosts, how fast they respond, which cancellation policies they use, and which hosts run the most listings?
+  - Reviews — how have reviews grown month by month, how do guests score each category, and which listings collect the most reviews?
+  - Report — build my own table, bar, line or scatter from the fields on offer, and download it
+  - Availability — how many nights a year are free by room type, how many listings book instantly, how big are they, and what does each cancellation policy charge?
+patterns:
+  - selection-bar
+  - report-builder
+  - xlsx-export
+  - query-scheduler
+charts: [kpi, bar, line, table, scatter, histogram, map]
+interactions: [click-to-filter, drill-down, selection-bar, tabs, filter-drawer, range-slider, metric-switcher, breadcrumbs, search]
+workflows: []
+writeback: false
+exports: [xlsx, csv]
+objects: 17  # native bar, line and table objects: 5 on Neighbourhoods, 4 on Hosts, 3 on Reviews, 4 on Availability, and the Report tab's one; the Overview's five charts (IBCS notation), the KPI row, the two splits, the map and the price histogram are drawn by the app from its own queries
+start_here:
+  - project/src/config.ts — the whole dashboard as data: measures, KPIs, drill hierarchies, the Filters panel, the map and every tab's charts, by the layer's own names
+  - project/src/app.ts — shell, metric switcher, the app filter bar, manual selections and the drill menu wiring, tab mounting, the Ask panel hooks
+  - project/src/drill.ts — drill-down from a pending selection: the menu at the pointer, per-object paths and breadcrumbs
+  - project/src/chat.ts — the Ask panel: four tools over the Astrato engine, called by an OpenAI model through a dev-server proxy
+capabilities:
+  - drill-down — project/src/drill.ts:236
+  - report-builder — project/src/report.ts:89
+  - assistant — project/src/chat.ts:139
+  - excel-export — project/src/xlsx.ts:179
+  - map — project/src/map.ts:58
+stealable:
+  - "Drill-down built from a pending selection: selections are manual, a click opens a menu at the pointer (keep only, exclude, drill into a picked field), and the chart's dimension is swapped by pushing a new definition into the mounted instance, with breadcrumbs to step back — project/src/drill.ts:236"
+  - "The whole dashboard as one config object: tabs, charts, hierarchies, KPIs, filters and the map name layer fields as `Name (View)`, resolved to field keys at boot so a typo fails with the list of what exists — project/src/config.ts:1"
+  - "KPI row as one query for every total that turns the applied selections into engine filters itself, so the headline numbers follow the drill — project/src/kpis.ts:49"
+  - "A booking-site Filters panel that edits a draft and counts what the draft would show before it applies; amenities that must all match are resolved to listing ids the app selects — project/src/filters.ts:89"
+  - "Price-range filter as a histogram with a two-handle slider, binned in the app from one query, on a domain fixed by the first unfiltered read — project/src/range.ts:58"
+  - "Ask panel: an OpenAI model with four tools (query_data, distinct_values, set_dashboard_filter, clear_dashboard_filters) run in the browser through the Astrato engine under the page's selections; the API key stays in a Vite dev-server proxy — project/src/chat.ts:139"
+  - "Every listing on a Leaflet map from one app query, coloured in five quantile classes of the chosen metric, with text latitude and longitude parsed and bad rows dropped — project/src/map.ts:58"
+  - "Report tab: tick fields from a rail to build a table, bar, line or scatter as a mounted object that follows the page's filters, then download it as Excel or CSV — project/src/report.ts:89"
+  - "A dependency-free single-sheet .xlsx writer (stored zip entries plus CRC-32) — project/src/xlsx.ts:179"
+caveats:
+  - "The Ask panel needs an OpenAI API key in a gitignored `.env.local` (OPENAI_API_KEY, optional VITE_OPENAI_MODEL) and works only under `astrato dev`: the key is added by a Vite dev-server proxy (vite.config.ts), and a published app has no server, so in the published app the panel says it is unavailable."
+  - "No stored business question is used. The layer's 11 questions are throwaway bar-chart questions and none is exported here; every object reads layer measures or raw columns directly."
+  - "The layer is rough and the app works around it: Listings is read three times in the original (two copies are left out of layer.json here), several numeric-looking columns are text (Price, Number Of Reviews, Availability 365, Latitude, Longitude), and the stored Name dimension compiled to invalid SQL, so the raw column is used. `# Listings` counts listings with at least one review (a distinct count over Reviews), not all listings."
+  - "Superhost and Instant Bookable hold t/f, which a mounted chart cannot relabel, so they are app-drawn split bars and Filters toggles rather than native charts."
+  - "The Overview's charts, the KPI row, the map and the price histogram are drawn by the app from its own queries, not native Astrato objects."
+  - "The header shows a placeholder mark (src/assets) and a coral accent; the live demo shows the booking site's own logo, which is not included here."
+  - "Runs on @astrato-io/visualizations 0.8 and app-runtime 0.8 with Vite and TypeScript (`npm run build` runs tsc then vite build). No smoke test or compile check is shipped."
+  - "layer.json and layer.ossie.yaml were written from a field-by-field read of the published layer over MCP, not from the server's own export: views, fields, joins, the two dimensions and the two measures the app uses are complete; the layer's other seven measures, fifteen dimensions and its 11 questions are left out."
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource and database are placeholders too.

@@ -1,0 +1,63 @@
+slug: nhs-ae-performance
+title: NHS A&E Performance
+company: None (synthetic data shaped like NHS England's monthly A&E statistics; 38 made-up trusts)
+layer: nhs-ae-synthetic
+summary: >-
+  A regional urgent-care lead asks how A&E departments are doing against the four-hour standard,
+  where the pressure is, and what extra capacity would buy. One board: a metric switcher across the
+  top, four KPI cards with monthly mini lines, a bar chart to drill from region to trust or any
+  other dimension, a monthly trend, department-type and size-band breakdowns, and a trust table
+  with sparkline columns. A capacity scenario panel models four levers in the browser and carries
+  a mocked submit-and-approve trail; the selection exports to Excel. The data is synthetic.
+industry: healthcare
+function: operations
+persona: Regional urgent and emergency care lead
+archetype: explorer
+look: >-
+  light, with a dark mode button; slow pale-blue WebGL ribbons behind white cards; NHS blue
+  (#005eb8, #41b6e6 in dark mode) for every bar, line and primary button; Inter page text, Material
+  Icons for table glyphs; a header with the title, the data range and the 95% / 78% targets, a
+  segmented metric switcher, Export to Excel and Capacity scenario; a filter bar with chips, Apply,
+  Cancel and Clear all; each card titled "<metric> by <dimension>" with a By select. The published
+  demo shows the NHS logo beside the title; it is not in this repository
+tabs:
+  - Board (one page) — are we meeting the four-hour standard, where, and for whom? Metric switcher (attendances, 4-hour %, 4-hour breaches, 12-hour waits, admission rate, ambulances), four KPI cards with mini lines (attendances, 4-hour %, 12-hour waits from arrival, trolley waits over 12 hours), attendances by region (hero bar, drillable), by month, by department type, by size band, and a trust table with attendance, 4-hour and 12-hour trend columns
+  - Capacity scenario (side panel) — what would extra beds, same-day emergency care, faster discharge and more ED cover do to the four-hour rate? Four sliders over the live baseline for the current selection, the result against the 78% interim target and the 95% standard, breaches avoided and 12-hour waits, Save draft, Submit for approval, Approve or Reject, and a decision trail
+patterns:
+  - selection-bar
+  - table-sparklines
+  - in-app-calc-engine
+  - xlsx-export
+charts: [kpi, sparkline, bar, line, table, table-sparklines]
+interactions: [click-to-drill, click-to-filter, selection-bar, metric-switcher, dimension-select, sliders, dark-mode]
+workflows: [maker-checker-approval]
+writeback: false
+exports: [xlsx]
+objects: 6  # the filter bar and five charts (region bar, month line, department-type bar, size-band bar, trust table), all mounted at load; the KPI row is one app query drawn by the app
+start_here:
+  - project/src/config.ts — the whole board as data: KPIs, metric choices, drill hierarchies, the five charts
+  - project/src/app.ts — header, metric switcher, filter bar, KPI row and board, all on one selection group with manual apply
+  - project/src/drill.ts — drill-down built from pending selections: a menu at the pointer with Keep only, Drill into … by, Cancel
+  - project/src/objects.ts — one mounted object whose dimension, measure and date grain change through updateInstance
+  - project/src/workflow.ts — Excel export and the capacity scenario with its mocked approval trail
+capabilities:
+  - drill-down — project/src/drill.ts:174
+  - what-if — project/src/workflow.ts:93
+  - simulated-workflow — project/src/workflow.ts:84
+  - excel-export — project/src/workflow.ts:39
+stealable:
+  - "Drill-down from what the packages ship: a click is only a pending selection, so the page attributes it to the object under the pointer and opens a menu — keep only this, drill into it by the next level or any other dimension, or cancel — project/src/drill.ts:174"
+  - "Swapping a chart's dimension or measure without remounting: compile a new definition against live metadata and push it with updateInstance, which keeps the instance, its selection group and its place — project/src/objects.ts:293"
+  - "One query for the whole KPI row, re-run on every applied selection and turned into filters by hand, because a plain query does not read the selection group the way a chart does — project/src/kpis.ts:99"
+  - "A minimal .xlsx writer (stored zip entries, inline strings, CRC-32) instead of a megabyte-sized dependency for one export — project/src/xlsx.ts:179"
+  - "A soft WebGL background at a third of screen resolution that stops when the tab is hidden and draws one still frame under prefers-reduced-motion — project/src/shader.ts:51"
+  - "Field lookup by name with a boot-time failure that lists what the layer does expose, so a mistyped name never shows up as an empty chart — project/src/fields.ts:1"
+caveats:
+  - "Synthetic data: 38 made-up trusts, Jan 2023 – Sep 2026, generated for the demo and shaped like NHS England's monthly A&E Attendances and Emergency Admissions statistics. The generator is not in this repository. Trust names are a real town plus a generic suffix (for example \"<town> General Hospital NHS Trust\"), so some read like real hospitals; none of the figures are theirs."
+  - "The capacity scenario is illustrative arithmetic (each lever adds a fixed number of points to the four-hour rate), not a model of patient flow."
+  - "Save, submit and approve are mocked: plans and the decision trail live in localStorage (key nhs-ae-scenarios) in one browser, and Approve is open to anyone (labelled 'Approve (as COO)')."
+  - "workflow.ts's header comment and two field names (profit, margin) are left over from a retail template the app was built from; the panel itself talks about four-hour performance and breaches."
+  - "One page, no tabs: the trust table sits below the fold at 1440×900."
+  - "The published demo shows the NHS logo beside the title; it is a protected mark, so it is not in this repository and the header here shows the title alone."
+  - Runs on @astrato-io/visualizations 0.8 and app-runtime 0.8 with Vite.
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

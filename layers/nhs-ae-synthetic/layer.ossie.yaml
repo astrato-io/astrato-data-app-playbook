@@ -1,0 +1,196 @@
+# Apache Ossie projection of layer.json, written for this playbook from the layer's definitions (not the
+# Astrato export, which also carries Astrato-only extensions). Time axes, drill-throughs and buckets have no
+# Ossie form and are only in layer.json. Replace YOUR_DATABASE / YOUR_SCHEMA with your own.
+version: 0.1.1
+name: NHS A&E Performance
+datasets:
+  - name: Attendances
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."AE_ATTENDANCES"'
+    description: Monthly A&E attendances and waits by trust and department type (synthetic, modelled on NHS England statistics).
+    fields:
+      - name: Period
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PERIOD"'
+        dimension: {}
+      - name: Trust ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TRUST_ID"'
+        dimension: {}
+      - name: Attendances
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ATTENDANCES"'
+        dimension: {}
+      - name: Over 4 Hours
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OVER_4_HOURS"'
+        dimension: {}
+      - name: Within 4 Hours
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WITHIN_4_HOURS"'
+        dimension: {}
+      - name: Department Type
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DEPARTMENT_TYPE"'
+        dimension: {}
+      - name: Dta Over 12 Hours
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DTA_OVER_12_HOURS"'
+        dimension: {}
+      - name: Ambulance Arrivals
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AMBULANCE_ARRIVALS"'
+        dimension: {}
+      - name: Emergency Admissions
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EMERGENCY_ADMISSIONS"'
+        dimension: {}
+      - name: Over 12 Hours From Arrival
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OVER_12_HOURS_FROM_ARRIVAL"'
+        dimension: {}
+  - name: Trusts
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."TRUSTS"'
+    description: Trusts with region, size band and teaching status (synthetic).
+    fields:
+      - name: Town
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TOWN"'
+        dimension: {}
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+        dimension: {}
+      - name: Teaching
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TEACHING"'
+        dimension: {}
+      - name: Trust ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TRUST_ID"'
+        dimension: {}
+      - name: Size Band
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SIZE_BAND"'
+        dimension: {}
+      - name: Trust Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TRUST_NAME"'
+        dimension: {}
+metrics:
+  - name: 12-Hour Trolley Waits
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("DTA_OVER_12_HOURS")
+    description: Patients waiting over 12 hours from a decision to admit.
+    ai_context:
+      instructions: Patients waiting over 12 hours from a decision to admit.
+  - name: 12-Hour Wait Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("OVER_12_HOURS_FROM_ARRIVAL") / SUM("ATTENDANCES")
+    description: 12-hour waits from arrival as a share of attendances.
+    ai_context:
+      instructions: 12-hour waits from arrival as a share of attendances.
+  - name: 12-Hour Waits from Arrival
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("OVER_12_HOURS_FROM_ARRIVAL")
+    description: Attendances spending more than 12 hours in A&E from arrival.
+    ai_context:
+      instructions: Attendances spending more than 12 hours in A&E from arrival.
+  - name: 4-Hour Breaches
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("OVER_4_HOURS")
+    description: Attendances that took longer than 4 hours.
+    ai_context:
+      instructions: Attendances that took longer than 4 hours.
+  - name: 4-Hour Performance %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("WITHIN_4_HOURS") / SUM("ATTENDANCES")
+    description: "Share of attendances admitted, transferred or discharged within 4 hours. NHS standard: 95% (interim target 78%)."
+    ai_context:
+      instructions: "Share of attendances admitted, transferred or discharged within 4 hours. NHS standard: 95% (interim
+        target 78%)."
+  - name: Admission Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("EMERGENCY_ADMISSIONS") / SUM("ATTENDANCES")
+    description: Emergency admissions as a share of attendances.
+    ai_context:
+      instructions: Emergency admissions as a share of attendances.
+  - name: Ambulance Arrivals
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("AMBULANCE_ARRIVALS")
+    description: Patients arriving by ambulance.
+    ai_context:
+      instructions: Patients arriving by ambulance.
+  - name: Attendances
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("ATTENDANCES")
+    description: A&E attendances.
+    ai_context:
+      instructions: A&E attendances.
+  - name: Attendances YoY %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- REFERENCE ONLY: growth of this aggregate on the time axis "Period Axis" (current period against the one
+            before); Ossie has no period comparison.
+
+            SUM("ATTENDANCES")
+    description: Year-to-date attendance growth against the same window last year.
+    ai_context:
+      instructions: Year-to-date attendance growth against the same window last year.
+  - name: Emergency Admissions
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("EMERGENCY_ADMISSIONS")
+    description: Admissions via A&E.
+    ai_context:
+      instructions: Admissions via A&E.

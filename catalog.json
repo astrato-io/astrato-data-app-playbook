@@ -115,6 +115,352 @@
       "screenshots": []
     },
     {
+      "slug": "airbnb-explorer",
+      "title": "Airbnb explorer",
+      "company": "None (public Inside Airbnb data for Boston)",
+      "layer": "inside-airbnb-boston",
+      "summary": "A short-let market analyst explores every Boston listing in the public Inside Airbnb data: where listings sit and what they charge, how hosts behave, how guests rate them, and how much of the year they stay free. Clicking any bar opens a drill menu (keep only, exclude, or drill into the next field), a Filters panel and a price-range histogram work like a booking site's, a Map tab plots every listing, a Report tab builds a table or chart from ticked fields, and an Ask panel answers questions through an OpenAI model that queries the layer with the page's filters.",
+      "industry": "leisure",
+      "function": "strategy",
+      "persona": "Short-let market analyst",
+      "archetype": "explorer",
+      "look": "light; white page, one coral accent (#FF385C) after the booking-site look, Inter, a pill-shaped metric switcher (Listings, Avg price, Rating, Nights free / yr) in the header, underlined icon tabs, the Astrato app filter bar with the Ask and Filters buttons at its right, a four-number KPI row; the Overview's charts are drawn by the app in IBCS notation (titles naming who, what, unit and scope, grey context bars, the selected bar in the accent), the other tabs use native objects",
+      "tabs": [
+        "Overview — how many listings are there, at what price and rating, which neighbourhoods, room types and price bands hold them, and how has the market grown, by the date of its reviews?",
+        "Map — where is every listing, and how does price, rating, availability or review count vary across the city?",
+        "Neighbourhoods — which neighbourhoods are dearest, best rated and least booked, and which property types dominate?",
+        "Hosts — how many hosts are Superhosts, how fast they respond, which cancellation policies they use, and which hosts run the most listings?",
+        "Reviews — how have reviews grown month by month, how do guests score each category, and which listings collect the most reviews?",
+        "Report — build my own table, bar, line or scatter from the fields on offer, and download it",
+        "Availability — how many nights a year are free by room type, how many listings book instantly, how big are they, and what does each cancellation policy charge?"
+      ],
+      "patterns": [
+        "selection-bar",
+        "report-builder",
+        "xlsx-export",
+        "query-scheduler"
+      ],
+      "charts": [
+        "kpi",
+        "bar",
+        "line",
+        "table",
+        "scatter",
+        "histogram",
+        "map"
+      ],
+      "interactions": [
+        "click-to-filter",
+        "drill-down",
+        "selection-bar",
+        "tabs",
+        "filter-drawer",
+        "range-slider",
+        "metric-switcher",
+        "breadcrumbs",
+        "search"
+      ],
+      "workflows": [],
+      "writeback": false,
+      "exports": [
+        "xlsx",
+        "csv"
+      ],
+      "objects": 17,
+      "start_here": [
+        {
+          "project/src/config.ts — the whole dashboard as data": "measures, KPIs, drill hierarchies, the Filters panel, the map and every tab's charts, by the layer's own names"
+        },
+        "project/src/app.ts — shell, metric switcher, the app filter bar, manual selections and the drill menu wiring, tab mounting, the Ask panel hooks",
+        {
+          "project/src/drill.ts — drill-down from a pending selection": "the menu at the pointer, per-object paths and breadcrumbs"
+        },
+        {
+          "project/src/chat.ts — the Ask panel": "four tools over the Astrato engine, called by an OpenAI model through a dev-server proxy"
+        }
+      ],
+      "capabilities": [
+        "drill-down — project/src/drill.ts:236",
+        "report-builder — project/src/report.ts:89",
+        "assistant — project/src/chat.ts:139",
+        "excel-export — project/src/xlsx.ts:179",
+        "map — project/src/map.ts:58"
+      ],
+      "stealable": [
+        "Drill-down built from a pending selection: selections are manual, a click opens a menu at the pointer (keep only, exclude, drill into a picked field), and the chart's dimension is swapped by pushing a new definition into the mounted instance, with breadcrumbs to step back — project/src/drill.ts:236",
+        "The whole dashboard as one config object: tabs, charts, hierarchies, KPIs, filters and the map name layer fields as `Name (View)`, resolved to field keys at boot so a typo fails with the list of what exists — project/src/config.ts:1",
+        "KPI row as one query for every total that turns the applied selections into engine filters itself, so the headline numbers follow the drill — project/src/kpis.ts:49",
+        "A booking-site Filters panel that edits a draft and counts what the draft would show before it applies; amenities that must all match are resolved to listing ids the app selects — project/src/filters.ts:89",
+        "Price-range filter as a histogram with a two-handle slider, binned in the app from one query, on a domain fixed by the first unfiltered read — project/src/range.ts:58",
+        "Ask panel: an OpenAI model with four tools (query_data, distinct_values, set_dashboard_filter, clear_dashboard_filters) run in the browser through the Astrato engine under the page's selections; the API key stays in a Vite dev-server proxy — project/src/chat.ts:139",
+        "Every listing on a Leaflet map from one app query, coloured in five quantile classes of the chosen metric, with text latitude and longitude parsed and bad rows dropped — project/src/map.ts:58",
+        "Report tab: tick fields from a rail to build a table, bar, line or scatter as a mounted object that follows the page's filters, then download it as Excel or CSV — project/src/report.ts:89",
+        "A dependency-free single-sheet .xlsx writer (stored zip entries plus CRC-32) — project/src/xlsx.ts:179"
+      ],
+      "caveats": [
+        "The Ask panel needs an OpenAI API key in a gitignored `.env.local` (OPENAI_API_KEY, optional VITE_OPENAI_MODEL) and works only under `astrato dev`: the key is added by a Vite dev-server proxy (vite.config.ts), and a published app has no server, so in the published app the panel says it is unavailable.",
+        "No stored business question is used. The layer's 11 questions are throwaway bar-chart questions and none is exported here; every object reads layer measures or raw columns directly.",
+        "The layer is rough and the app works around it: Listings is read three times in the original (two copies are left out of layer.json here), several numeric-looking columns are text (Price, Number Of Reviews, Availability 365, Latitude, Longitude), and the stored Name dimension compiled to invalid SQL, so the raw column is used. `# Listings` counts listings with at least one review (a distinct count over Reviews), not all listings.",
+        "Superhost and Instant Bookable hold t/f, which a mounted chart cannot relabel, so they are app-drawn split bars and Filters toggles rather than native charts.",
+        "The Overview's charts, the KPI row, the map and the price histogram are drawn by the app from its own queries, not native Astrato objects.",
+        "The header shows a placeholder mark (src/assets) and a coral accent; the live demo shows the booking site's own logo, which is not included here.",
+        "Runs on @astrato-io/visualizations 0.8 and app-runtime 0.8 with Vite and TypeScript (`npm run build` runs tsc then vite build). No smoke test or compile check is shipped.",
+        "layer.json and layer.ossie.yaml were written from a field-by-field read of the published layer over MCP, not from the server's own export: views, fields, joins, the two dimensions and the two measures the app uses are complete; the layer's other seven measures, fifteen dimensions and its 11 questions are left out.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource and database are placeholders too."
+      ],
+      "path": "examples/airbnb-explorer/",
+      "readme": "examples/airbnb-explorer/README.md",
+      "screenshots": [
+        "examples/airbnb-explorer/screenshots/availability.png",
+        "examples/airbnb-explorer/screenshots/hosts.png",
+        "examples/airbnb-explorer/screenshots/map.png",
+        "examples/airbnb-explorer/screenshots/neighbourhoods.png",
+        "examples/airbnb-explorer/screenshots/overview.png",
+        "examples/airbnb-explorer/screenshots/report.png",
+        "examples/airbnb-explorer/screenshots/reviews.png"
+      ]
+    },
+    {
+      "slug": "companies-house-mapped",
+      "title": "Companies House, Mapped",
+      "company": "None (public Companies House Basic Company Data)",
+      "layer": "companies-house-towns",
+      "summary": "Company age and incorporation trends in 12 English towns from the Companies House register, for a local economic development officer asking how established a town's businesses are, which sectors are growing, and where new companies cluster. A side column of KPIs and six native objects beside a full-height postcode map, all on one selection.",
+      "industry": "public-sector",
+      "function": "strategy",
+      "persona": "Local economic development officer",
+      "archetype": "explorer",
+      "look": "light, a government-service look: blue header band with the service name and an \"unofficial\" note, grey page, square controls with a yellow focus ring, a sticky filter row; left column of KPIs and cards, right a Leaflet map pinned full height with postcode clusters sized by companies and coloured pale to dark blue by median age",
+      "tabs": [
+        "Side column — how old are this town's companies, how many are established or new, and how did incorporations change? (headline, four KPIs, four conditional KPIs with their rule printed)",
+        "Charts — age bands, a 5-year age distribution, incorporations per year, status mix, sector mix with YoY and the oldest companies still registered, each click-to-filter",
+        "Map — where do the town's companies cluster, and how old are they there? (click a cluster to filter the page to its postcodes)"
+      ],
+      "patterns": [
+        "selection-bar"
+      ],
+      "charts": [
+        "bar",
+        "line",
+        "table"
+      ],
+      "interactions": [
+        "click-to-filter",
+        "selection-bar"
+      ],
+      "workflows": [],
+      "writeback": false,
+      "exports": [
+        "csv"
+      ],
+      "objects": 6,
+      "start_here": [
+        "project/src/app.ts — the page, the six native objects, the KPI queries, filters and map clicks as selections, the CSV export",
+        "project/src/queries.ts — runtime queries, and remapping chart selections on stored dimensions onto their raw fields",
+        "project/src/map.ts — postcode clusters per zoom, sized and coloured from one governed query"
+      ],
+      "capabilities": [
+        "map — project/src/map.ts:36"
+      ],
+      "stealable": [
+        "Chart clicks select on a stored dimension, which the runtime query API refuses as a filter: selectionFilters remaps each one onto the raw field behind it — project/src/queries.ts:42",
+        "Filters and map clicks written as selections on the raw fields behind the dimensions, so charts, KPIs and the map share one selection — project/src/app.ts:116",
+        "KPIs in three small parallel queries painted as each arrives, so a slow period comparison never holds back the counts — project/src/app.ts:161",
+        "Period comparison where YoY is unfair: 2026 is a part year, so YoY compares 2025 with 2024 and the rolling 12 months is labelled \"not YoY\" — project/src/config.ts:54",
+        "Postcodes clustered into a screen-sized grid at each zoom, sized by companies and coloured by a company-weighted median age — project/src/map.ts:58",
+        "Download companies by postcode (CSV): the map's own query under the current selections — project/src/app.ts:246"
+      ],
+      "caveats": [
+        "Public data: a seeded sample of 5,000 live companies in each of 12 towns from the Companies House register of 1 Oct 2026; town sizes are not proportional and counts are of the sample.",
+        "No dissolved companies in the extract, so there is no survival or failure rate (the page says so); ages are ages of survivors.",
+        "The map colours a cluster by a company-weighted mean of postcode medians, not a true median.",
+        "The incorporations-per-year axis is crowded (1869 onwards). No image export.",
+        "The live app's header carries a government-service logo; this copy replaces it with a plain wordmark. The rest of the look is unchanged.",
+        "Runs on @astrato-io/visualizations 0.8, app-runtime 0.8 and sdk 0.7 with Vite and TypeScript.",
+        "The layer files were written from MCP read tools, not the engine's V3 export: they carry names, descriptions, formats and stored questions, not the measure formulas (see the layer README).",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/companies-house-mapped/",
+      "readme": "examples/companies-house-mapped/README.md",
+      "screenshots": [
+        "examples/companies-house-mapped/screenshots/charts.png",
+        "examples/companies-house-mapped/screenshots/overview.png"
+      ]
+    },
+    {
+      "slug": "crew-pocket",
+      "title": "Crew Pocket",
+      "company": "None (fictional crews on synthetic data)",
+      "layer": "crew-pocket",
+      "summary": "A phone-first app for site crews, cleaners and drivers who have never had data, with an office board behind it. A crew member picks their name and sees one answer: what is my next job, and is it ready? Ready is defined once in the layer (materials, permit, access, weather), a blocked job goes to the office with a reason, and the office sees what needs it today and what happens if a delivery slips. Built from one prompt; the app shows that prompt under its \"?\" button.",
+      "industry": "field-services",
+      "function": "operations",
+      "persona": "Crew member on a phone; operations coordinator in the office",
+      "archetype": "workbench",
+      "look": "light, phone-first at 390 px; warm paper background (#FBF7F0) with a slow WebGL hi-vis orange glow and a faint safety-tape stripe (paused under prefers-reduced-motion); orange accent (#F26A1B), green (#1F9D62) for ready and red (#D8423A) for blocked; Barlow and Barlow Condensed; big tap targets, a bottom tab bar (Next job, My week, Office), bottom sheets and toasts with Undo; on a desktop the same single column sits centred",
+      "tabs": [
+        "Who is checking in? — tap your name (grouped by crew), or \"I am in the office\"",
+        "Next job — what is my next job, is it ready, and if not, what is missing? A hero card with a READY / BLOCKED badge and the four checks, Done and Blocked buttons, then the rest of the day in order and the next 8 working days ready against blocked",
+        "My week — how did my week go? A streak of days with every job done, three KPIs with a change on last week and a mini area chart, this week day by day, wins, and a spreadsheet of my week",
+        "Office — what needs me today? Three KPIs, the queue of blocked requests and finished jobs to approve or sign off, a what-if for a delivery that slips one or two days, what is holding jobs up by crew, and every crew's ready rate with a mini chart; a spreadsheet of the job board"
+      ],
+      "patterns": [
+        "kpi-sparkline-comparison",
+        "role-switcher",
+        "xlsx-export"
+      ],
+      "charts": [
+        "kpi",
+        "sparkline",
+        "area",
+        "bar",
+        "stacked-bar"
+      ],
+      "interactions": [
+        "tabs",
+        "role-switcher",
+        "compare"
+      ],
+      "workflows": [
+        "blocked-job-request",
+        "completion-sign-off",
+        "crew-warning"
+      ],
+      "writeback": false,
+      "exports": [
+        "xlsx"
+      ],
+      "objects": 12,
+      "start_here": [
+        {
+          "project/src/app.ts — the whole app": "the name picker, the three tabs, the blocked-job sheet, the office queue, the slip what-if and both spreadsheets; browser-only state in localStorage"
+        },
+        "project/src/data.ts — the two governed queries (every job in the coming days with Jobs Ready per row, and history by worker and day) and the four checks in plain words",
+        "project/src/charts.ts — every chart as a small spec compiled into a native object, themed with operations, mounted in a queue and cleared per screen",
+        "project/src/layer.ts — field lookup by name and the direct engine query that returns plain rows"
+      ],
+      "capabilities": [
+        "what-if — project/src/app.ts:678",
+        "simulated-workflow — project/src/app.ts:630",
+        "role-switcher — project/src/app.ts:213",
+        "excel-export — project/src/app.ts:594"
+      ],
+      "stealable": [
+        "One governed definition of \"ready\" read per row: the jobs query groups by Job ID and asks for Jobs Ready, so each job's READY / BLOCKED badge is the layer's measure, not an app rule — project/src/data.ts:75",
+        "Checks in plain words: the four flags become sentences (\"Concrete blocks x300 here by Mon 12 Oct\", \"Facilities desk confirmed access\") and a short reason for the badge — project/src/data.ts:107",
+        "A blocked button that opens a bottom sheet of reasons, the likeliest first, and sends the request to the office queue — project/src/app.ts:279",
+        "Delivery-slip what-if: the office picks 1 or 2 days and a supplier, sees which ready jobs turn red, can warn the crew members affected, and the result is checked against the governed Jobs Ready If Delivery Slips measures — project/src/app.ts:678",
+        "A chart queue per screen: mount() queues a spec, flush() compiles and mounts them, clear() removes the screen's instances before the next render — project/src/charts.ts:61",
+        "A shader background that pauses under prefers-reduced-motion — project/src/shader.ts:73"
+      ],
+      "caveats": [
+        "Built from one prompt as a demo, not to the playbook's standard: the layer has no stored business questions and no dimensions; charts are built from measures and raw fields directly.",
+        "Runs on the older package names @astrato/app-runtime 0.2, @astrato/sdk 0.4 and @astrato/visualizations 0.6.0, not the @astrato-io packages the other examples use. Moving it means renaming the imports and re-checking the chart operations.",
+        "Nothing is written back. Who you are, finished jobs, blocked requests, approvals and crew warnings live in localStorage (key crew-pocket-v1, src/app.ts:29); two blocked requests are seeded so the office queue is never empty.",
+        "\"Today\" is fixed at Wed 14 Oct 2026 in src/data.ts:5 to match the synthetic data, with the weeks hard-coded beside it.",
+        "KPI values and their changes on last week are worked out in the browser from the history query; the mini charts beside them are native objects on the same measures.",
+        "The per-supplier what-if is an app calculation on the delivery slack; only the all-suppliers case is checked against the governed slip measures.",
+        "No selections or click-to-filter: every chart is fixed to the signed-in worker or to all crews.",
+        "The charts.ts header mentions a Gantt that the app does not draw.",
+        "Worker, site and supplier names are invented by the data generator, which is not included.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/crew-pocket/",
+      "readme": "examples/crew-pocket/README.md",
+      "screenshots": [
+        "examples/crew-pocket/screenshots/my-week.png",
+        "examples/crew-pocket/screenshots/next-job.png",
+        "examples/crew-pocket/screenshots/office.png",
+        "examples/crew-pocket/screenshots/picker.png",
+        "examples/crew-pocket/screenshots/what-if.png"
+      ]
+    },
+    {
+      "slug": "dispatch-board",
+      "title": "Dispatch Board",
+      "company": "Northline Field Services (fictional field-service operator)",
+      "layer": "dispatch-board",
+      "summary": "A field-service dispatcher at 11:30 on a working day sees which of 80 jobs across Greater Manchester will miss their time window and decides which van should take each late job. Pick a late job and a driver, or drag the job onto a driver row, and the whole day's on-time rate, late jobs and overtime cost are recalculated in the semantic layer before the move is confirmed. One screen: KPIs with 14-day sparklines, a live map, a late-job queue with the best fix for each, a timeline by driver, a driver table and an approval trail with undo.",
+      "industry": "transport",
+      "function": "operations",
+      "persona": "Dispatcher, field-service operations",
+      "archetype": "workbench",
+      "look": "light; white cards with soft shadows on a pale grey-green page with a slow, restrained background shader; navy (#274C77) for vans and routes, teal (#1F9D8A) on time, amber (#F0A02E) at risk, red (#E5484D) late; Manrope from a public font CDN; a header with the operator and day, a \"+15% jobs\" switch, an \"Off sick\" driver picker, Undo and Export Excel; one long page at 1440, no tabs",
+      "tabs": [
+        "Board — which jobs are running late right now, where are the vans, and which driver should take each late job?"
+      ],
+      "patterns": [
+        "kpi-sparkline-comparison",
+        "table-sparklines",
+        "xlsx-export"
+      ],
+      "charts": [
+        "kpi",
+        "sparkline",
+        "line",
+        "heatmap",
+        "map",
+        "table",
+        "table-sparklines"
+      ],
+      "interactions": [
+        "click-to-filter",
+        "drag-and-drop",
+        "compare",
+        "scenario-picker",
+        "toggle"
+      ],
+      "workflows": [
+        "approve-decline"
+      ],
+      "writeback": false,
+      "exports": [
+        "xlsx"
+      ],
+      "objects": 30,
+      "start_here": [
+        "project/src/model.ts — a plan as twelve route keys (one per driver), the reassignment rule, the mocked approval trail and undo",
+        "project/src/app.ts — governed queries per plan, the late-job candidates and the preview, the timeline filtered to the plan through a selection, rendering and export",
+        "project/src/layer.ts — field lookup by name per view and a small engine query helper returning plain rows",
+        {
+          "project/src/map.ts — the Leaflet map on OpenStreetMap tiles": "jobs, vans and the selected driver's route"
+        }
+      ],
+      "capabilities": [
+        "what-if — project/src/app.ts:556",
+        "map — project/src/map.ts:56",
+        "excel-export — project/src/app.ts:645",
+        "simulated-workflow — project/src/app.ts:584"
+      ],
+      "stealable": [
+        "Exact what-if without app maths: every possible driver day is precomputed as a route version with additive totals, so a plan is twelve route keys and its totals are one governed query filtered to those keys — project/src/model.ts:29",
+        "Preview before confirm: the candidate drivers for a late job come from a job × driver grid in the layer; with other moves already staged, each candidate's plan is queried afresh — project/src/app.ts:200",
+        "A native chart filtered to the current plan through a selection on the route key, so the timeline follows every staged move without a remount — project/src/app.ts:193",
+        "KPI sparklines and per-driver sparklines as bare native line charts on a 14-day history view — project/src/app.ts:141",
+        "Drag a job onto a driver row to preview the move, through the same path as click-to-pick — project/src/app.ts:374",
+        "OpenStreetMap tiles with a per-tile referrer policy, so a host that sends no referrer does not get the tiles refused — project/src/map.ts:56",
+        "A dependency-free .xlsx writer (one sheet, stored zip) for the export — project/src/xlsx.ts:179"
+      ],
+      "caveats": [
+        "Dummy data: one working day (Fri 16 Oct) for a fictional operator, 12 drivers and 80 jobs in Greater Manchester, generated for the demo. The driver and customer names are invented; any match with a real person is a coincidence. The generator is not included.",
+        "The layer has no stored business questions and no dimensions: every chart and query is built from measures and raw view fields in the app (src/app.ts). It falls short of the playbook's 'every object on a stored question' rule.",
+        "The KPI values, the late-job queue and the driver table are HTML drawn from governed queries; only the sparklines and the timeline heat map are native objects. The map is Leaflet, not an Astrato object.",
+        "The what-if is exact only within the route-version library: a driver may hand over up to three jobs, or swap one for one, or take on one. Plans outside that rule are refused on screen ('Driver is at the change limit').",
+        "Nothing is written back. Confirming a move adds it to an approval trail in the page, and Approve says 'Written back (mock)'; undo is in memory only.",
+        "Scenarios (+15% jobs, any one driver off sick) are 26 precomputed baselines, not a re-plan: the layer holds every route version for each.",
+        "The original was built on an earlier package scope; this copy imports the public @astrato-io packages (app-runtime 0.5, visualizations 0.6) and was checked to type-check, build and render the board against the original layer. Not checked with the kit smoke test.",
+        "Map tiles load from the OpenStreetMap tile service and the font from a public font CDN at run time.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/dispatch-board/",
+      "readme": "examples/dispatch-board/README.md",
+      "screenshots": [
+        "examples/dispatch-board/screenshots/board.png",
+        "examples/dispatch-board/screenshots/reassign.png",
+        "examples/dispatch-board/screenshots/timeline-and-drivers.png"
+      ]
+    },
+    {
       "slug": "ed-wait-watch",
       "title": "ED Wait Watch",
       "company": "None (a fictional emergency department on a public hospital emergency-room sample dataset (see DATA-SOURCES.md); the app is branded ED Wait Watch and names no hospital)",
@@ -223,6 +569,108 @@
         "examples/ed-wait-watch/screenshots/sat.png",
         "examples/ed-wait-watch/screenshots/when.png",
         "examples/ed-wait-watch/screenshots/who.png"
+      ]
+    },
+    {
+      "slug": "guide-dogs",
+      "title": "Guide Dogs: charity and volunteering",
+      "company": "None (an illustrative charity demo on synthetic data; not Guide Dogs data, not affiliated with or endorsed by Guide Dogs)",
+      "layer": "guide-dog-charity-journey",
+      "summary": "An illustrative app for a charity that turns gifts into guide dog partnerships, on invented data. It follows the whole journey: fundraising income and supporters, the dog pipeline (puppies bred, raised by volunteer families, trained, matched), volunteers and services, and a plan for the next twelve months whose four sliders re-price parameterised stored measures in the engine, with a mocked queue to approve dog-to-client matches, campaign budgets and plans. Built from one prompt as a demo.",
+      "industry": "charity",
+      "function": "planning",
+      "persona": "Director of fundraising or of dog services at a charity; trustees reading the journey",
+      "archetype": "command-centre",
+      "look": "light; deep navy header (#002B5B) with a paw-print logo and a numbered journey rail of five pages, the active page a gold (#FFDF7F) pill; a period segmented control and dropdown filters under it; pale blue page (#F4FAFD) with a quiet WebGL wash of sky and gold and paw prints walking across the header, both stopped under prefers-reduced-motion; white cards with a gold top edge, KPI cards with native area sparklines, sky-blue callout cards for the story in the data; Trebuchet MS / Segoe UI",
+      "tabs": [
+        "The journey — how is the whole journey going, from a supporter's gift to a working partnership? A hero sentence, six KPIs with sparklines and change on last year, a four-stage strip (supporters give, puppies are born and raised, dogs train, partnerships begin), four callouts, income by month and stream, the pipeline by breed, the waiting list and a regional table",
+        "Supporters and income — who gives, what does it cost to raise, and which campaigns earn their budget? Six KPIs, income by stream, monthly donor attrition by supporter type, a campaign table, return per £1 by channel, attrition by region, cost to raise £1, supporters gained and lost",
+        "Dog pipeline — where does the journey slow? Six KPIs, four callouts, dogs at each stage month by month, success by breed, why dogs leave, months in the pipeline by region, and the dogs waiting to be matched",
+        "Volunteers and services — who raises the dogs, and who is waiting for a service? Six KPIs, volunteers by role month by month, who is leaving, the puppy-raiser leaving rate by region, people supported and waiting by service",
+        "Plan and decisions — what if we breed more puppies, hire trainers, lose more donors or raise more? Five presets and four sliders over the next twelve months, six outcome cards against the baseline, which regions are limited by trainers, qualified dogs, the bottleneck and the funding gap by region, and a decision queue to approve or decline matches, budget releases and plans"
+      ],
+      "patterns": [
+        "what-if-parameters",
+        "kpi-sparkline-comparison",
+        "xlsx-export"
+      ],
+      "charts": [
+        "kpi",
+        "sparkline",
+        "area",
+        "bar",
+        "stacked-bar",
+        "grouped-bar",
+        "line",
+        "table"
+      ],
+      "interactions": [
+        "tabs",
+        "period-picker",
+        "filter-bar",
+        "sliders",
+        "scenario-picker",
+        "approve-decline",
+        "compare",
+        "deep-link"
+      ],
+      "workflows": [
+        "scenario-approval",
+        "decision-log"
+      ],
+      "writeback": false,
+      "exports": [
+        "xlsx"
+      ],
+      "objects": 16,
+      "start_here": [
+        {
+          "project/src/app.ts — the shell": "header and journey rail, the filter bar, the hash router, the period scopes (this period, last year, month-end) and the Export button each page feeds"
+        },
+        {
+          "project/src/pages/plan.ts — the plan": "presets, four sliders, governed scenario measures re-priced by parameter, the bottleneck note and the mocked decision queue"
+        },
+        {
+          "project/src/charts.ts — the chart factory": "specs compiled to native objects, themed, and re-priced in place with reparam"
+        },
+        "project/src/fields.ts — the field catalog, which also reads each measure's parameters, inherited ones included",
+        "project/src/data.ts — one governed query helper per view, with the page filters turned into inList filters on the columns that view has"
+      ],
+      "capabilities": [
+        "what-if — project/src/pages/plan.ts:239",
+        "simulated-workflow — project/src/pages/plan.ts:265",
+        "narrative-headline — project/src/pages/overview.ts:65",
+        "excel-export — project/src/xlsx.ts:142"
+      ],
+      "stealable": [
+        "Sliders that re-price stored measures in the engine: the scenario measures declare four layer parameters, and moving a slider sends setMeasureDefinedParameter to the mounted charts instead of remounting them — project/src/charts.ts:235",
+        "Reading a measure's parameters, inherited ones included: an IF measure takes the parameters of its operands, so the catalog walks calculation.conditional.params and the operands' calculations — project/src/fields.ts:65",
+        "Unjoined views filtered as one: each page names its filters, and scopeFilters turns them into inList filters only on the columns the queried view has — project/src/data.ts:36",
+        "Last year computed in the app from the same months shifted back twelve, so every KPI reads \"vs last year\" whatever the period — project/src/app.ts:226",
+        "A binding-constraint sentence: per region, the plan compares dogs the programme could qualify if dogs were the limit with if trainers were, and says how many regions trainers hold back — project/src/pages/plan.ts:233",
+        "A four-stage journey strip of governed numbers, from income to partnerships, under a hero sentence — project/src/pages/overview.ts:53",
+        "Paw prints across the header and a shader wash, both one still frame under prefers-reduced-motion — project/src/fx.ts:114"
+      ],
+      "caveats": [
+        "Illustrative only: every figure, dog, client and campaign is invented by a data generator (not included). It is not Guide Dogs data, and the app is not affiliated with or endorsed by Guide Dogs; the app says so in its footer.",
+        "The live demo uses the charity's own logo and favicon. They are not in this copy: public/brand/logo.svg and public/favicon.svg are placeholders.",
+        "Built from one prompt as a demo, not to the playbook's standard: one dimension and no stored business questions; charts are built from raw fields and measures.",
+        "A derived measure that combined several measures and parameters failed to publish (HTTP 422), so Scenario Income, Cost and Funding Gap are written over aggregate inputs, and Scenario Qualified Dogs and Scenario Waiting End are IF measures over single-parameter measures.",
+        "The views are not joined; each chart queries one view, and a filter applies only where that view has the column.",
+        "Changes on last year are computed in the app from a second query, not stored.",
+        "The decision queue is mocked and lives in localStorage (key gd-decisions-v2, src/pages/plan.ts:69); its first items are seeded from the data.",
+        "The volunteers-by-role stacked chart sorts its segments by value each month, so the colours move between bars.",
+        "Runs on @astrato-io/app-runtime 0.8, @astrato-io/sdk 0.7 and @astrato-io/visualizations 0.8; it builds and was screenshotted against the live layer, but no kit smoke test was run.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/guide-dogs/",
+      "readme": "examples/guide-dogs/README.md",
+      "screenshots": [
+        "examples/guide-dogs/screenshots/dogs.png",
+        "examples/guide-dogs/screenshots/journey.png",
+        "examples/guide-dogs/screenshots/people.png",
+        "examples/guide-dogs/screenshots/plan.png",
+        "examples/guide-dogs/screenshots/supporters.png"
       ]
     },
     {
@@ -444,6 +892,90 @@
       ]
     },
     {
+      "slug": "land-registry-price-map",
+      "title": "HM Land Registry market price map",
+      "company": "None (public HM Land Registry Price Paid Data, Greater London 2023–2025)",
+      "layer": "london-price-paid",
+      "summary": "A residential property analyst or an estate agent's research lead asks where London sale prices sit and how they moved: by borough, by street and by price band, with obviously wrong prices kept out of the statistics. One long scrolling page with numbered sections: six headline KPIs and the filter card, a map of borough and postcode circles, a borough league table, street search with every sale on a street, price bands and buckets, and a monthly median trend beside the layer's conditional measures. 311k registered sales, public open data.",
+      "industry": "real-estate",
+      "function": "strategy",
+      "persona": "Residential property analyst, London",
+      "archetype": "explorer",
+      "look": "light; a white header with \"Price Paid Explorer\" and an \"Unofficial data preview, not endorsed by HM Land Registry\" disclaimer (the published demo also shows the HM Land Registry logo, which is not in this repository); a sticky numbered section nav (01 Overview … 06 Trends & measures); Plus Jakarta Sans, deep teal (#00625e) chips and section badges, a yellow-to-purple eight-step price ramp on the map; white rounded cards on a pale grey page; a glass panel over a full-width Leaflet map on OpenStreetMap tiles; a ⋯ menu on every card",
+      "tabs": [
+        "01 Overview — what does a London home sell for, and is that up or down? Median price, sales, median change 2025 v 2024, flagged outliers, sales volume change, median change 2024 v 2023, then the filter card (property type, year and price-band chips, a borough select, an \"Include flagged outliers\" switch, Reset)",
+        "02 Map — where are prices highest? Borough circles at city scale, postcode circles (those in view, up to 6,500) from zoom 12 or on request; colour = median price, size = sales; click a borough to filter the page, a postcode for its streets",
+        "03 Boroughs — which boroughs are most expensive, and which are rising? All 33 ranked by median with the latest change in median price and in sales, each labelled with the years it compares",
+        "04 Streets — which streets are dearest, and what sold on mine? Search over every street (\"street, borough\"), the priciest streets with 5+ sales, and a street's individual sales, sortable",
+        "05 Price bands — how do sales split by price? The four labelled bands (click to filter) and a mounted Astrato bar chart of the £250k bucket dimension",
+        "06 Trends & measures — how has the median moved month by month? A mounted Astrato line chart and the conditional measures (share £1m+, new-build sales, freehold share, latest quarter v the one before, labelled not year on year)"
+      ],
+      "patterns": [
+        "governed-business-questions",
+        "selection-bar"
+      ],
+      "charts": [
+        "kpi",
+        "map",
+        "table",
+        "bar",
+        "line"
+      ],
+      "interactions": [
+        "click-to-filter",
+        "chips",
+        "search",
+        "map-zoom",
+        "deep-link",
+        "context-menu"
+      ],
+      "workflows": [],
+      "writeback": false,
+      "exports": [
+        "csv"
+      ],
+      "objects": 2,
+      "start_here": [
+        "project/src/app.ts — boot, the measure set that swaps with the outlier switch, the comparison fallbacks in compare(), every section's queries and drawing, the borough and street tables, the deep link to a section",
+        "project/src/map.ts — the Leaflet map, the colour ramp, borough and postcode layers",
+        "project/src/queries.ts — runQuery, selection filters, CSV",
+        "project/src/selections.ts — the selection bar that applies pending clicks from mounted charts"
+      ],
+      "capabilities": [
+        "map — project/src/map.ts:1"
+      ],
+      "stealable": [
+        "The outlier switch swaps measures, not filters: the exclusion lives in the layer as a condition on each measure, so 'include outliers' means reading the (all) twins — project/src/app.ts:140",
+        "Labelled comparison fallbacks: 2025 v 24 when both years have 5+ sales, else 2025 v 2023 (2-yr), else 2024 v 2023, else the two latest years marked † small sample, else n/a with the reason; anything not year on year says so — project/src/app.ts:78",
+        "Postcode circles only for the map's current bounds, capped at 6,500, with a request counter so a slow answer for an old view never overwrites a newer one — project/src/app.ts:273",
+        "Median change derived in the app from the governed per-year Median Price, because the engine refuses MEDIAN in a period comparison; volume uses the governed Sales YoY % — project/src/app.ts:78",
+        "Every filter is a raw-field selection in one selection group (chips, borough select, map clicks, table rows, search), so app queries and mounted charts read the same state — project/src/app.ts:160",
+        "A right-click / ⋯ menu per card with CSV export and copy, as a positioned <dialog> for focus trap and Escape for free — project/src/context-menu.ts:1",
+        "?section=boroughs opens the page scrolled to a section, used for screenshots and links — project/src/app.ts:681"
+      ],
+      "caveats": [
+        "Public data: HM Land Registry Price Paid Data, Greater London, 1 Jan 2023 – 31 Dec 2025, 311,469 sales, with postcode-centroid coordinates. Not live. No data is in this repository; build the Sales table yourself (layers/london-price-paid/README.md).",
+        "The outlier rule is a heuristic. Category A sales of whole buildings under £100m, and bulk sales recorded at different prices per unit, can still slip through.",
+        "The original layer's Sales view is custom SQL over the raw Price Paid table; the playbook layer reads a table with the same columns, and the README gives the derivation rules rather than the SQL.",
+        "Only two objects are mounted Astrato charts; the KPIs, map and tables are drawn by the app from query results, so they do not take Astrato chart theming or the native context menu.",
+        "The bucket chart's axis shows bucket start values as plain numbers (the chart refuses a money format on a bucket dimension).",
+        "No image export: the menu item is disabled with a reason.",
+        "The published demo shows the HM Land Registry logo in the header; the logo is not in this repository and the header here shows the title alone.",
+        "Runs on @astrato-io/visualizations 0.8 and app-runtime 0.8 with Vite and npm Leaflet.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/land-registry-price-map/",
+      "readme": "examples/land-registry-price-map/README.md",
+      "screenshots": [
+        "examples/land-registry-price-map/screenshots/bands.png",
+        "examples/land-registry-price-map/screenshots/boroughs.png",
+        "examples/land-registry-price-map/screenshots/map.png",
+        "examples/land-registry-price-map/screenshots/overview.png",
+        "examples/land-registry-price-map/screenshots/streets.png",
+        "examples/land-registry-price-map/screenshots/trends.png"
+      ]
+    },
+    {
       "slug": "league-table-planner",
       "title": "League Table Climb Planner",
       "company": "None (a published third-party UK university league table; redistribution terms unconfirmed, see DATA-SOURCES.md)",
@@ -636,6 +1168,193 @@
       "screenshots": []
     },
     {
+      "slug": "nhs-ae-performance",
+      "title": "NHS A&E Performance",
+      "company": "None (synthetic data shaped like NHS England's monthly A&E statistics; 38 made-up trusts)",
+      "layer": "nhs-ae-synthetic",
+      "summary": "A regional urgent-care lead asks how A&E departments are doing against the four-hour standard, where the pressure is, and what extra capacity would buy. One board: a metric switcher across the top, four KPI cards with monthly mini lines, a bar chart to drill from region to trust or any other dimension, a monthly trend, department-type and size-band breakdowns, and a trust table with sparkline columns. A capacity scenario panel models four levers in the browser and carries a mocked submit-and-approve trail; the selection exports to Excel. The data is synthetic.",
+      "industry": "healthcare",
+      "function": "operations",
+      "persona": "Regional urgent and emergency care lead",
+      "archetype": "explorer",
+      "look": "light, with a dark mode button; slow pale-blue WebGL ribbons behind white cards; NHS blue (#005eb8, #41b6e6 in dark mode) for every bar, line and primary button; Inter page text, Material Icons for table glyphs; a header with the title, the data range and the 95% / 78% targets, a segmented metric switcher, Export to Excel and Capacity scenario; a filter bar with chips, Apply, Cancel and Clear all; each card titled \"<metric> by <dimension>\" with a By select. The published demo shows the NHS logo beside the title; it is not in this repository",
+      "tabs": [
+        "Board (one page) — are we meeting the four-hour standard, where, and for whom? Metric switcher (attendances, 4-hour %, 4-hour breaches, 12-hour waits, admission rate, ambulances), four KPI cards with mini lines (attendances, 4-hour %, 12-hour waits from arrival, trolley waits over 12 hours), attendances by region (hero bar, drillable), by month, by department type, by size band, and a trust table with attendance, 4-hour and 12-hour trend columns",
+        "Capacity scenario (side panel) — what would extra beds, same-day emergency care, faster discharge and more ED cover do to the four-hour rate? Four sliders over the live baseline for the current selection, the result against the 78% interim target and the 95% standard, breaches avoided and 12-hour waits, Save draft, Submit for approval, Approve or Reject, and a decision trail"
+      ],
+      "patterns": [
+        "selection-bar",
+        "table-sparklines",
+        "in-app-calc-engine",
+        "xlsx-export"
+      ],
+      "charts": [
+        "kpi",
+        "sparkline",
+        "bar",
+        "line",
+        "table",
+        "table-sparklines"
+      ],
+      "interactions": [
+        "click-to-drill",
+        "click-to-filter",
+        "selection-bar",
+        "metric-switcher",
+        "dimension-select",
+        "sliders",
+        "dark-mode"
+      ],
+      "workflows": [
+        "maker-checker-approval"
+      ],
+      "writeback": false,
+      "exports": [
+        "xlsx"
+      ],
+      "objects": 6,
+      "start_here": [
+        {
+          "project/src/config.ts — the whole board as data": "KPIs, metric choices, drill hierarchies, the five charts"
+        },
+        "project/src/app.ts — header, metric switcher, filter bar, KPI row and board, all on one selection group with manual apply",
+        {
+          "project/src/drill.ts — drill-down built from pending selections": "a menu at the pointer with Keep only, Drill into … by, Cancel"
+        },
+        "project/src/objects.ts — one mounted object whose dimension, measure and date grain change through updateInstance",
+        "project/src/workflow.ts — Excel export and the capacity scenario with its mocked approval trail"
+      ],
+      "capabilities": [
+        "drill-down — project/src/drill.ts:174",
+        "what-if — project/src/workflow.ts:93",
+        "simulated-workflow — project/src/workflow.ts:84",
+        "excel-export — project/src/workflow.ts:39"
+      ],
+      "stealable": [
+        "Drill-down from what the packages ship: a click is only a pending selection, so the page attributes it to the object under the pointer and opens a menu — keep only this, drill into it by the next level or any other dimension, or cancel — project/src/drill.ts:174",
+        "Swapping a chart's dimension or measure without remounting: compile a new definition against live metadata and push it with updateInstance, which keeps the instance, its selection group and its place — project/src/objects.ts:293",
+        "One query for the whole KPI row, re-run on every applied selection and turned into filters by hand, because a plain query does not read the selection group the way a chart does — project/src/kpis.ts:99",
+        "A minimal .xlsx writer (stored zip entries, inline strings, CRC-32) instead of a megabyte-sized dependency for one export — project/src/xlsx.ts:179",
+        "A soft WebGL background at a third of screen resolution that stops when the tab is hidden and draws one still frame under prefers-reduced-motion — project/src/shader.ts:51",
+        "Field lookup by name with a boot-time failure that lists what the layer does expose, so a mistyped name never shows up as an empty chart — project/src/fields.ts:1"
+      ],
+      "caveats": [
+        "Synthetic data: 38 made-up trusts, Jan 2023 – Sep 2026, generated for the demo and shaped like NHS England's monthly A&E Attendances and Emergency Admissions statistics. The generator is not in this repository. Trust names are a real town plus a generic suffix (for example \"<town> General Hospital NHS Trust\"), so some read like real hospitals; none of the figures are theirs.",
+        "The capacity scenario is illustrative arithmetic (each lever adds a fixed number of points to the four-hour rate), not a model of patient flow.",
+        "Save, submit and approve are mocked: plans and the decision trail live in localStorage (key nhs-ae-scenarios) in one browser, and Approve is open to anyone (labelled 'Approve (as COO)').",
+        "workflow.ts's header comment and two field names (profit, margin) are left over from a retail template the app was built from; the panel itself talks about four-hour performance and breaches.",
+        "One page, no tabs: the trust table sits below the fold at 1440×900.",
+        "The published demo shows the NHS logo beside the title; it is a protected mark, so it is not in this repository and the header here shows the title alone.",
+        "Runs on @astrato-io/visualizations 0.8 and app-runtime 0.8 with Vite.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/nhs-ae-performance/",
+      "readme": "examples/nhs-ae-performance/README.md",
+      "screenshots": [
+        "examples/nhs-ae-performance/screenshots/board.png",
+        "examples/nhs-ae-performance/screenshots/drill.png",
+        "examples/nhs-ae-performance/screenshots/scenario.png",
+        "examples/nhs-ae-performance/screenshots/trusts.png"
+      ]
+    },
+    {
+      "slug": "northwind-saas-billing",
+      "title": "Northwind SaaS Billing",
+      "company": "Northwind Cloud (fictional SaaS company)",
+      "layer": "northwind-billing",
+      "summary": "The revenue operations lead at a fictional SaaS company reads the month's subscription revenue and acts on it: where MRR came from and went, which channels' trials convert, who churns and why, which payments fail, then works the failed-payment queue and models a price change that goes to finance for approval. Five pages on one governed layer over monthly subscription data, with every write going through a Business Workflow registered in the layer.",
+      "industry": "saas",
+      "function": "finance",
+      "persona": "Head of revenue operations, SaaS company",
+      "archetype": "command-centre",
+      "look": "light; an animated multi-colour gradient header (WebGL shader, still under reduced motion) behind a pill tab bar and a large page title; white cards with soft shadows on a pale page; violet (#635BFF) as the accent and chart colour, navy ink (#061B31), green and red delta chips; Inter or the system UI font; a sticky filter bar (month stepper, segment, plan, region, channel, Reset filters) and Export to Excel in the header",
+      "tabs": [
+        "Overview — how much recurring revenue do we have this month, and what moved it from the start of the month to the end?",
+        "Growth — where does new revenue come from, how do trials convert by channel, and how much do accounts expand?",
+        "Retention — who stays and who leaves, why, and in which plan, segment and channel?",
+        "Payments — how much of what we invoice do we collect, which charges fail, and how many do we recover?",
+        "Revenue ops scenario — which failed payments should we chase this month, and what would a price change do to MRR before it goes for approval?"
+      ],
+      "patterns": [
+        "kpi-sparkline-comparison",
+        "writeback-workflow",
+        "in-app-calc-engine",
+        "xlsx-export"
+      ],
+      "charts": [
+        "kpi",
+        "sparkline",
+        "line",
+        "area",
+        "bar",
+        "stacked-bar",
+        "waterfall",
+        "combo",
+        "heatmap",
+        "pie",
+        "table"
+      ],
+      "interactions": [
+        "filter-bar",
+        "period-picker",
+        "tabs",
+        "sliders",
+        "approve-decline"
+      ],
+      "workflows": [
+        "scenario-approval",
+        "maker-checker-approval"
+      ],
+      "writeback": true,
+      "exports": [
+        "xlsx"
+      ],
+      "objects": 48,
+      "start_here": [
+        {
+          "project/src/app.ts — the shell": "tabs, the filter bar, one series query that feeds every KPI card and the Excel export, and the in-place refresh"
+        },
+        "project/src/charts.ts — a small spec → compile → theme → mount layer over the native objects, with in-place updates when the filters change",
+        {
+          "project/src/workflows.ts — running a Business Workflow": "named arguments only, refusals versus unknown outcomes"
+        },
+        "project/src/pages/actions.ts — the failed-payment worker, the price-change scenario and the approval queue, each saved through a workflow and read back in native tables"
+      ],
+      "capabilities": [
+        "writeback-workflow — project/src/workflows.ts:32",
+        "what-if — project/src/pages/actions.ts:186",
+        "excel-export — project/src/app.ts:238"
+      ],
+      "stealable": [
+        "Writes through Business Workflows: the app names a workflow and sends named arguments; the SQL, the tables and the acting user live in the layer. A refusal leaves nothing saved and shows the workflow's message; an unknown outcome is never replayed — project/src/workflows.ts:32",
+        "Read back what was saved through the same layer, in native tables, with uncached queries after each write — project/src/pages/actions.ts:50",
+        "One governed series query (every KPI measure by month, under the current filters) feeds every KPI card's value, its month-on-month chip and the Excel export — project/src/app.ts:106",
+        "Charts declared as spec functions that are re-read on a filter change, so each object updates in place instead of remounting — project/src/charts.ts:292",
+        "KPI card = HTML value and delta chip + a bare native sparkline under the same filters — project/src/pages/shared.ts:66",
+        "MRR bridge as a native waterfall over Opening, New, Expansion, Lost to Contraction, Lost to Churn and closing MRR — project/src/pages/overview.ts:33",
+        "A price-change scenario on three sliders, projected in the app from governed MRR and customer counts, then submitted for approval with its inputs — project/src/pages/actions.ts:186",
+        "A WebGL gradient header that drops to a still frame under reduced motion — project/src/shader.ts:85"
+      ],
+      "caveats": [
+        "Dummy data for a fictional company: 5,200 customers over 36 months (Nov 2023 to Oct 2026), generated with planted stories (paid-search customers churn more, a Starter price rise in March 2026 lifts churn, cards fail most). The generator is not included.",
+        "The layer has no stored business questions: charts are declared on measures and raw fields in the app. It falls short of the playbook's 'every object on a stored question' rule.",
+        "KPI values and their deltas are HTML from a governed query; only the sparklines are native. The price-change projection is arithmetic in the app over governed figures (src/pages/actions.ts:186), not a layer parameter.",
+        "Public publications cannot run workflows. A public copy shows the Revenue ops scenario but its writes are refused; publish to signed-in viewers to use them.",
+        "Renamed for this repository: the original layer and app named the fees measure after a payment provider; here it is 'Processing Fees' (src/app.ts, src/pages/payments.ts). The original also loaded a commercial brand typeface, which is not included; the app falls back to Inter or the system UI font.",
+        "Measure formulas are not in layer.json (the export could not read the full snapshot); names, formats, fields and workflow arguments are.",
+        "Runs on @astrato-io/visualizations 0.6 and app-runtime 0.5 with Vite and TypeScript. Builds; not checked with the kit smoke test.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/northwind-saas-billing/",
+      "readme": "examples/northwind-saas-billing/README.md",
+      "screenshots": [
+        "examples/northwind-saas-billing/screenshots/growth.png",
+        "examples/northwind-saas-billing/screenshots/overview.png",
+        "examples/northwind-saas-billing/screenshots/retention.png",
+        "examples/northwind-saas-billing/screenshots/revenue-ops.png"
+      ]
+    },
+    {
       "slug": "people-intelligence",
       "title": "People Intelligence",
       "company": "Northwind Telecom (fictional telecom group)",
@@ -762,12 +1481,15 @@
         "Not shipped: the mock-data generator and the layer-authoring scripts. layers/people-intelligence/schema/ddl.sql gives the tables; recreate the layer from layer.json.",
         "Web fonts load from a public font CDN and basemap tiles from a public tile service at run time.",
         "Runs on @astrato-io/visualizations 0.9.0 and app-runtime 0.8.0 with Vite. Checked in staging with the kit smoke test at 1440, 1280 and 1024 (213 objects rendered across 13 tabs, 9 app checks), compile-check 217/217 and vite build.",
-        "No screenshots are shipped yet.",
         "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
       ],
       "path": "examples/people-intelligence/",
       "readme": "examples/people-intelligence/README.md",
-      "screenshots": []
+      "screenshots": [
+        "examples/people-intelligence/screenshots/custom-report.png",
+        "examples/people-intelligence/screenshots/home.png",
+        "examples/people-intelligence/screenshots/simulator.png"
+      ]
     },
     {
       "slug": "portfolio-os",
@@ -885,6 +1607,182 @@
       "path": "examples/portfolio-os/",
       "readme": "examples/portfolio-os/README.md",
       "screenshots": []
+    },
+    {
+      "slug": "price-slider",
+      "title": "Price Slider: Hartwell Home & Garden",
+      "company": "Hartwell Home & Garden (fictional DIY and garden retailer, synthetic data)",
+      "layer": "diy-retail-pricing",
+      "summary": "A pricing analyst at a DIY and garden retailer picks a product, drags one price slider and sees weekly units, revenue, profit and the stock-out day move on a demand curve learned from 52 weeks of sales. The profit-maximising price is marked, guardrails (minimum margin, largest move) are checked as the slider moves, and Send for approval runs a mocked propose, approve, go live and undo trail. Every number, including the price grid and the best price, comes from the layer.",
+      "industry": "retail",
+      "function": "planning",
+      "persona": "Pricing analyst at a DIY and garden retailer; Head of Trading approves",
+      "archetype": "workbench",
+      "look": "light; pale grey-blue page with a slow WebGL shader of iso-revenue curves (paused under prefers-reduced-motion); dark ink (#12263A) header with pill tabs, an \"As: Analyst / Approver\" select, Undo, \"Where numbers come from\" and Export to Excel; a product rail sorted by profit upside on the left; a big orange (#F2701D) new price with the slider, green (#0F8F6F) for gains and red (#C8402F) for losses; white KPI cards with native area sparklines; Inter and Sora",
+      "tabs": [
+        "Pricing board — what happens if I change this product's price? The product rail, today's price against the new one, the slider with today and the profit-maximising price marked, 8-week profit change, last 4 weeks against the 4 before, units, revenue, profit and stock-out day at the new price, the demand and profit curves with the chosen points coloured, an 8-week forecast at today's price against the new one, 52 weeks of sales split by promotion, and the guardrails",
+        "Range — where are the biggest pricing prizes? The six largest upsides, range KPIs, profit available at best prices, and every product with price, best price, margin, elasticity, stock-out day and sales and profit trend columns",
+        "Approvals — what is waiting for a decision? Every proposal with its stage (proposed, approved, live), its trail and the actions the current role may take"
+      ],
+      "patterns": [
+        "kpi-sparkline-comparison",
+        "table-sparklines",
+        "role-switcher",
+        "xlsx-export"
+      ],
+      "charts": [
+        "kpi",
+        "sparkline",
+        "area",
+        "bar",
+        "stacked-bar",
+        "line",
+        "table",
+        "table-sparklines"
+      ],
+      "interactions": [
+        "tabs",
+        "range-slider",
+        "role-switcher",
+        "approve-decline",
+        "compare"
+      ],
+      "workflows": [
+        "maker-checker-approval"
+      ],
+      "writeback": false,
+      "exports": [
+        "xlsx"
+      ],
+      "objects": 13,
+      "start_here": [
+        {
+          "project/src/board.ts — the pricing board": "the product rail, the slider, the outcome tiles, the guardrails and every chart that follows the slider"
+        },
+        {
+          "project/src/data.ts — every governed query the app makes": "products, the 41-point price grid for one product, its last 4 weeks, the range totals"
+        },
+        {
+          "project/src/charts.ts — the chart factory": "a spec compiled to a native object, themed, mounted in a queue, and updated in place with new filters"
+        },
+        "project/src/approvals.ts and project/src/store.ts — the mocked propose, approve, go live and undo workflow, kept in localStorage"
+      ],
+      "capabilities": [
+        "what-if — project/src/board.ts:321",
+        "simulated-workflow — project/src/approvals.ts:26",
+        "role-switcher — project/src/app.ts:57",
+        "excel-export — project/src/xlsx.ts:142"
+      ],
+      "stealable": [
+        "A what-if with no browser maths: the layer holds a 41-point price grid per product (units, revenue, profit, margin, stock-out day and their changes on today), so the slider only picks a row of governed numbers — project/src/data.ts:83",
+        "Charts that follow a slider without remounting: each chart keeps a filters callback and an optional patch, and the board pushes new filters to every live chart 170 ms after the slider settles — project/src/board.ts:214",
+        "Colouring today, the chosen price and the best price on a demand curve with per-value colours, recomputed on every move — project/src/board.ts:184",
+        "Guardrails as plain inputs beside governed numbers: margin and move limits are checked against the grid row, and a breach sends the change as an exception with the reason — project/src/board.ts:145",
+        "An undo stack of snapshots taken before each price change or workflow step — project/src/store.ts:48",
+        "\"Where numbers come from\": a dialog that names the layer measures behind each part of the screen and what is still worked out in the browser — project/src/app.ts:19"
+      ],
+      "caveats": [
+        "Built from one prompt as a demo, not to the playbook's standard: the layer has three dimensions and no stored business questions; charts are built from raw fields and measures.",
+        "Synthetic data: 30 invented products, 52 weeks of sales, and a price grid and 8-week forecast materialised from a fitted elasticity curve. The generator and loader are not included.",
+        "Nothing is written back. Proposals, the trail, live prices and the undo stack live in localStorage (key price-slider-v1, src/store.ts:35); going live is a mock write-back to a pricing system.",
+        "The approver and analyst are role labels only; anyone can switch role with the As: select.",
+        "The header of charts.ts still calls the app \"Time Machine\" and mentions a replay scrubber; it was copied from another app.",
+        "The live demo shows two invented people's names in the approval trail; this copy shows the role names instead.",
+        "Moved from @astrato/* 0.2–0.6 to @astrato-io/app-runtime 0.8, @astrato-io/sdk 0.7 and @astrato-io/visualizations 0.8 by renaming the imports; it builds and was screenshotted against the live layer, but no kit smoke test was run.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/price-slider/",
+      "readme": "examples/price-slider/README.md",
+      "screenshots": [
+        "examples/price-slider/screenshots/approvals.png",
+        "examples/price-slider/screenshots/board.png",
+        "examples/price-slider/screenshots/range.png"
+      ]
+    },
+    {
+      "slug": "recruitment-desk-market-pulse",
+      "title": "Recruitment Desk & Market Pulse",
+      "company": "None (synthetic lawyer moves; firm names are labels only)",
+      "layer": "uk-legal-market",
+      "summary": "A UK legal recruitment desk reads the lateral market: where lawyers are moving, which firms are winning and losing talent, and where the fee pool sits. Three pages: a market pulse of KPIs with sparklines, a firm league table with trend sparklines, and a recruiter desk with fee KPIs, a scenario model and an approach queue to approve, reject or ticket outreach to firms losing lawyers. Built from one prompt as a demo; every chart is a native Astrato object on the layer.",
+      "industry": "hr",
+      "function": "sales",
+      "persona": "Legal recruiter or desk head at a UK recruitment firm",
+      "archetype": "command-centre",
+      "look": "light; navy header band (#092952) with a text wordmark, pill tabs and an aqua \"Export to Excel\" button; a period strip (3M / 6M / 12M / 36M) with the selection chips; white cards with a coloured top edge on a pale page, a quiet WebGL contour shader behind them; KPI cards carry a native area sparkline; violet, aqua, navy and orange series; Lato and Roboto from Google Fonts",
+      "tabs": [
+        "Market pulse — how is the lateral market moving? Six KPIs (lawyers tracked, joiners, leavers, net moves, open roles, churn index) against the prior period with sparklines, joiners and leavers by month, moves by firm type, net moves by practice area and joiners by PQE band",
+        "Firms & practices — who is winning and losing talent? A firm league table with a net-moves trend column, the top 12 net gainers and open roles by HQ region",
+        "Recruiter desk — where is the fee pool, and whom do we approach? Placements, fees, average fee and days to fill; fees by practice area; days to fill by firm type; a scenario model (lateral demand, fee rate, time to fill) and an approach queue to approve, reject or raise a ticket"
+      ],
+      "patterns": [
+        "kpi-sparkline-comparison",
+        "table-sparklines",
+        "selection-bar",
+        "xlsx-export"
+      ],
+      "charts": [
+        "kpi",
+        "sparkline",
+        "line",
+        "area",
+        "pie",
+        "bar",
+        "table",
+        "table-sparklines"
+      ],
+      "interactions": [
+        "click-to-filter",
+        "tabs",
+        "period-picker",
+        "chips",
+        "sliders",
+        "approve-decline",
+        "deep-link"
+      ],
+      "workflows": [
+        "outreach-approval"
+      ],
+      "writeback": false,
+      "exports": [
+        "xlsx"
+      ],
+      "objects": 16,
+      "start_here": [
+        "project/src/app.ts — the shell (period strip, selection chips, hash router, Excel export), the KPI row and the three pages, the mocked scenario and approach queue",
+        "project/src/lib.ts — the field catalog, a cached query helper and the chart factory that compiles a small spec, themes it with operations and mounts it",
+        "project/src/xlsx.ts — a multi-sheet .xlsx writer with no library",
+        "project/src/shader.ts — the contour background shader"
+      ],
+      "capabilities": [
+        "simulated-workflow — project/src/app.ts:281",
+        "what-if — project/src/app.ts:228",
+        "excel-export — project/src/xlsx.ts:90"
+      ],
+      "stealable": [
+        "A KPI row from one list of definitions: each card is a governed number, its change on the prior period of the same length (two queries) coloured by whether up is good, and a native area sparkline on the same measure — project/src/app.ts:86",
+        "A period picker as a window over the months the layer holds: the current and the previous window of the same length become inList filters on Month Label, so every KPI has a like-for-like comparison — project/src/app.ts:450",
+        "Click-to-filter across the page through one selection group: the app listens to the active selections, shows them as chips with Clear selection, and re-runs its own governed queries with them — project/src/app.ts:498",
+        "A league table with a trend column: a native table whose extra measure column is drawn as a mini line over Month Label — project/src/app.ts:172",
+        "One chart factory: a small ChartSpec (type, dims, measures, filters, colour) compiled to a definition and themed with the visualisation's own operations, filtered to the operations each chart type supports — project/src/lib.ts:174",
+        "A background shader that stops under prefers-reduced-motion — project/src/shader.ts:29"
+      ],
+      "caveats": [
+        "Built from one prompt as a demo, not to the playbook's standard: the layer has no dimensions and no stored business questions; charts are built from raw fields and measures.",
+        "Synthetic data. The firm names in the data are real UK and US law firms used as labels for invented figures (and two banks' in-house teams); no affiliation is implied, and the app says so in its footer. Replace them with your own firms before showing it to anyone.",
+        "The scenario model is browser maths over three governed baseline numbers (src/app.ts:228), not a layer parameter: placements, fees and days to fill move by fixed rules.",
+        "The approach queue is mocked: approvals, rejections and ticket numbers live in localStorage (keys rdmp-history and rdmp-status, src/app.ts:274).",
+        "KPI changes are worked out in the app from two governed queries (this period and the one before); there is no stored change measure.",
+        "No smoke test or kit gate was run on this copy; it builds (tsc and vite) and was screenshotted against the live layer.",
+        "Runs on @astrato-io/app-runtime 0.8, @astrato-io/sdk 0.7 and @astrato-io/visualizations 0.8 with Vite.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/recruitment-desk-market-pulse/",
+      "readme": "examples/recruitment-desk-market-pulse/README.md",
+      "screenshots": [
+        "examples/recruitment-desk-market-pulse/screenshots/desk.png",
+        "examples/recruitment-desk-market-pulse/screenshots/pulse.png"
+      ]
     },
     {
       "slug": "report-builder",
@@ -1172,6 +2070,166 @@
       "screenshots": []
     },
     {
+      "slug": "sexual-health-testing",
+      "title": "Sexual Health Testing",
+      "company": "None (a fictional remote testing service, synthetic data)",
+      "layer": "sexual-health-testing",
+      "summary": "A remote sexual health testing service's performance page: who orders a home testing kit and why, whether the kits come back, how well the lab reads them, whether access is fair across regions and deprivation, and who is being served. Six KPI cards double as the metric switcher for every breakdown that follows one, and one chart click filters the whole page. Synthetic data: 46,000 kits from January 2025 to September 2026.",
+      "industry": "healthcare",
+      "function": "operations",
+      "persona": "Service manager or commissioner of a remote testing service",
+      "archetype": "explorer",
+      "look": "light by default with a dark theme toggle; a deep-green hero (#0B3A3D to #0F6E6E) with a slow mint (#9BE3C9) mesh and a faint drifting constellation behind the title; teal for single-measure bars, a six-colour category palette for ranked bars; Figtree for the page, Roboto inside charts; white cards in a 3 → 2 → 1 grid, each with a chart/table switch and a \"…\" object menu; selections show as chips in the hero bar only while some exist",
+      "tabs": [
+        "Who orders and why — how many kits are ordered each month, for what reason, through which channel and of which test type?",
+        "Returns and quality — is the rejection rate rising, why are samples rejected, which lab rejects most, and which channels, regions, age bands and deprivation deciles post the fewest kits back?",
+        "Local access — how many residents per 1,000 order a kit in each region and deprivation decile, where is positivity highest, who is offered a clinic, and how does every area compare?",
+        "Who is served — who orders kits by age band, gender, sexuality, ethnicity and urban or rural area?"
+      ],
+      "patterns": [
+        "selection-bar"
+      ],
+      "charts": [
+        "kpi",
+        "line",
+        "bar",
+        "table"
+      ],
+      "interactions": [
+        "click-to-filter",
+        "selection-bar",
+        "tabs",
+        "metric-switcher",
+        "chart-table-switch",
+        "object-menu",
+        "theme-toggle"
+      ],
+      "workflows": [],
+      "writeback": false,
+      "exports": [
+        "xlsx",
+        "csv"
+      ],
+      "objects": 22,
+      "start_here": [
+        {
+          "project/src/config.ts — the page as data": "measures, tabs and every card (dimension, fixed or following measure, title, order, top N)"
+        },
+        "project/src/app.ts — the shell, the KPI metric switcher, mount-on-show per tab, the object menu (show as table, CSV, Excel) and the scope line",
+        "project/src/objects.ts — object definitions, theme operations from the CSS tokens, and a mount/unmount chain where hidden means unmounted",
+        {
+          "project/src/selections.ts — the manual-mode selection bar": "pending chart clicks become applied filters for the whole page"
+        }
+      ],
+      "capabilities": [
+        "excel-export — project/src/xlsx.ts:176"
+      ],
+      "stealable": [
+        "KPI cards as the metric switcher: pressing one re-ranks every card that follows it, while cards that name their own measure (\"Rejection rate by lab\") stay put; titles and subtitles are rewritten from the card config — project/src/app.ts:243",
+        "The whole page as data: each card is one entry with its dimension, an optional fixed measure, title, note, order and top N, so a new breakdown is one line — project/src/config.ts:94",
+        "Hidden means unmounted: one MountedObject per card and view, mount and unmount serialised through one promise chain so a fast show/hide/show cannot land a mount after its unmount — project/src/objects.ts:184",
+        "Chart and table views of the same card as separate objects, only the shown one mounted — project/src/app.ts:367",
+        "Manual selection mode with a chip bar that appears only while something is selected, so a drag across a bar chart is one query per chart, not a burst — project/src/selections.ts:52",
+        "An object menu (right-click or \"…\") that shows the card's rows as a table and downloads CSV or .xlsx from the same governed query, with the page's applied selections — project/src/app.ts:490",
+        "A dependency-free single-sheet .xlsx writer (stored zip, inline strings, numbers as numbers) — project/src/xlsx.ts:176",
+        "Chart colours read from CSS custom properties and handed to the objects as operations, so the page and charts cannot drift apart in either theme — project/src/objects.ts:74",
+        "Field names resolved from live layer metadata at boot; a missing name fails loudly with the list of what the layer does expose, instead of an empty chart — project/src/fields.ts:54"
+      ],
+      "caveats": [
+        "Synthetic data for a fictional service: 46,000 kits, January 2025 to September 2026. The planted stories are one lab's rejection spike in spring 2026 and a lower return rate in the North East.",
+        "The layer has no stored business questions: every chart is a native Astrato object built in the app from the layer's dimensions and nine stored measures, not from a stored question. The playbook standard is one stored question per object.",
+        "The KPIs are values only, with no comparison period and no mini chart: the cards are the metric switcher, not period KPIs.",
+        "Two columns in the layer, the kit's service brand (Kits.Brand) and the area's commissioner (Areas.Commissioner), are not used by the app.",
+        "No writeback and no workflow; nothing is stored apart from the theme choice in localStorage.",
+        "Kits Per 1000 People only means something broken down by an area attribute (region, deprivation decile, area).",
+        "No kit smoke test or compile check is wired in; checked by eye at 1440 against a local copy of the layer, and npm run build passes.",
+        "Runs on @astrato-io/app-runtime 0.8, sdk 0.7 and visualizations 0.8 with Vite and TypeScript, not the plain-JS layout the playbook recommends.",
+        "layer.json was rebuilt from the layer's field list and measure definitions as read over MCP, not exported byte for byte; table, schema and database names are placeholders.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/sexual-health-testing/",
+      "readme": "examples/sexual-health-testing/README.md",
+      "screenshots": [
+        "examples/sexual-health-testing/screenshots/access.png",
+        "examples/sexual-health-testing/screenshots/overview.png",
+        "examples/sexual-health-testing/screenshots/people.png",
+        "examples/sexual-health-testing/screenshots/quality.png"
+      ]
+    },
+    {
+      "slug": "snowflake-community-map",
+      "title": "Snowflake Data Superheroes & Community Map",
+      "company": "None (public Snowflake community listings; no data or names in this repository)",
+      "layer": "snowflake-community-map",
+      "summary": "A community manager, or anyone going to a meetup, asks where the Snowflake Data Superheroes and the Snowflake User Groups are, and which experts are near a given group. A full-screen map with a toggle between the heroes and the 73 user groups, region chips, a search, \"Near me\", a card for whatever is clicked (a group's card lists the heroes within 500 km and its chapter page with a QR code on hover), and a story mode that plays the data as a slideshow. Everything is read once at boot; filters, search and distances run in the browser.",
+      "industry": "technology",
+      "function": "marketing",
+      "persona": "Developer community manager",
+      "archetype": "explorer",
+      "look": "light by default with a sun / moon switch to a midnight-blue night theme; falling snow; desaturated OpenStreetMap tiles (tinted blue at night by a CSS filter); a glass header bar with Play story and a Data Superheroes / User Groups toggle (Snowflake blue #29b5e8 for heroes, orange #ff9f36 for groups); pulsing hero dots and spinning snowflake pins; a foldable side panel with three counting figures, chips, search and a list; Hanken Grotesk. The published demo carries the Snowflake Data Superheroes logo and polar-bear art on fourteen cities; neither is in this repository",
+      "tabs": [
+        "Data Superheroes — where are the experts? Count, regions, share within 100 km of a group; region chips; search by name, company or city; a list sorted by distance; a hero's card with job title, company, city, LinkedIn and the nearest user group",
+        "User Groups — where can I meet people? 73 groups, countries, heroes within 100 km; area chips; search; a group's card with the heroes within 500 km and its chapter page",
+        {
+          "Story mode — a 12–13 slide slideshow built from what was read": "the total, each region in turn, the busiest city, the groups, cities with heroes but no group nearby, and how many heroes have a group within 100 km; play / pause, previous / next, loop, arrow keys"
+        }
+      ],
+      "patterns": [],
+      "charts": [
+        "map"
+      ],
+      "interactions": [
+        "toggle",
+        "chips",
+        "search",
+        "near-me",
+        "fly-to",
+        "story-player",
+        "dark-mode"
+      ],
+      "workflows": [],
+      "writeback": false,
+      "exports": [],
+      "objects": 0,
+      "start_here": [
+        "project/src/config.ts — the layer field names for heroes and groups, regions, distance thresholds, the bear cities",
+        "project/src/data.ts — the two reads, the stable jitter that fans out heroes in one city, distances and nearest group",
+        "project/src/map.ts — Leaflet divIcon markers animated with CSS, flyTo that lands clear of the panel, QR codes for chapter pages",
+        "project/src/story.ts — slides built from the data that was read",
+        "project/sql/semantic-view.sql — the Snowflake semantic view the original layer was imported from"
+      ],
+      "capabilities": [
+        "map — project/src/map.ts:64",
+        "story-mode — project/src/story.ts:43"
+      ],
+      "stealable": [
+        "A story mode built from the data it was given, not written by hand: each slide's numbers and places come from what was read, so the story stays true when the data changes — project/src/story.ts:43",
+        "flyTo that shifts the target so the point lands in the open part of the map, clear of the side panel or the story card, and jumps without animation under reduced motion — project/src/map.ts:236",
+        "Stable jitter: a hash of the id nudges each dot a few km so people in one city fan out, while distances use the true position — project/src/data.ts:42",
+        "Field lookup that ignores case, spaces and underscores, so the app runs on a layer imported from a Snowflake semantic view (HERO_ID) or built by hand (Hero Id) — project/src/fields.ts:73",
+        "Markers as Leaflet divIcons with the animation on an inner element, because Leaflet owns the marker's own transform; past 400 heroes the pulse is switched off — project/src/map.ts:152",
+        "A Snowflake semantic view as the source of a layer: TRY_TO_DOUBLE over text coordinates and two unrelated tables in one view — project/sql/semantic-view.sql:1"
+      ],
+      "caveats": [
+        "No data is in this repository. Both lists are public Snowflake community listings that the reader must load themselves; the Data Superheroes list holds people's names, employers, job titles and LinkedIn links, so keep the published app to an audience allowed to see it. The screenshots of the heroes list and the group card here use made-up 'Sample Hero' rows from the dev-only ?preview mode.",
+        "The user-group loader script is not in this repository: create USER_GROUPS from schema/ddl.sql and fill it from the public chapter pages, geocoded to city centres. src/preview-data.json holds the 73 groups (city names and coordinates only) for the dev-only preview.",
+        "The published demo shows the Snowflake Data Superheroes logo, a mascot and polar-bear art on fourteen cities. That art is not licensed for redistribution, so this copy shows a text title and no mascot, and keeps only the bears whose image is in src/assets/bears (none): with the folder empty the map, list badges, group cards and story slides show no bears, and the story is shorter than the published one (src/config.ts:73).",
+        "Filters, search and distances run in the browser over what was read once at boot (up to 10,000 rows). Past a few thousand markers a canvas layer would be better.",
+        "Country-level groups sit on the capital; one group with no city on its page is placed by hand.",
+        "Chapter links and QR codes point at the public user-group site (src/chapters.ts).",
+        "Runs on @astrato-io/app-runtime 0.8 with Vite and npm Leaflet; qrcode.js is vendored (MIT).",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/snowflake-community-map/",
+      "readme": "examples/snowflake-community-map/README.md",
+      "screenshots": [
+        "examples/snowflake-community-map/screenshots/group-card.png",
+        "examples/snowflake-community-map/screenshots/groups.png",
+        "examples/snowflake-community-map/screenshots/heroes.png",
+        "examples/snowflake-community-map/screenshots/story.png"
+      ]
+    },
+    {
       "slug": "snowline",
       "title": "Snowline",
       "company": "None (fictional Alpine resorts on synthetic data; the app is branded Snowline and names no operator)",
@@ -1384,6 +2442,98 @@
       "screenshots": []
     },
     {
+      "slug": "stock-warehouse-dashboard",
+      "title": "Stock Warehouse Team Dashboard",
+      "company": "Pick Rush (fictional distribution centre)",
+      "layer": "warehouse-picking",
+      "summary": "A distribution-centre pick team and its supervisor read the same pick rate and accuracy from one semantic layer. A picker sees only themselves: today's pace against their own personal best, tomorrow's tough aisles and the shortest route through them, and private badges that are fair across cold and heavy zones. The supervisor sees team pace by shift, an aisle watchlist with blocked flags, shift-swap approvals, and tomorrow's cover under a +10/20/30% volume scenario with recommended actions. Coaching, not a leaderboard: nobody is ranked.",
+      "industry": "retail",
+      "function": "operations",
+      "persona": "Warehouse picker (also Shift supervisor)",
+      "archetype": "command-centre",
+      "look": "light; warm paper background with a slow WebGL shader of diagonal conveyor stripes behind the cards (paused under reduced motion); rush orange (#F25C1F) with ink (#12202F), teal and amber; Barlow and Barlow Condensed; a Picker / Supervisor switch and \"Export to Excel\" in the header, a coach panel with a one-line headline on every tab, KPI cards with a week-on-week change and a native mini chart, white cards with native bar and line charts",
+      "tabs": [
+        "Today (picker) — how is my pace this week against my own personal best, where in the shift does it dip, and which mistakes should I watch?",
+        "Tomorrow (picker) — which aisles will be tough tomorrow and why, and what is my shortest route through them?",
+        "My wins (picker) — which of six zone-fair badges have I earned, and how close am I to the rest?",
+        "Floor (supervisor) — how is team pace and accuracy moving by shift, which aisles are hardest this week, and which shift swaps are waiting?",
+        "Plan (supervisor) — at +10, +20 or +30% volume tomorrow, how many pickers short are we by shift and zone, how many lines miss the cut-off, and what should we do?"
+      ],
+      "patterns": [
+        "kpi-sparkline-comparison",
+        "role-switcher",
+        "xlsx-export"
+      ],
+      "charts": [
+        "kpi",
+        "sparkline",
+        "bar",
+        "line",
+        "table"
+      ],
+      "interactions": [
+        "role-switcher",
+        "tabs",
+        "chips",
+        "picker-switch",
+        "approve-decline",
+        "scenario-picker"
+      ],
+      "workflows": [
+        "shift-swap-approval",
+        "blocked-aisle-flag",
+        "staffing-actions"
+      ],
+      "writeback": false,
+      "exports": [
+        "xlsx"
+      ],
+      "start_here": [
+        "project/src/app.ts — shell, the Picker / Supervisor switch, the tab per role, the per-tab Excel export, and the \"Viewing as\" demo switch",
+        {
+          "project/src/me.ts — the picker's three tabs": "the coach headline, KPI cards, tomorrow's forecast and route, and the six badges"
+        },
+        "project/src/floor.ts — the supervisor's Floor and Plan tabs, with the mocked approvals and actions",
+        "project/src/layer.ts — field lookup by name per view and the one engine query helper every tab uses"
+      ],
+      "capabilities": [
+        "role-switcher — project/src/app.ts:54",
+        "what-if — project/src/floor.ts:156",
+        "simulated-workflow — project/src/floor.ts:124",
+        "excel-export — project/src/app.ts:64"
+      ],
+      "stealable": [
+        "One governed definition for both audiences: Pick Rate, Accuracy and a zone-fair Pace Vs Standard (standard minutes earned over minutes taken) are layer measures, so the picker's page and the supervisor's read the same numbers — layers/warehouse-picking/layer.json",
+        "A personal page, not a leaderboard: every picker query carries a Picker filter, the coach headline compares the picker only with their own best, and the copy says nobody is ranked — project/src/me.ts:26",
+        "Zone-fair badges worked out from governed queries: a day within 5% of personal best, five 99%-accurate shifts, three rising weeks, Chilled and Frozen at standard, a level hourly pace, ten big days — project/src/me.ts:217",
+        "Volume what-if on precomputed scenario rows: the Plan tab filters the Roster and Forecast views by Scenario and compares with Baseline, so the scenario is governed data, not browser arithmetic — project/src/floor.ts:156",
+        "KPI card = number + native mini chart + week-on-week change — project/src/ui.ts:136",
+        "Field lookup by name per view, so views that share column names (Zone, Aisle, Scenario) resolve to the right field — project/src/layer.ts:40",
+        "A slow, cheap WebGL background that stops under prefers-reduced-motion — project/src/shader.ts:1"
+      ],
+      "caveats": [
+        "Shift-swap approvals, blocked-aisle flags and the recommended staffing actions are mocked: they live in module memory for the session (src/floor.ts:23) and nothing is written back. The screen says so.",
+        "The \"Viewing as\" picker switch is a demo convenience; in a real build a picker would only ever see themselves, enforced by row-level security on the layer, not by the app.",
+        "Dates are fixed in the app (TODAY 2026-10-16, TOMORROW 2026-10-17, src/ui.ts:7) to match the sample data, and the watchlist reads a fixed week (src/floor.ts:69). Point them at your own dates.",
+        "No stored business questions: the layer has none, and every object and query reads layer measures over the five flat views. The layer has no joins and no stored dimensions; each view is queried on its own.",
+        "Work Date and Week are text columns, sorted as text.",
+        "Most figures are read with app queries and drawn as HTML (coach headlines, badges, watchlist, swap queue, cover grid); the charts and KPI mini charts are native objects.",
+        "Ported for this repo from the private @astrato packages (visualizations 0.6) it was first built on to the public @astrato-io packages (visualizations 0.8, app-runtime 0.8): only the package names changed, and `npm run build` (tsc and vite build) passes. It has not been run against a layer since the port.",
+        "layer.json and layer.ossie.yaml were written from a field-by-field read of the published layer over MCP and the measure definitions the layer was authored from, not from the server's own export. Measure formats are not included.",
+        "No smoke test or compile check is shipped. Everyone in the data is invented.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource and database are placeholders too."
+      ],
+      "path": "examples/stock-warehouse-dashboard/",
+      "readme": "examples/stock-warehouse-dashboard/README.md",
+      "screenshots": [
+        "examples/stock-warehouse-dashboard/screenshots/floor.png",
+        "examples/stock-warehouse-dashboard/screenshots/plan.png",
+        "examples/stock-warehouse-dashboard/screenshots/today.png",
+        "examples/stock-warehouse-dashboard/screenshots/tomorrow.png",
+        "examples/stock-warehouse-dashboard/screenshots/wins.png"
+      ]
+    },
+    {
       "slug": "superstore-explorer",
       "title": "Superstore explorer",
       "company": "Superstore (the public Superstore sample dataset)",
@@ -1475,6 +2625,95 @@
       "screenshots": [
         "examples/superstore-explorer/screenshots/detail.png",
         "examples/superstore-explorer/screenshots/overview.png"
+      ]
+    },
+    {
+      "slug": "support-service-desk",
+      "title": "Support Service Desk",
+      "company": "None (fictional software team, synthetic bug titles)",
+      "layer": "support-desk",
+      "summary": "A support and engineering lead's bug desk: how many bugs are open, raised and completed this week, how long each priority takes to reach Done, who reports and who is active, and every bug in a searchable table. Opening a bug slides in a panel where its title, description, status, priority, assignee, reporter and story points are edited and comments posted, each change written back through a Business Workflow defined in the semantic layer, and its full history read back. A code-built rebuild of a classic Astrato workbook.",
+      "industry": "technology",
+      "function": "operations",
+      "persona": "Support lead (also the engineers who triage and fix bugs)",
+      "archetype": "workbench",
+      "look": "light by default with a dark toggle; an off-white page with soft colour washes, white cards with generous radius, a mint-teal lead (#1fb5a3) with coral, amber, violet, sky and slate as the categorical set; Plus Jakarta Sans from Google Fonts; priority shown as four icons (flame, double chevron, equals, chevron); status pills; round avatars with photos or initials; figures count up, the sparkline draws itself and bars grow in, all off under prefers-reduced-motion; phone-width layout",
+      "tabs": [
+        "Board (one page) — how many bugs are there in the current filter, how many were raised and completed this week against last, how long does each priority take to reach Done, who raised most and who is active, and which bugs match?",
+        "Bug panel (slide-over) — what is this bug, who owns it, what changed and what was said, and changing any of it"
+      ],
+      "patterns": [
+        "writeback-workflow",
+        "drawer-detail"
+      ],
+      "charts": [
+        "kpi",
+        "sparkline",
+        "bar",
+        "table"
+      ],
+      "interactions": [
+        "filter-bar",
+        "search",
+        "sort",
+        "paging",
+        "segmented-scope",
+        "slide-over-panel",
+        "deep-link",
+        "dark-mode"
+      ],
+      "workflows": [
+        "bug-create",
+        "bug-edit",
+        "bug-resolve",
+        "bug-comment",
+        "add-person"
+      ],
+      "writeback": true,
+      "exports": [],
+      "objects": 1,
+      "start_here": [
+        "project/src/app.ts — boot, the header, the week window anchored on the data, the board layout, the people list and the deep link",
+        "project/src/workflows.ts — one function that runs a named Business Workflow and reads its answer, never replaying an unknown outcome",
+        "project/src/store.ts — every write the page can make behind one interface, and how it turns read-only when workflows cannot run",
+        {
+          "project/src/panel.ts — the slide-over bug panel": "fields, save-then-reread, comments and history"
+        },
+        "project/src/data.ts — every governed query the page runs (bugs, KPIs, history, comments, people, days to Done)"
+      ],
+      "capabilities": [
+        "writeback-workflow — project/src/workflows.ts:28",
+        "record-drawer — project/src/panel.ts:58"
+      ],
+      "stealable": [
+        "Writes as named Business Workflows: the app sends a workflow name and named arguments with app.runDataAction, never SQL, a table or who is acting; the layer binds the actor from the signed-in viewer — project/src/workflows.ts:28",
+        "Never replay an unknown outcome: if the runtime reports status or effects unknown, the write may have committed, so the app says so and asks for a refresh instead of retrying — project/src/workflows.ts:34",
+        "Writes degrade to read-only: the store checks that runDataAction exists and treats 401/403/404 as 'saving is off', so a public link shows a Read-only chip that explains how to switch saving on, instead of failing on the first edit — project/src/store.ts:71",
+        "Save, then re-read: a control changes only once the warehouse confirms; the panel then re-reads the bug, its history and comments, so what it shows is what was stored — project/src/panel.ts:443",
+        "Astrato's own filter bar, limited to four fields, in auto mode with associative filtering off; the app listens to the group and re-queries every card — project/src/filters.ts:81",
+        "A 'this week' window anchored on the latest date in the data rather than today, so a dataset that stops moving still shows a real week against the week before — project/src/app.ts:100",
+        "Every layer name in one config file, checked at boot against the layer's field metadata; a miss fails with the list of what the layer does have — project/src/fields.ts:88",
+        "A deep link per bug (#bug-3734) that opens its panel and survives a reload — project/src/app.ts:150"
+      ],
+      "caveats": [
+        "The live app's heading still reads Bug Reporter; the library and this playbook call it Support Service Desk.",
+        "Only the filter bar is a native Astrato object. The KPI cards, sparklines, Days to Done bars, side cards and the table are drawn by the app from direct governed queries (src/data.ts), not from stored business questions; the layer has none. This falls short of the playbook's standard (every chart a native object on a stored question).",
+        "Days to Done is AVG of the No Of Days Open column built in the query (src/data.ts:286), not a stored measure. The week cards count from the bug rows in the page (src/app.ts:100) because the layer's L7D/PW measures count against today.",
+        "Writes need a signed-in viewer: a public publication cannot run Business Workflows, so the public demo is read-only and shows a Read-only chip. The Acting as picker is kept from the original workbook but no longer decides who writes; the workflows record the signed-in viewer, and a first visit picks a random person (src/app.ts:371).",
+        "Bug ids for new bugs are one more than the highest in the change log (no sequence is reachable from a virtual procedure), so two people creating bugs at the same moment could collide.",
+        "The BUGS and BUGS_HISTORY views over the change log are not part of the layer, and their SQL is not included; layers/support-desk/schema/ddl.sql gives the columns the layer reads.",
+        "Synthetic bug titles and descriptions. The original data's people table holds real names, so the screenshots here blur every name and avatar.",
+        "Screenshots were taken from this source run with astrato dev against the original layer, signed in, so New bug is enabled; the public demo shows Read-only instead.",
+        "No smoke-test run is recorded for this export; vite build passes.",
+        "Runs on @astrato-io/visualizations 0.8 and app-runtime 0.8 with Vite and TypeScript.",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/support-service-desk/",
+      "readme": "examples/support-service-desk/README.md",
+      "screenshots": [
+        "examples/support-service-desk/screenshots/backlog-dark.png",
+        "examples/support-service-desk/screenshots/board.png",
+        "examples/support-service-desk/screenshots/bug-panel.png"
       ]
     },
     {
@@ -1597,6 +2836,147 @@
         "examples/thessaloniki-on-the-move/screenshots/live.png",
         "examples/thessaloniki-on-the-move/screenshots/opps.png"
       ]
+    },
+    {
+      "slug": "tideline",
+      "title": "Tideline: river levels and flood warnings",
+      "company": "None (public Environment Agency flood-monitoring data)",
+      "layer": "uk-river-levels",
+      "summary": "River levels and flood warnings across England from Environment Agency open data, for someone watching a catchment through a wet week: which stations are rising, which sit above their typical range, and where warnings are in force. One scrolling page: a headline band of day-over-day KPIs, a day picker, a station map, station detail, movers, buckets, rising rivers, warnings and a station table, all on one selection.",
+      "industry": "public-sector",
+      "function": "operations",
+      "persona": "Flood duty officer or catchment analyst",
+      "archetype": "monitor",
+      "look": "light editorial page; navy hero with a slowly drifting tide (off under prefers-reduced-motion), Source Serif headings and Inter body, warm paper cards, a sticky section nav; stations coloured by level band (below typical low to above typical high) or by day-over-day change; one page, responsive to phone width",
+      "tabs": [
+        {
+          "Headline — how are levels moving today": "median day-over-day change, share rising and falling, stations above typical high and below typical low, warnings in force, and the governed latest day against the previous day?"
+        },
+        "Explore stations — which stations, on which river or catchment, are rising or above their range on the chosen day? (day picker, filters, chips, map)",
+        "Station — how has this station's level moved over the week against its typical range?",
+        "Movers, buckets, rivers — which stations moved most, how many sit in each level band and trend bucket, and which rivers are rising?",
+        "Warnings and table — which flood warnings are listed, and what does every station in view read?"
+      ],
+      "patterns": [
+        "selection-bar"
+      ],
+      "charts": [
+        "bar",
+        "table"
+      ],
+      "interactions": [
+        "click-to-filter",
+        "selection-bar"
+      ],
+      "workflows": [],
+      "writeback": false,
+      "exports": [
+        "csv"
+      ],
+      "objects": 2,
+      "start_here": [
+        "project/src/app.ts — the page, the one selection group, raw-column selections, the day picker, the map and every governed query",
+        "project/tools/layer.mjs — the whole semantic layer as data (dimensions, measures, questions) and how it was authored and published through MCP",
+        "project/src/fields.ts — loading the layer's fields, with the SQL-view schema patch"
+      ],
+      "capabilities": [
+        "map — project/src/app.ts:219"
+      ],
+      "stealable": [
+        "Selections from mounted charts land on stored dimensions, but runtime queries refuse a filter on a dimension key (HTTP 400): a table maps each dimension key to the raw column behind it, so one selection group drives charts and queries alike — project/src/app.ts:143",
+        "A date selection written typed, { dataType: 'date', valueDate }, not as epoch milliseconds — project/src/app.ts:189",
+        "Map markers as selections: clicking a station selects its Station ID in the shared group and clicking again clears it; the station filter is left out of the map's own query so every marker stays visible, the selected one ringed — project/src/app.ts:271",
+        "SQL-view columns arrive without a schema, which createVisualizationAvailableFields refuses; a non-empty placeholder fixes it — project/src/fields.ts:66",
+        "A whole layer (SQL view, joins, bucket, drill-through and time-axis dimensions, conditional and period-comparison measures, questions, publish) authored in one script through MCP — project/tools/layer.mjs:51"
+      ],
+      "caveats": [
+        "Public data, one download: 3,603 stations and 593,384 hourly readings for 29 Sep to 5 Oct 2026 (UTC), 2 flood warnings, 4,208 flood areas. Not live; the page says so and points to the official flood service.",
+        "Seven days only, so there is no year-on-year or week-on-week figure: every change is day over day. The governed latest-vs-previous-day KPI is anchored at the latest day and ignores the day picker.",
+        "Rivers are ranked by the median day-over-day change of all their stations, not only stage stations.",
+        "Only two native Astrato objects; most of the page is HTML and SVG drawn from governed queries, and the map is Leaflet on OpenStreetMap tiles. Read it for the selection and query techniques, not as an example of native objects.",
+        "Runs on @astrato-io/visualizations 0.8, app-runtime 0.8 and sdk 0.7 with Vite and TypeScript. Image export is disabled in the card menu; CSV export works.",
+        "The layer files were written from MCP read tools, not the engine's V3 export: dimension and measure definitions come from tools/layer.mjs, and the Station Days SQL is described, not included (see the layer README).",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/tideline/",
+      "readme": "examples/tideline/README.md",
+      "screenshots": [
+        "examples/tideline/screenshots/buckets.png",
+        "examples/tideline/screenshots/overview.png",
+        "examples/tideline/screenshots/station.png"
+      ]
+    },
+    {
+      "slug": "uk-air-quality",
+      "title": "UK Air Quality by Town",
+      "company": "None (public DEFRA UK-AIR AURN data)",
+      "layer": "uk-air-quality-aurn",
+      "summary": "Daily air quality at the 199 DEFRA AURN monitoring sites, 2019–2025, for a council air-quality officer or a curious resident asking how clean the air is where they live, whether it is getting better, and which sites break WHO guidelines. One scrolling page: a network headline with a pollutant switch, KPIs with governed year-on-year changes, a monthly DAQI strip, a site map with a year slider, rankings and a site detail.",
+      "industry": "public-sector",
+      "function": "operations",
+      "persona": "Local authority air-quality officer",
+      "archetype": "explorer",
+      "look": "light editorial page on warm paper; Source Serif 4 headings and Inter body, glassy cards, a hero with the network's typical DAQI on the 1–10 scale, a sticky section nav with the year and the applied filters; sites coloured by DAQI colours or by multiples of the WHO annual guideline; every card has a … menu (Show as table, Export data as CSV)",
+      "tabs": [
+        "Overview — how clean is the air this year, network-wide or at one site, and is it better than last year? (pollutant switch, KPIs with year-on-year change, monthly DAQI strip)",
+        "Map — where are the dirtiest sites, and how did the picture change year by year? (site map, year slider with play, region and site-type filters, sites by band, site-days by band)",
+        "Rankings — which sites are cleanest, most polluted, most improved and most worsened year on year?",
+        "Site detail — how has one site's NO2, PM2.5, PM10 and ozone moved month by month against the WHO line and the all-site average?"
+      ],
+      "patterns": [
+        "selection-bar"
+      ],
+      "charts": [
+        "bar",
+        "table"
+      ],
+      "interactions": [
+        "click-to-filter",
+        "selection-bar",
+        "sliders",
+        "deep-link"
+      ],
+      "workflows": [],
+      "writeback": false,
+      "exports": [
+        "csv"
+      ],
+      "objects": 2,
+      "start_here": [
+        "project/src/app.ts — the page, the year as a selection, governed YoY with the 2019 fallback, map and rankings, deep links, the card menus",
+        {
+          "project/src/config.ts — the metric switch as data": "each pollutant's mean, YoY and MoM measures, WHO guidelines and band dimension"
+        },
+        "project/src/fields.ts — parsing the layer's fields entry by entry, with a placeholder schema for SQL-view columns"
+      ],
+      "capabilities": [
+        "map — project/src/map.ts:31"
+      ],
+      "stealable": [
+        "Governed year-on-year needs the previous year in scope: the YoY queries drop the Year filter and read the chosen year's row off the time axis — project/src/app.ts:276",
+        "No prior year for the first year: the KPI falls back to the governed month-on-month measure (December vs November) and says so in its label — project/src/app.ts:289",
+        "One metric switch drives every query: each pollutant is a record of its mean, YoY and MoM measures, WHO guideline and band dimension — project/src/config.ts:35",
+        "Deep links (?metric=no2&year=2019&site=MY1) restore the pollutant, the year and a site selection — project/src/app.ts:624",
+        "Year slider with play, stepping the year selection and redrawing the map — project/src/app.ts:564",
+        "Parse the layer's fields entry by entry and give SQL-view columns a placeholder schema, so one refused field does not lose them all — project/src/fields.ts:64"
+      ],
+      "caveats": [
+        "Public data: DEFRA UK-AIR AURN hourly files aggregated to 410,213 site-days, 2019–2025. Not live. Recent months can be provisional rather than ratified.",
+        "The DAQI is derived from daily data without SO2, so it can understate the official index; calendar-day PM means are used rather than running 24-hour means.",
+        "Annual site means are means of daily values (a site needs 183+ valid days to be ranked).",
+        "Only two native Astrato objects; most of the page is HTML and SVG drawn from governed queries, and the map is Leaflet on OpenStreetMap tiles.",
+        "Region text keeps the source's &amp;; the app unescapes it for display only.",
+        "Runs on @astrato-io/visualizations 0.8, app-runtime 0.8 and sdk 0.7 with Vite and TypeScript. Image export is disabled in the card menu; CSV export works.",
+        "The layer files were written from MCP read tools, not the engine's V3 export: they carry names, descriptions, formats and stored questions, not the measure formulas or the view's SQL (see the layer README).",
+        "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."
+      ],
+      "path": "examples/uk-air-quality/",
+      "readme": "examples/uk-air-quality/README.md",
+      "screenshots": [
+        "examples/uk-air-quality/screenshots/map.png",
+        "examples/uk-air-quality/screenshots/overview.png",
+        "examples/uk-air-quality/screenshots/rankings-site-detail.png"
+      ]
     }
   ],
   "patterns": [
@@ -1608,7 +2988,8 @@
       "examples": [
         "lending-affordability",
         "portfolio-os",
-        "revenue-war-room"
+        "revenue-war-room",
+        "support-service-desk"
       ]
     },
     {
@@ -1620,6 +3001,7 @@
         "ed-wait-watch",
         "hotel-weather",
         "labour-market-pulse",
+        "land-registry-price-map",
         "league-table-planner",
         "lending-affordability",
         "people-intelligence",
@@ -1633,6 +3015,8 @@
       "summary": "Pure, deterministic functions for maths the semantic layer cannot express (XIRR, DCF, scenario projections, validation rules), run over governed inputs.",
       "path": "patterns/in-app-calc-engine.md",
       "examples": [
+        "nhs-ae-performance",
+        "northwind-saas-billing",
         "people-intelligence",
         "portfolio-os"
       ]
@@ -1644,17 +3028,24 @@
       "path": "patterns/kpi-sparkline-comparison.md",
       "examples": [
         "agency-client-reporting",
+        "crew-pocket",
+        "dispatch-board",
         "ed-wait-watch",
+        "guide-dogs",
         "hotel-weather",
         "labour-market-pulse",
         "league-table-planner",
         "lending-affordability",
+        "northwind-saas-billing",
         "people-intelligence",
         "portfolio-os",
+        "price-slider",
+        "recruitment-desk-market-pulse",
         "revenue-war-room",
         "royalty-close",
         "snowline",
         "stock-rotation",
+        "stock-warehouse-dashboard",
         "superstore-explorer"
       ]
     },
@@ -1694,6 +3085,7 @@
       "path": "patterns/query-scheduler.md",
       "examples": [
         "agency-client-reporting",
+        "airbnb-explorer",
         "ed-wait-watch",
         "hotel-weather",
         "labour-market-pulse",
@@ -1725,6 +3117,7 @@
       "summary": "A flexible custom report: the user picks rows, figures, filters and a period, compares with the previous period or the same period last year, sees one native table or chart, and saves, shares and exports it.",
       "path": "patterns/report-builder.md",
       "examples": [
+        "airbnb-explorer",
         "people-intelligence",
         "report-builder"
       ]
@@ -1736,6 +3129,7 @@
       "path": "patterns/role-switcher.md",
       "examples": [
         "agency-client-reporting",
+        "crew-pocket",
         "ed-wait-watch",
         "hotel-weather",
         "labour-market-pulse",
@@ -1743,9 +3137,11 @@
         "lending-affordability",
         "people-intelligence",
         "portfolio-os",
+        "price-slider",
         "royalty-close",
         "snowline",
-        "stock-rotation"
+        "stock-rotation",
+        "stock-warehouse-dashboard"
       ]
     },
     {
@@ -1754,20 +3150,28 @@
       "summary": "A sticky strip under the top bar that lists the active selections as removable chips, with \"Clear all\", plus filters on every page. Every filter, chart click and map click filters every object, KPIs included.",
       "path": "patterns/selection-bar.md",
       "examples": [
+        "airbnb-explorer",
+        "companies-house-mapped",
         "ed-wait-watch",
         "hotel-weather",
         "labour-market-pulse",
+        "land-registry-price-map",
         "league-table-planner",
         "lending-affordability",
+        "nhs-ae-performance",
         "people-intelligence",
         "portfolio-os",
+        "recruitment-desk-market-pulse",
         "report-builder",
         "revenue-war-room",
         "royalty-close",
+        "sexual-health-testing",
         "snowline",
         "stock-rotation",
         "superstore-explorer",
-        "thessaloniki-on-the-move"
+        "thessaloniki-on-the-move",
+        "tideline",
+        "uk-air-quality"
       ]
     },
     {
@@ -1777,12 +3181,16 @@
       "path": "patterns/table-sparklines.md",
       "examples": [
         "agency-client-reporting",
+        "dispatch-board",
         "ed-wait-watch",
         "hotel-weather",
         "labour-market-pulse",
         "league-table-planner",
+        "nhs-ae-performance",
         "people-intelligence",
         "portfolio-os",
+        "price-slider",
+        "recruitment-desk-market-pulse",
         "royalty-close",
         "snowline",
         "stock-rotation"
@@ -1796,6 +3204,7 @@
       "examples": [
         "agency-client-reporting",
         "ed-wait-watch",
+        "guide-dogs",
         "hotel-weather",
         "labour-market-pulse",
         "league-table-planner",
@@ -1813,10 +3222,12 @@
       "path": "patterns/writeback-workflow.md",
       "examples": [
         "ed-wait-watch",
+        "northwind-saas-billing",
         "people-intelligence",
         "portfolio-os",
         "royalty-close",
-        "stock-rotation"
+        "stock-rotation",
+        "support-service-desk"
       ]
     },
     {
@@ -1826,16 +3237,25 @@
       "path": "patterns/xlsx-export.md",
       "examples": [
         "agency-client-reporting",
+        "airbnb-explorer",
+        "crew-pocket",
+        "dispatch-board",
         "ed-wait-watch",
+        "guide-dogs",
         "hotel-weather",
         "labour-market-pulse",
         "league-table-planner",
+        "nhs-ae-performance",
+        "northwind-saas-billing",
         "people-intelligence",
         "portfolio-os",
+        "price-slider",
+        "recruitment-desk-market-pulse",
         "report-builder",
         "royalty-close",
         "snowline",
         "stock-rotation",
+        "stock-warehouse-dashboard",
         "thessaloniki-on-the-move"
       ]
     }
@@ -1852,6 +3272,71 @@
       "path": "layers/agency-performance/",
       "examples": [
         "agency-client-reporting"
+      ]
+    },
+    {
+      "slug": "companies-house-towns",
+      "name": "Companies by Town (Companies House)",
+      "views": 1,
+      "joins": 0,
+      "dimensions": 11,
+      "measures": 16,
+      "questions": 7,
+      "path": "layers/companies-house-towns/",
+      "examples": [
+        "companies-house-mapped"
+      ]
+    },
+    {
+      "slug": "crew-pocket",
+      "name": "Crew Pocket",
+      "views": 1,
+      "joins": 0,
+      "dimensions": 0,
+      "measures": 15,
+      "questions": 0,
+      "path": "layers/crew-pocket/",
+      "examples": [
+        "crew-pocket"
+      ]
+    },
+    {
+      "slug": "dispatch-board",
+      "name": "Dispatch Board",
+      "views": 5,
+      "joins": 0,
+      "dimensions": 0,
+      "measures": 48,
+      "questions": 0,
+      "path": "layers/dispatch-board/",
+      "examples": [
+        "dispatch-board"
+      ]
+    },
+    {
+      "slug": "diy-retail-pricing",
+      "name": "Price Slider (synthetic DIY retailer)",
+      "views": 4,
+      "joins": 0,
+      "dimensions": 3,
+      "measures": 54,
+      "questions": 0,
+      "path": "layers/diy-retail-pricing/",
+      "examples": [
+        "price-slider"
+      ]
+    },
+    {
+      "slug": "guide-dog-charity-journey",
+      "name": "Guide Dogs Journey (illustrative)",
+      "views": 9,
+      "joins": 0,
+      "dimensions": 1,
+      "measures": 77,
+      "questions": 0,
+      "path": "layers/guide-dog-charity-journey/",
+      "examples": [
+        "guide-dogs"
       ]
     },
     {
@@ -1878,6 +3363,19 @@
       "path": "layers/hospital-er-operations/",
       "examples": [
         "ed-wait-watch"
+      ]
+    },
+    {
+      "slug": "inside-airbnb-boston",
+      "name": "Inside Airbnb – Boston",
+      "views": 7,
+      "joins": 6,
+      "dimensions": 2,
+      "measures": 2,
+      "questions": 0,
+      "path": "layers/inside-airbnb-boston/",
+      "examples": [
+        "airbnb-explorer"
       ]
     },
     {
@@ -1920,6 +3418,32 @@
       ]
     },
     {
+      "slug": "london-price-paid",
+      "name": "London House Prices (Price Paid)",
+      "views": 1,
+      "joins": 0,
+      "dimensions": 19,
+      "measures": 22,
+      "questions": 10,
+      "path": "layers/london-price-paid/",
+      "examples": [
+        "land-registry-price-map"
+      ]
+    },
+    {
+      "slug": "nhs-ae-synthetic",
+      "name": "NHS A&E Performance",
+      "views": 2,
+      "joins": 1,
+      "dimensions": 10,
+      "measures": 10,
+      "questions": 3,
+      "path": "layers/nhs-ae-synthetic/",
+      "examples": [
+        "nhs-ae-performance"
+      ]
+    },
+    {
       "slug": "northstar-portfolio",
       "name": "Northstar – Private Markets Portfolio OS",
       "views": 19,
@@ -1930,6 +3454,19 @@
       "path": "layers/northstar-portfolio/",
       "examples": [
         "portfolio-os"
+      ]
+    },
+    {
+      "slug": "northwind-billing",
+      "name": "Northwind Billing (SaaS subscriptions)",
+      "views": 3,
+      "joins": 0,
+      "dimensions": 2,
+      "measures": 36,
+      "questions": 0,
+      "path": "layers/northwind-billing/",
+      "examples": [
+        "northwind-saas-billing"
       ]
     },
     {
@@ -1959,6 +3496,19 @@
       ]
     },
     {
+      "slug": "sexual-health-testing",
+      "name": "Sexual Health Testing",
+      "views": 3,
+      "joins": 2,
+      "dimensions": 1,
+      "measures": 9,
+      "questions": 0,
+      "path": "layers/sexual-health-testing/",
+      "examples": [
+        "sexual-health-testing"
+      ]
+    },
+    {
       "slug": "ski-resort-operations",
       "name": "Ski Resort Operations",
       "views": 5,
@@ -1969,6 +3519,19 @@
       "path": "layers/ski-resort-operations/",
       "examples": [
         "snowline"
+      ]
+    },
+    {
+      "slug": "snowflake-community-map",
+      "name": "Data Superhero Map",
+      "views": 2,
+      "joins": 0,
+      "dimensions": 18,
+      "measures": 2,
+      "questions": 0,
+      "path": "layers/snowflake-community-map/",
+      "examples": [
+        "snowflake-community-map"
       ]
     },
     {
@@ -1986,6 +3549,19 @@
       ]
     },
     {
+      "slug": "support-desk",
+      "name": "Support Desk",
+      "views": 13,
+      "joins": 9,
+      "dimensions": 0,
+      "measures": 9,
+      "questions": 0,
+      "path": "layers/support-desk/",
+      "examples": [
+        "support-service-desk"
+      ]
+    },
+    {
       "slug": "thessaloniki-transit",
       "name": "Thessaloniki on the Move",
       "views": 7,
@@ -1996,6 +3572,19 @@
       "path": "layers/thessaloniki-transit/",
       "examples": [
         "thessaloniki-on-the-move"
+      ]
+    },
+    {
+      "slug": "uk-air-quality-aurn",
+      "name": "UK Air Quality (AURN)",
+      "views": 2,
+      "joins": 1,
+      "dimensions": 18,
+      "measures": 28,
+      "questions": 8,
+      "path": "layers/uk-air-quality-aurn/",
+      "examples": [
+        "uk-air-quality"
       ]
     },
     {
@@ -2012,6 +3601,32 @@
       ]
     },
     {
+      "slug": "uk-legal-market",
+      "name": "UK Legal Market (synthetic)",
+      "views": 1,
+      "joins": 0,
+      "dimensions": 0,
+      "measures": 15,
+      "questions": 0,
+      "path": "layers/uk-legal-market/",
+      "examples": [
+        "recruitment-desk-market-pulse"
+      ]
+    },
+    {
+      "slug": "uk-river-levels",
+      "name": "UK River Levels and Flood Warnings",
+      "views": 5,
+      "joins": 3,
+      "dimensions": 16,
+      "measures": 23,
+      "questions": 8,
+      "path": "layers/uk-river-levels/",
+      "examples": [
+        "tideline"
+      ]
+    },
+    {
       "slug": "uk-university-rankings",
       "name": "UK University Rankings 2027",
       "views": 3,
@@ -2023,10 +3638,27 @@
       "examples": [
         "league-table-planner"
       ]
+    },
+    {
+      "slug": "warehouse-picking",
+      "name": "Warehouse picking (illustrative synthetic data)",
+      "views": 5,
+      "joins": 0,
+      "dimensions": 0,
+      "measures": 34,
+      "questions": 0,
+      "path": "layers/warehouse-picking/",
+      "examples": [
+        "stock-warehouse-dashboard"
+      ]
     }
   ],
   "capabilities": {
     "report-builder": [
+      {
+        "example": "airbnb-explorer",
+        "where": "project/src/report.ts:89"
+      },
       {
         "example": "people-intelligence",
         "where": "project/src/builder.js:80"
@@ -2040,6 +3672,10 @@
       {
         "example": "agency-client-reporting",
         "where": "project/src/app.js:288"
+      },
+      {
+        "example": "airbnb-explorer",
+        "where": "project/src/chat.ts:139"
       },
       {
         "example": "people-intelligence",
@@ -2056,6 +3692,10 @@
         "where": "project/src/workflow.js:106"
       },
       {
+        "example": "northwind-saas-billing",
+        "where": "project/src/workflows.ts:32"
+      },
+      {
         "example": "people-intelligence",
         "where": "project/src/actions.js:51"
       },
@@ -2070,6 +3710,10 @@
       {
         "example": "stock-rotation",
         "where": "project/src/workflow.js:48"
+      },
+      {
+        "example": "support-service-desk",
+        "where": "project/src/workflows.ts:28"
       }
     ],
     "simulated-workflow": [
@@ -2078,8 +3722,20 @@
         "where": "project/src/workflow.js:46"
       },
       {
+        "example": "crew-pocket",
+        "where": "project/src/app.ts:630"
+      },
+      {
+        "example": "dispatch-board",
+        "where": "project/src/app.ts:584"
+      },
+      {
         "example": "ed-wait-watch",
         "where": "project/src/workflow.js:120"
+      },
+      {
+        "example": "guide-dogs",
+        "where": "project/src/pages/plan.ts:265"
       },
       {
         "example": "hotel-weather",
@@ -2098,12 +3754,28 @@
         "where": "project/src/workflow.js:175"
       },
       {
+        "example": "nhs-ae-performance",
+        "where": "project/src/workflow.ts:84"
+      },
+      {
+        "example": "price-slider",
+        "where": "project/src/approvals.ts:26"
+      },
+      {
+        "example": "recruitment-desk-market-pulse",
+        "where": "project/src/app.ts:281"
+      },
+      {
         "example": "revenue-war-room",
         "where": "project/src/app.js:55"
       },
       {
         "example": "snowline",
         "where": "project/src/workflow.js:25"
+      },
+      {
+        "example": "stock-warehouse-dashboard",
+        "where": "project/src/floor.ts:124"
       }
     ],
     "what-if": [
@@ -2112,8 +3784,20 @@
         "where": "project/src/app.js:344"
       },
       {
+        "example": "crew-pocket",
+        "where": "project/src/app.ts:678"
+      },
+      {
+        "example": "dispatch-board",
+        "where": "project/src/app.ts:556"
+      },
+      {
         "example": "ed-wait-watch",
         "where": "project/src/app.js:454"
+      },
+      {
+        "example": "guide-dogs",
+        "where": "project/src/pages/plan.ts:239"
       },
       {
         "example": "hotel-weather",
@@ -2132,12 +3816,28 @@
         "where": "project/src/app.js:208"
       },
       {
+        "example": "nhs-ae-performance",
+        "where": "project/src/workflow.ts:93"
+      },
+      {
+        "example": "northwind-saas-billing",
+        "where": "project/src/pages/actions.ts:186"
+      },
+      {
         "example": "people-intelligence",
         "where": "project/src/simulator.js:37"
       },
       {
         "example": "portfolio-os",
         "where": "project/src/pages/scenario.js:56"
+      },
+      {
+        "example": "price-slider",
+        "where": "project/src/board.ts:321"
+      },
+      {
+        "example": "recruitment-desk-market-pulse",
+        "where": "project/src/app.ts:228"
       },
       {
         "example": "royalty-close",
@@ -2152,6 +3852,10 @@
         "where": "project/src/app.js:187"
       },
       {
+        "example": "stock-warehouse-dashboard",
+        "where": "project/src/floor.ts:156"
+      },
+      {
         "example": "thessaloniki-on-the-move",
         "where": "project/src/app.js:677"
       }
@@ -2162,8 +3866,24 @@
         "where": "project/src/app.js:390"
       },
       {
+        "example": "airbnb-explorer",
+        "where": "project/src/xlsx.ts:179"
+      },
+      {
+        "example": "crew-pocket",
+        "where": "project/src/app.ts:594"
+      },
+      {
+        "example": "dispatch-board",
+        "where": "project/src/app.ts:645"
+      },
+      {
         "example": "ed-wait-watch",
         "where": "project/src/export.js:29"
+      },
+      {
+        "example": "guide-dogs",
+        "where": "project/src/xlsx.ts:142"
       },
       {
         "example": "hotel-weather",
@@ -2178,12 +3898,28 @@
         "where": "project/src/export.js:40"
       },
       {
+        "example": "nhs-ae-performance",
+        "where": "project/src/workflow.ts:39"
+      },
+      {
+        "example": "northwind-saas-billing",
+        "where": "project/src/app.ts:238"
+      },
+      {
         "example": "people-intelligence",
         "where": "project/src/export.js:18"
       },
       {
         "example": "portfolio-os",
         "where": "project/src/xlsx.js:207"
+      },
+      {
+        "example": "price-slider",
+        "where": "project/src/xlsx.ts:142"
+      },
+      {
+        "example": "recruitment-desk-market-pulse",
+        "where": "project/src/xlsx.ts:90"
       },
       {
         "example": "report-builder",
@@ -2194,12 +3930,20 @@
         "where": "project/src/app.js:655"
       },
       {
+        "example": "sexual-health-testing",
+        "where": "project/src/xlsx.ts:176"
+      },
+      {
         "example": "snowline",
         "where": "project/src/export.js:30"
       },
       {
         "example": "stock-rotation",
         "where": "project/src/app.js:290"
+      },
+      {
+        "example": "stock-warehouse-dashboard",
+        "where": "project/src/app.ts:64"
       },
       {
         "example": "superstore-explorer",
@@ -2224,11 +3968,23 @@
     ],
     "story-mode": [
       {
+        "example": "snowflake-community-map",
+        "where": "project/src/story.ts:43"
+      },
+      {
         "example": "thessaloniki-on-the-move",
         "where": "project/src/app.js:183"
       }
     ],
     "drill-down": [
+      {
+        "example": "airbnb-explorer",
+        "where": "project/src/drill.ts:236"
+      },
+      {
+        "example": "nhs-ae-performance",
+        "where": "project/src/drill.ts:174"
+      },
       {
         "example": "people-intelligence",
         "where": "project/src/app.js:495"
@@ -2254,6 +4010,10 @@
       {
         "example": "ed-wait-watch",
         "where": "project/src/app.js:347"
+      },
+      {
+        "example": "guide-dogs",
+        "where": "project/src/pages/overview.ts:65"
       },
       {
         "example": "hotel-weather",
@@ -2304,6 +4064,10 @@
       {
         "example": "revenue-war-room",
         "where": "project/src/app.js:523"
+      },
+      {
+        "example": "support-service-desk",
+        "where": "project/src/panel.ts:58"
       }
     ],
     "saved-views": [
@@ -2322,6 +4086,10 @@
         "where": "project/src/workflow.js:66"
       },
       {
+        "example": "crew-pocket",
+        "where": "project/src/app.ts:213"
+      },
+      {
         "example": "ed-wait-watch",
         "where": "project/src/workflow.js:28"
       },
@@ -2338,6 +4106,10 @@
         "where": "project/src/core.js:46"
       },
       {
+        "example": "price-slider",
+        "where": "project/src/app.ts:57"
+      },
+      {
         "example": "royalty-close",
         "where": "project/src/app.js:287"
       },
@@ -2348,16 +4120,48 @@
       {
         "example": "stock-rotation",
         "where": "project/src/app.js:92"
+      },
+      {
+        "example": "stock-warehouse-dashboard",
+        "where": "project/src/app.ts:54"
       }
     ],
     "map": [
+      {
+        "example": "airbnb-explorer",
+        "where": "project/src/map.ts:58"
+      },
+      {
+        "example": "companies-house-mapped",
+        "where": "project/src/map.ts:36"
+      },
+      {
+        "example": "dispatch-board",
+        "where": "project/src/map.ts:56"
+      },
+      {
+        "example": "land-registry-price-map",
+        "where": "project/src/map.ts:1"
+      },
       {
         "example": "people-intelligence",
         "where": "project/src/basemap.js:37"
       },
       {
+        "example": "snowflake-community-map",
+        "where": "project/src/map.ts:64"
+      },
+      {
         "example": "thessaloniki-on-the-move",
         "where": "project/src/dashboard.js:130"
+      },
+      {
+        "example": "tideline",
+        "where": "project/src/app.ts:219"
+      },
+      {
+        "example": "uk-air-quality",
+        "where": "project/src/map.ts:31"
       }
     ]
   }

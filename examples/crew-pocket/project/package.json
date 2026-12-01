@@ -1,0 +1,20 @@
+{
+  "name": "crew-pocket",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@astrato/app-runtime": "^0.2.0",
+    "@astrato/sdk": "^0.4.0",
+    "@astrato/visualizations": "0.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.5"
+  }
+}

@@ -1,0 +1,418 @@
+# Apache Ossie projection of layer.json, written for this playbook from the layer's definitions (not the
+# Astrato export, which also carries Astrato-only extensions). Time axes, drill-throughs and buckets have no
+# Ossie form and are only in layer.json. Replace YOUR_DATABASE / YOUR_SCHEMA with your own.
+version: 0.1.1
+name: London House Prices (Price Paid)
+datasets:
+  - name: Sales
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."PRICE_PAID_SALES"'
+    description: One row per registered residential sale in Greater London, 2023-2025 (HM Land Registry Price Paid Data),
+      every source column under a business name plus derived fields (outlier flag and reason,
+      year/month/quarter/half-year, title-case borough, "street, borough" label, label columns for codes, a price band
+      label and Sale Count = 1). In the original layer this is a custom SQL view over the raw Price Paid table; here it
+      reads a table holding the same columns (see schema/ddl.sql and README.md).
+    fields:
+      - name: Town
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Town"'
+        dimension: {}
+      - name: Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Price"'
+        dimension: {}
+      - name: County
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"County"'
+        dimension: {}
+      - name: Latitude
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Latitude"'
+        dimension: {}
+      - name: Locality
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Locality"'
+        dimension: {}
+      - name: Postcode
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Postcode"'
+        dimension: {}
+      - name: Longitude
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Longitude"'
+        dimension: {}
+      - name: Sale Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Sale Date"'
+        dimension: {}
+      - name: Sale Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Sale Year"'
+        dimension: {}
+      - name: Is Outlier
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Is Outlier"'
+        dimension: {}
+      - name: Sale Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Sale Count"'
+        dimension: {}
+      - name: Sale Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Sale Month"'
+        dimension: {}
+      - name: Street Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Street Name"'
+        dimension: {}
+      - name: Tenure Code
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Tenure Code"'
+        dimension: {}
+      - name: Borough Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Borough Name"'
+        dimension: {}
+      - name: Flat or Unit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Flat or Unit"'
+        dimension: {}
+      - name: PPD Category
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PPD Category"'
+        dimension: {}
+      - name: Sale Quarter
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Sale Quarter"'
+        dimension: {}
+      - name: Tenure Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Tenure Label"'
+        dimension: {}
+      - name: Outlier Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Outlier Label"'
+        dimension: {}
+      - name: New Build Flag
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"New Build Flag"'
+        dimension: {}
+      - name: Outlier Reason
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Outlier Reason"'
+        dimension: {}
+      - name: Sale Half-Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Sale Half-Year"'
+        dimension: {}
+      - name: Transaction ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Transaction ID"'
+        dimension: {}
+      - name: New Build Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"New Build Label"'
+        dimension: {}
+      - name: Price Band Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Price Band Label"'
+        dimension: {}
+      - name: District Code Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"District Code Name"'
+        dimension: {}
+      - name: Property Type Code
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Property Type Code"'
+        dimension: {}
+      - name: Street and Borough
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Street and Borough"'
+        dimension: {}
+      - name: Property Type Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Property Type Label"'
+        dimension: {}
+      - name: Sale Category Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Sale Category Label"'
+        dimension: {}
+      - name: House Number or Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"House Number or Name"'
+        dimension: {}
+metrics:
+  - name: Average Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(CASE WHEN "Is Outlier" = 0 THEN "Price" END)
+    description: "Mean sale price. Conditional: only sales where Is Outlier = 0 (the mean is very sensitive to outliers)."
+    ai_context:
+      instructions: "Mean sale price. Conditional: only sales where Is Outlier = 0 (the mean is very sensitive to outliers)."
+  - name: Average Price QoQ %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- REFERENCE ONLY: growth of this aggregate on the time axis "Sale Period (latest quarter)" (current period
+            against the one before); Ossie has no period comparison.
+
+            AVG(CASE WHEN "Is Outlier" = 0 THEN "Price" END)
+    description: "Not year on year: mean sale price (outliers excluded) in 2025 Q4 against 2025 Q3."
+    ai_context:
+      instructions: "Not year on year: mean sale price (outliers excluded) in 2025 Q4 against 2025 Q3."
+  - name: Average Price YoY %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- REFERENCE ONLY: growth of this aggregate on the time axis "Sale Period (latest year)" (current period
+            against the one before); Ossie has no period comparison.
+
+            AVG(CASE WHEN "Is Outlier" = 0 THEN "Price" END)
+    description: "Year on year: mean sale price (outliers excluded) in 2025 against 2024, as % change. Governed on the time
+      axis Sale Period (latest year). Median-based YoY cannot be stored: the engine has no period-comparison semantics
+      for MEDIAN, so the app derives median change from per-year Median Price."
+    ai_context:
+      instructions: "Year on year: mean sale price (outliers excluded) in 2025 against 2024, as % change. Governed on the time
+        axis Sale Period (latest year). Median-based YoY cannot be stored: the engine has no period-comparison semantics
+        for MEDIAN, so the app derives median change from per-year Median Price."
+  - name: Flagged Outliers
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "Is Outlier" = 1 THEN "Sale Count" ELSE 0 END)
+    description: "Conditional: counts only sales where Is Outlier = 1 (price under £1,000 or more than 5 robust deviations
+      (median/MAD of log price) from the borough median; or above £100m; or PPD category B (additional price paid) at
+      £5m+; or a bulk sale (3+ sales at the same price, day and street) at £1m+)."
+    ai_context:
+      instructions: "Conditional: counts only sales where Is Outlier = 1 (price under £1,000 or more than 5 robust deviations
+        (median/MAD of log price) from the borough median; or above £100m; or PPD category B (additional price paid) at
+        £5m+; or a bulk sale (3+ sales at the same price, day and street) at £1m+)."
+  - name: Freehold Sales
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "Tenure Code" = 'F' AND "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: "Conditional: counts only sales where Tenure Code = F (freehold) and Is Outlier = 0."
+    ai_context:
+      instructions: "Conditional: counts only sales where Tenure Code = F (freehold) and Is Outlier = 0."
+  - name: Freehold Share
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "Tenure Code" = 'F' AND "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END) / SUM(CASE WHEN "Is
+            Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: "Conditional share: sales where Tenure Code = F (freehold), divided by all sales; both exclude flagged outliers."
+    ai_context:
+      instructions: "Conditional share: sales where Tenure Code = F (freehold), divided by all sales; both exclude flagged outliers."
+  - name: Freehold Share (all)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "Tenure Code" = 'F' THEN "Sale Count" ELSE 0 END) / SUM("Sale Count")
+    description: "Conditional share: sales where Tenure Code = F (freehold), divided by all sales; flagged outliers included."
+    ai_context:
+      instructions: "Conditional share: sales where Tenure Code = F (freehold), divided by all sales; flagged outliers included."
+  - name: Median Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MEDIAN(CASE WHEN "Is Outlier" = 0 THEN "Price" END)
+    description: "Median sale price. Conditional: only sales where Is Outlier = 0."
+    ai_context:
+      instructions: "Median sale price. Conditional: only sales where Is Outlier = 0."
+  - name: Median Price (all)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MEDIAN("Price")
+    description: Median sale price over every sale, flagged outliers included.
+    ai_context:
+      instructions: Median sale price over every sale, flagged outliers included.
+  - name: New-build Sales
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "New Build Flag" = 'Y' AND "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: "Conditional: counts only sales where New Build Flag = Y and Is Outlier = 0."
+    ai_context:
+      instructions: "Conditional: counts only sales where New Build Flag = Y and Is Outlier = 0."
+  - name: New-build Sales (all)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "New Build Flag" = 'Y' THEN "Sale Count" ELSE 0 END)
+    description: "Conditional: counts only sales where New Build Flag = Y, flagged outliers included."
+    ai_context:
+      instructions: "Conditional: counts only sales where New Build Flag = Y, flagged outliers included."
+  - name: New-build Share
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "New Build Flag" = 'Y' AND "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END) / SUM(CASE WHEN "Is
+            Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: "Conditional share: sales where New Build Flag = Y, divided by all sales; both exclude flagged outliers."
+    ai_context:
+      instructions: "Conditional share: sales where New Build Flag = Y, divided by all sales; both exclude flagged outliers."
+  - name: Sales
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: "Number of registered sales. Conditional: counts only sales where Is Outlier = 0 (flagged outliers excluded)."
+    ai_context:
+      instructions: "Number of registered sales. Conditional: counts only sales where Is Outlier = 0 (flagged outliers excluded)."
+  - name: Sales (all)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("Sale Count")
+    description: Number of registered sales, including flagged outliers.
+    ai_context:
+      instructions: Number of registered sales, including flagged outliers.
+  - name: Sales 2024 vs 2023 %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- REFERENCE ONLY: growth of this aggregate on the time axis "Sale Period (2024)" (current period against
+            the one before); Ossie has no period comparison.
+
+            SUM(CASE WHEN "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: Number of sales (outliers excluded) in 2024 against 2023, as % change.
+    ai_context:
+      instructions: Number of sales (outliers excluded) in 2024 against 2023, as % change.
+  - name: Sales QoQ %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- REFERENCE ONLY: growth of this aggregate on the time axis "Sale Period (latest quarter)" (current period
+            against the one before); Ossie has no period comparison.
+
+            SUM(CASE WHEN "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: "Not year on year: number of sales (outliers excluded) in 2025 Q4 against 2025 Q3, as % change."
+    ai_context:
+      instructions: "Not year on year: number of sales (outliers excluded) in 2025 Q4 against 2025 Q3, as % change."
+  - name: Sales YoY %
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- REFERENCE ONLY: growth of this aggregate on the time axis "Sale Period (latest year)" (current period
+            against the one before); Ossie has no period comparison.
+
+            SUM(CASE WHEN "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: "Year on year: number of sales (outliers excluded) in 2025 against 2024, as % change."
+    ai_context:
+      instructions: "Year on year: number of sales (outliers excluded) in 2025 against 2024, as % change."
+  - name: Sales YoY % (all)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- REFERENCE ONLY: growth of this aggregate on the time axis "Sale Period (latest year)" (current period
+            against the one before); Ossie has no period comparison.
+
+            SUM("Sale Count")
+    description: "Year on year: number of sales in 2025 against 2024, flagged outliers included, as % change."
+    ai_context:
+      instructions: "Year on year: number of sales in 2025 against 2024, flagged outliers included, as % change."
+  - name: Sales £1m+
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "Price" >= 1000000 AND "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: "Conditional: counts only sales where Price >= £1,000,000 and Is Outlier = 0."
+    ai_context:
+      instructions: "Conditional: counts only sales where Price >= £1,000,000 and Is Outlier = 0."
+  - name: Share £1m+
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "Price" >= 1000000 AND "Is Outlier" = 0 THEN "Sale Count" ELSE 0 END) / SUM(CASE WHEN "Is
+            Outlier" = 0 THEN "Sale Count" ELSE 0 END)
+    description: "Conditional share: sales where Price >= £1,000,000, divided by all sales; both exclude flagged outliers."
+    ai_context:
+      instructions: "Conditional share: sales where Price >= £1,000,000, divided by all sales; both exclude flagged outliers."
+  - name: Share £1m+ (all)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "Price" >= 1000000 THEN "Sale Count" ELSE 0 END) / SUM("Sale Count")
+    description: "Conditional share: sales where Price >= £1,000,000, divided by all sales; flagged outliers included."
+    ai_context:
+      instructions: "Conditional share: sales where Price >= £1,000,000, divided by all sales; flagged outliers included."
+  - name: Total Value
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(CASE WHEN "Is Outlier" = 0 THEN "Price" ELSE 0 END)
+    description: "Sum of sale prices. Conditional: only sales where Is Outlier = 0."
+    ai_context:
+      instructions: "Sum of sale prices. Conditional: only sales where Is Outlier = 0."

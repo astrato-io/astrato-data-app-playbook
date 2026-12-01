@@ -1,0 +1,372 @@
+{
+  "fileVersion": 3,
+  "name": "Data Superhero Map",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "HEROES": {
+      "description": "The Data Superheroes, from the public Snowflake community listing. Latitude and longitude are stored as text.",
+      "source": {
+        "type": "table",
+        "table": "DATA_SUPERHEROES",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      },
+      "fields": {
+        "ID": {
+          "source": "ID",
+          "dataType": "int"
+        },
+        "CITY": {
+          "source": "CITY",
+          "dataType": "string"
+        },
+        "COMPANY": {
+          "source": "COMPANY",
+          "dataType": "string"
+        },
+        "COUNTRY": {
+          "source": "COUNTRY",
+          "dataType": "string"
+        },
+        "JOBTITLE": {
+          "source": "JOBTITLE",
+          "dataType": "string"
+        },
+        "HERO_NAME": {
+          "source": "TRIM(FIRST || ' ' || LAST)",
+          "dataType": "string"
+        },
+        "REGIONNAME": {
+          "source": "REGIONNAME",
+          "dataType": "string"
+        },
+        "HERO_LATITUDE": {
+          "source": "TRY_TO_DOUBLE(LATITUDE)",
+          "dataType": "float"
+        },
+        "HERO_LONGITUDE": {
+          "source": "TRY_TO_DOUBLE(LONGITUDE)",
+          "dataType": "float"
+        },
+        "LINKEDINPROFILE": {
+          "source": "LINKEDINPROFILE",
+          "dataType": "string"
+        }
+      }
+    },
+    "USER_GROUPS": {
+      "description": "Snowflake User Groups from the public user-group pages. Positions are the city centre.",
+      "source": {
+        "type": "table",
+        "table": "USER_GROUPS",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      },
+      "fields": {
+        "GROUP_ID": {
+          "source": "GROUP_ID",
+          "dataType": "string"
+        },
+        "GROUP_AREA": {
+          "source": "GROUP_AREA",
+          "dataType": "string"
+        },
+        "GROUP_CITY": {
+          "source": "GROUP_CITY",
+          "dataType": "string"
+        },
+        "GROUP_NAME": {
+          "source": "GROUP_NAME",
+          "dataType": "string"
+        },
+        "GROUP_COUNTRY": {
+          "source": "GROUP_COUNTRY",
+          "dataType": "string"
+        },
+        "GROUP_LATITUDE": {
+          "source": "GROUP_LATITUDE",
+          "dataType": "float"
+        },
+        "GROUP_LONGITUDE": {
+          "source": "GROUP_LONGITUDE",
+          "dataType": "float"
+        },
+        "GROUP_COUNTRY_CODE": {
+          "source": "GROUP_COUNTRY_CODE",
+          "dataType": "string"
+        }
+      }
+    }
+  },
+  "joins": [],
+  "dimensions": {
+    "GROUP_AREA": {
+      "kind": "field",
+      "reference": {
+        "view": "USER_GROUPS",
+        "field": "GROUP_AREA"
+      },
+      "resultType": "string",
+      "description": "The page tab: North America, Europe & Middle East, Asia, Japan or Latin America."
+    },
+    "GROUP_CITY": {
+      "kind": "field",
+      "reference": {
+        "view": "USER_GROUPS",
+        "field": "GROUP_CITY"
+      },
+      "resultType": "string",
+      "description": "City or place the group meets in."
+    },
+    "GROUP_COUNTRY": {
+      "kind": "field",
+      "reference": {
+        "view": "USER_GROUPS",
+        "field": "GROUP_COUNTRY"
+      },
+      "resultType": "string",
+      "description": "Country."
+    },
+    "GROUP_COUNTRY_CODE": {
+      "kind": "field",
+      "reference": {
+        "view": "USER_GROUPS",
+        "field": "GROUP_COUNTRY_CODE"
+      },
+      "resultType": "string",
+      "description": "ISO 3166-1 alpha-2 country code."
+    },
+    "GROUP_ID": {
+      "kind": "field",
+      "reference": {
+        "view": "USER_GROUPS",
+        "field": "GROUP_ID"
+      },
+      "resultType": "string",
+      "description": "Identifier of the user group."
+    },
+    "GROUP_LATITUDE": {
+      "kind": "field",
+      "reference": {
+        "view": "USER_GROUPS",
+        "field": "GROUP_LATITUDE"
+      },
+      "resultType": "float",
+      "description": "Latitude of the city centre."
+    },
+    "GROUP_LONGITUDE": {
+      "kind": "field",
+      "reference": {
+        "view": "USER_GROUPS",
+        "field": "GROUP_LONGITUDE"
+      },
+      "resultType": "float",
+      "description": "Longitude of the city centre."
+    },
+    "GROUP_NAME": {
+      "kind": "field",
+      "reference": {
+        "view": "USER_GROUPS",
+        "field": "GROUP_NAME"
+      },
+      "resultType": "string",
+      "description": "The group as the page names it, for example London, United Kingdom."
+    },
+    "HERO_CITY": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "CITY"
+      },
+      "resultType": "string",
+      "description": "City."
+    },
+    "HERO_COMPANY": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "COMPANY"
+      },
+      "resultType": "string",
+      "description": "Employer."
+    },
+    "HERO_COUNTRY": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "COUNTRY"
+      },
+      "resultType": "string",
+      "description": "Country."
+    },
+    "HERO_ID": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "ID"
+      },
+      "resultType": "int",
+      "description": "Identifier of the Data Superhero."
+    },
+    "HERO_JOB_TITLE": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "JOBTITLE"
+      },
+      "resultType": "string",
+      "description": "Job title."
+    },
+    "HERO_LATITUDE": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "HERO_LATITUDE"
+      },
+      "resultType": "float",
+      "description": "Latitude (the table holds it as text)."
+    },
+    "HERO_LINKEDIN": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "LINKEDINPROFILE"
+      },
+      "resultType": "string",
+      "description": "LinkedIn profile URL."
+    },
+    "HERO_LONGITUDE": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "HERO_LONGITUDE"
+      },
+      "resultType": "float",
+      "description": "Longitude (the table holds it as text)."
+    },
+    "HERO_NAME": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "HERO_NAME"
+      },
+      "resultType": "string",
+      "description": "Full name."
+    },
+    "HERO_REGION": {
+      "kind": "field",
+      "reference": {
+        "view": "HEROES",
+        "field": "REGIONNAME"
+      },
+      "resultType": "string",
+      "description": "NAMER, EMEA, APAC or LATAM."
+    }
+  },
+  "measures": {
+    "DATA_SUPERHEROES": {
+      "description": "Number of Data Superheroes.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "HEROES",
+              "field": "ID"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "USER_GROUPS": {
+      "description": "Number of user groups.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "USER_GROUPS",
+              "field": "GROUP_ID"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    }
+  },
+  "udfs": {},
+  "businessQuestions": {},
+  "layout": {}
+}

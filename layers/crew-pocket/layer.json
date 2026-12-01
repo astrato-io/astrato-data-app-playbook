@@ -1,0 +1,654 @@
+{
+  "fileVersion": 3,
+  "name": "Crew Pocket",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Jobs": {
+      "description": "One row per job: who, where, when, and the four checks that decide whether it is ready.",
+      "fields": {
+        "Area": {
+          "source": "AREA",
+          "dataType": "string"
+        },
+        "Crew": {
+          "source": "CREW",
+          "dataType": "string"
+        },
+        "Site": {
+          "source": "SITE",
+          "dataType": "string"
+        },
+        "Trade": {
+          "source": "TRADE",
+          "dataType": "string"
+        },
+        "Job ID": {
+          "source": "JOB_ID",
+          "dataType": "string"
+        },
+        "Status": {
+          "source": "STATUS",
+          "dataType": "string"
+        },
+        "Worker": {
+          "source": "WORKER",
+          "dataType": "string"
+        },
+        "Job Date": {
+          "source": "JOB_DATE",
+          "dataType": "string"
+        },
+        "Priority": {
+          "source": "PRIORITY",
+          "dataType": "string"
+        },
+        "Slip1 Ok": {
+          "source": "SLIP1_OK",
+          "dataType": "int"
+        },
+        "Slip2 Ok": {
+          "source": "SLIP2_OK",
+          "dataType": "int"
+        },
+        "Supplier": {
+          "source": "SUPPLIER",
+          "dataType": "string"
+        },
+        "Access Ok": {
+          "source": "ACCESS_OK",
+          "dataType": "int"
+        },
+        "Day Label": {
+          "source": "DAY_LABEL",
+          "dataType": "string"
+        },
+        "Done Flag": {
+          "source": "DONE_FLAG",
+          "dataType": "int"
+        },
+        "Job Count": {
+          "source": "JOB_COUNT",
+          "dataType": "int"
+        },
+        "Job Title": {
+          "source": "JOB_TITLE",
+          "dataType": "string"
+        },
+        "Permit Ok": {
+          "source": "PERMIT_OK",
+          "dataType": "int"
+        },
+        "Start Time": {
+          "source": "START_TIME",
+          "dataType": "string"
+        },
+        "Weather Ok": {
+          "source": "WEATHER_OK",
+          "dataType": "int"
+        },
+        "Week Start": {
+          "source": "WEEK_START",
+          "dataType": "string"
+        },
+        "Permit Name": {
+          "source": "PERMIT_NAME",
+          "dataType": "string"
+        },
+        "Delivery Eta": {
+          "source": "DELIVERY_ETA",
+          "dataType": "string"
+        },
+        "Duration Hrs": {
+          "source": "DURATION_HRS",
+          "dataType": "int"
+        },
+        "Materials Ok": {
+          "source": "MATERIALS_OK",
+          "dataType": "int"
+        },
+        "On Time Flag": {
+          "source": "ON_TIME_FLAG",
+          "dataType": "int"
+        },
+        "Weather Note": {
+          "source": "WEATHER_NOTE",
+          "dataType": "string"
+        },
+        "Material Item": {
+          "source": "MATERIAL_ITEM",
+          "dataType": "string"
+        },
+        "Priority Rank": {
+          "source": "PRIORITY_RANK",
+          "dataType": "int"
+        },
+        "Access Contact": {
+          "source": "ACCESS_CONTACT",
+          "dataType": "string"
+        },
+        "Delivery Slack Days": {
+          "source": "DELIVERY_SLACK_DAYS",
+          "dataType": "int"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "JOBS_FLAT",
+        "schema": "CREW_POCKET",
+        "database": "YOUR_DATABASE"
+      }
+    }
+  },
+  "joins": [],
+  "dimensions": {},
+  "measures": {
+    "Held Up By Access": {
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Jobs",
+              "field": "Job Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Jobs",
+                  "field": "Access Ok"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Held Up By Delivery": {
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Jobs",
+              "field": "Job Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Jobs",
+                  "field": "Materials Ok"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Held Up By Permit": {
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Jobs",
+              "field": "Job Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Jobs",
+                  "field": "Permit Ok"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Held Up By Weather": {
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Jobs",
+              "field": "Job Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Jobs",
+                  "field": "Weather Ok"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Hours Planned": {
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Jobs",
+              "field": "Duration Hrs"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Jobs Blocked": {
+      "description": "Jobs planned that are not ready.",
+      "resultType": "int",
+      "expression": "{m1} - {m2}",
+      "m1": {
+        "reference": {
+          "measure": "Jobs Planned"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Jobs Ready"
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Jobs Done": {
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Jobs",
+              "field": "Done Flag"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Jobs On Time": {
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Jobs",
+              "field": "On Time Flag"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Jobs Planned": {
+      "description": "Number of jobs.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Jobs",
+              "field": "Job Count"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Jobs Ready": {
+      "description": "Governed Job Ready: a job is ready only when materials are delivered, the permit is signed, access is confirmed and the weather is fit.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "operator": "multiply",
+            "arguments": [
+              {
+                "operator": "multiply",
+                "arguments": [
+                  {
+                    "operator": "multiply",
+                    "arguments": [
+                      {
+                        "reference": {
+                          "view": "Jobs",
+                          "field": "Materials Ok"
+                        }
+                      },
+                      {
+                        "reference": {
+                          "view": "Jobs",
+                          "field": "Permit Ok"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "reference": {
+                      "view": "Jobs",
+                      "field": "Access Ok"
+                    }
+                  }
+                ]
+              },
+              {
+                "reference": {
+                  "view": "Jobs",
+                  "field": "Weather Ok"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Jobs Ready If Delivery Slips 1 Day": {
+      "description": "Job Ready, if every delivery arrives one day later than booked.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "operator": "multiply",
+            "arguments": [
+              {
+                "operator": "multiply",
+                "arguments": [
+                  {
+                    "operator": "multiply",
+                    "arguments": [
+                      {
+                        "reference": {
+                          "view": "Jobs",
+                          "field": "Slip1 Ok"
+                        }
+                      },
+                      {
+                        "reference": {
+                          "view": "Jobs",
+                          "field": "Permit Ok"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "reference": {
+                      "view": "Jobs",
+                      "field": "Access Ok"
+                    }
+                  }
+                ]
+              },
+              {
+                "reference": {
+                  "view": "Jobs",
+                  "field": "Weather Ok"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Jobs Ready If Delivery Slips 2 Days": {
+      "description": "Job Ready, if every delivery arrives two days later than booked.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "operator": "multiply",
+            "arguments": [
+              {
+                "operator": "multiply",
+                "arguments": [
+                  {
+                    "operator": "multiply",
+                    "arguments": [
+                      {
+                        "reference": {
+                          "view": "Jobs",
+                          "field": "Slip2 Ok"
+                        }
+                      },
+                      {
+                        "reference": {
+                          "view": "Jobs",
+                          "field": "Permit Ok"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "reference": {
+                      "view": "Jobs",
+                      "field": "Access Ok"
+                    }
+                  }
+                ]
+              },
+              {
+                "reference": {
+                  "view": "Jobs",
+                  "field": "Weather Ok"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "On Time Rate": {
+      "resultType": "float",
+      "expression": "{m2} / {m1}",
+      "m1": {
+        "reference": {
+          "measure": "Jobs Done"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Jobs On Time"
+        }
+      },
+      "format": {
+        "pattern": "0%"
+      }
+    },
+    "Ready Rate": {
+      "description": "Share of jobs that are ready.",
+      "resultType": "float",
+      "expression": "{m2} / {m1}",
+      "m1": {
+        "reference": {
+          "measure": "Jobs Planned"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Jobs Ready"
+        }
+      },
+      "format": {
+        "pattern": "0%"
+      }
+    },
+    "Ready Rate If Delivery Slips 1 Day": {
+      "resultType": "float",
+      "expression": "{m2} / {m1}",
+      "m1": {
+        "reference": {
+          "measure": "Jobs Planned"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Jobs Ready If Delivery Slips 1 Day"
+        }
+      },
+      "format": {
+        "pattern": "0%"
+      }
+    }
+  },
+  "udfs": {},
+  "businessQuestions": {}
+}

@@ -1,0 +1,2789 @@
+version: 0.1.1
+name: Price Slider (synthetic DIY retailer)
+datasets:
+  - name: Forecast
+    source: '"YOUR_SCHEMA"."FORECAST_WEEKLY_FLAT"'
+    fields:
+      - name: Demand Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DEMAND_UNITS"'
+      - name: Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE"'
+      - name: Price Idx
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE_IDX"'
+      - name: Price Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE_LABEL"'
+      - name: Product
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRODUCT"'
+      - name: Profit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROFIT"'
+      - name: Revenue
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REVENUE"'
+      - name: Stock End
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STOCK_END"'
+      - name: Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UNITS"'
+      - name: Week Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK_LABEL"'
+      - name: Week No
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK_NO"'
+      - name: Week Start
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK_START"'
+      - name: Forecast Week
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK_LABEL"'
+        dimension: {}
+  - name: Grid
+    source: '"YOUR_SCHEMA"."PRICE_GRID_FLAT"'
+    fields:
+      - name: Category
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CATEGORY"'
+      - name: Change Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CHANGE_PCT"'
+      - name: Delta Profit 8W
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELTA_PROFIT_8W"'
+      - name: Delta Profit Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELTA_PROFIT_PCT"'
+      - name: Delta Revenue Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELTA_REVENUE_PCT"'
+      - name: Delta Units Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELTA_UNITS_PCT"'
+      - name: Demand Wk
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DEMAND_WK"'
+      - name: Is Best
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_BEST"'
+      - name: Is Current
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_CURRENT"'
+      - name: Margin Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MARGIN_PCT"'
+      - name: Marker
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MARKER"'
+      - name: Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE"'
+      - name: Price Idx
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE_IDX"'
+      - name: Price Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE_LABEL"'
+      - name: Product
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRODUCT"'
+      - name: Profit 8W
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROFIT_8W"'
+      - name: Profit Wk
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROFIT_WK"'
+      - name: Revenue 8W
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REVENUE_8W"'
+      - name: Revenue Wk
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REVENUE_WK"'
+      - name: Stock End 8W
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STOCK_END_8W"'
+      - name: Stockout Day
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STOCKOUT_DAY"'
+      - name: Stockout Shift Days
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STOCKOUT_SHIFT_DAYS"'
+      - name: Unit Cost
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UNIT_COST"'
+      - name: Units 8W
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UNITS_8W"'
+      - name: Units Wk
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UNITS_WK"'
+      - name: Price Point
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICE_LABEL"'
+        dimension: {}
+  - name: Products
+    source: '"YOUR_SCHEMA"."PRODUCTS_FLAT"'
+    fields:
+      - name: Category
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CATEGORY"'
+      - name: Current Margin Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CURRENT_MARGIN_PCT"'
+      - name: Current Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CURRENT_PRICE"'
+      - name: Current Profit 8W
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CURRENT_PROFIT_8W"'
+      - name: Current Stockout Day
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CURRENT_STOCKOUT_DAY"'
+      - name: Curvature
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CURVATURE"'
+      - name: Elasticity
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ELASTICITY"'
+      - name: Inbound Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"INBOUND_UNITS"'
+      - name: Inbound Week
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"INBOUND_WEEK"'
+      - name: L4w Profit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"L4W_PROFIT"'
+      - name: L4w Revenue
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"L4W_REVENUE"'
+      - name: L4w Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"L4W_UNITS"'
+      - name: Max Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MAX_PRICE"'
+      - name: Min Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MIN_PRICE"'
+      - name: Opt Idx
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OPT_IDX"'
+      - name: Opt Margin Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OPT_MARGIN_PCT"'
+      - name: Opt Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OPT_PRICE"'
+      - name: Opt Profit 8W
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OPT_PROFIT_8W"'
+      - name: P4w Profit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P4W_PROFIT"'
+      - name: P4w Revenue
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P4W_REVENUE"'
+      - name: P4w Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P4W_UNITS"'
+      - name: Pricing Stance
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRICING_STANCE"'
+      - name: Product
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRODUCT"'
+      - name: Product ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRODUCT_ID"'
+      - name: Stock On Hand
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STOCK_ON_HAND"'
+      - name: Unit Cost
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UNIT_COST"'
+      - name: Upside 8W
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UPSIDE_8W"'
+      - name: Upside Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UPSIDE_PCT"'
+      - name: Weekly Profit Now
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEKLY_PROFIT_NOW"'
+      - name: Weekly Revenue Now
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEKLY_REVENUE_NOW"'
+      - name: Weekly Units Now
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEKLY_UNITS_NOW"'
+  - name: Sales
+    source: '"YOUR_SCHEMA"."SALES_WEEKLY_FLAT"'
+    fields:
+      - name: Avg Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AVG_PRICE"'
+      - name: Category
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CATEGORY"'
+      - name: Margin Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MARGIN_PCT"'
+      - name: P Current Margin Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_CURRENT_MARGIN_PCT"'
+      - name: P Current Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_CURRENT_PRICE"'
+      - name: P Current Stockout Day
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_CURRENT_STOCKOUT_DAY"'
+      - name: P Elasticity
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_ELASTICITY"'
+      - name: P L4w Profit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_L4W_PROFIT"'
+      - name: P L4w Revenue
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_L4W_REVENUE"'
+      - name: P L4w Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_L4W_UNITS"'
+      - name: P Opt Price
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_OPT_PRICE"'
+      - name: P P4w Profit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_P4W_PROFIT"'
+      - name: P P4w Revenue
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_P4W_REVENUE"'
+      - name: P P4w Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_P4W_UNITS"'
+      - name: P Pricing Stance
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_PRICING_STANCE"'
+      - name: P Upside 8W
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"P_UPSIDE_8W"'
+      - name: Product
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRODUCT"'
+      - name: Profit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROFIT"'
+      - name: Promo
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROMO"'
+      - name: Revenue
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REVENUE"'
+      - name: Season Index
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SEASON_INDEX"'
+      - name: Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UNITS"'
+      - name: Week Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK_LABEL"'
+      - name: Week No
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK_NO"'
+      - name: Week Start
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK_START"'
+      - name: Sales Week
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK_LABEL"'
+        dimension: {}
+metrics:
+  - name: Best Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v3_OPT_PRICE")
+    description: 'The profit-maximising price: the price point with the highest 8-week gross profit, after the stock limit.'
+    ai_context:
+      instructions: 'The profit-maximising price: the price point with the highest 8-week gross profit, after the stock limit.'
+  - name: Elasticity
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v3_ELASTICITY")
+    description: >-
+      Price elasticity of demand at today's price, estimated by regression on 52 weeks of sales controlling for season
+      and promotion.
+    ai_context:
+      instructions: >-
+        Price elasticity of demand at today's price, estimated by regression on 52 weeks of sales controlling for season
+        and promotion.
+  - name: Forecast Demand
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_DEMAND_UNITS")
+    description: Unconstrained demand in the week at the chosen price.
+    ai_context:
+      instructions: Unconstrained demand in the week at the chosen price.
+  - name: Forecast Profit
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_PROFIT")
+    description: Gross profit in the week at the chosen price.
+    ai_context:
+      instructions: Gross profit in the week at the chosen price.
+  - name: Forecast Revenue
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_REVENUE")
+    description: Revenue in the week at the chosen price.
+    ai_context:
+      instructions: Revenue in the week at the chosen price.
+  - name: Forecast Stock
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_STOCK_END")
+    description: Stock left at the end of the week at the chosen price.
+    ai_context:
+      instructions: Stock left at the end of the week at the chosen price.
+  - name: Forecast Units
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_UNITS")
+    description: Units sold in the week at the chosen price.
+    ai_context:
+      instructions: Units sold in the week at the chosen price.
+  - name: Hist Avg Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v4_AVG_PRICE")
+    description: Average selling price in the week.
+    ai_context:
+      instructions: Average selling price in the week.
+  - name: Hist Margin
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v4_PROFIT") / NULLIF(SUM("v4_REVENUE"), 0)
+    description: Gross profit divided by revenue.
+    ai_context:
+      instructions: Gross profit divided by revenue.
+  - name: Hist Profit
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v4_PROFIT")
+    description: Gross profit in the 52-week history.
+    ai_context:
+      instructions: Gross profit in the 52-week history.
+  - name: Hist Revenue
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v4_REVENUE")
+    description: Revenue in the 52-week history.
+    ai_context:
+      instructions: Revenue in the 52-week history.
+  - name: Hist Units
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v4_UNITS")
+    description: Units sold per week in the 52-week history.
+    ai_context:
+      instructions: Units sold per week in the 52-week history.
+  - name: Inbound Units
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_INBOUND_UNITS")
+    description: Units on the next delivery.
+    ai_context:
+      instructions: Units on the next delivery.
+  - name: Max Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v3_MAX_PRICE")
+    description: Highest price point modelled (30% above today).
+    ai_context:
+      instructions: Highest price point modelled (30% above today).
+  - name: Min Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MIN("v3_MIN_PRICE")
+    description: Lowest price point modelled (30% below today).
+    ai_context:
+      instructions: Lowest price point modelled (30% below today).
+  - name: Price Change Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v2_CHANGE_PCT")
+    description: Price change versus today's price.
+    ai_context:
+      instructions: Price change versus today's price.
+  - name: Price Margin Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v2_MARGIN_PCT")
+    description: Gross margin percentage at this price point.
+    ai_context:
+      instructions: Gross margin percentage at this price point.
+  - name: Price Value
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v2_PRICE")
+    description: The price at this price point.
+    ai_context:
+      instructions: The price at this price point.
+  - name: Product Count
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT("v3_PRODUCT")
+  - name: Profit 8 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v2_PROFIT_8W")
+    description: Gross profit over the next 8 weeks at this price point.
+    ai_context:
+      instructions: Gross profit over the next 8 weeks at this price point.
+  - name: Profit At Best 8 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_OPT_PROFIT_8W")
+    description: 8-week gross profit if every product moved to its profit-maximising price.
+    ai_context:
+      instructions: 8-week gross profit if every product moved to its profit-maximising price.
+  - name: Profit Change 8 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v2_DELTA_PROFIT_8W")
+    description: Change in 8-week gross profit versus today's price, in pounds.
+    ai_context:
+      instructions: Change in 8-week gross profit versus today's price, in pounds.
+  - name: Profit Change Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v2_DELTA_PROFIT_PCT")
+    description: Change in 8-week profit versus today's price.
+    ai_context:
+      instructions: Change in 8-week profit versus today's price.
+  - name: Profit Last 4 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_L4W_PROFIT")
+    description: Gross profit in the last 4 weeks.
+    ai_context:
+      instructions: Gross profit in the last 4 weeks.
+  - name: Profit Now 8 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_CURRENT_PROFIT_8W")
+    description: 8-week gross profit at today's prices.
+    ai_context:
+      instructions: 8-week gross profit at today's prices.
+  - name: Profit PoP
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: (SUM("v3_L4W_PROFIT") / NULLIF(SUM("v3_P4W_PROFIT"), 0) - 1)
+    description: Gross profit, last 4 weeks versus the 4 weeks before.
+    ai_context:
+      instructions: Gross profit, last 4 weeks versus the 4 weeks before.
+  - name: Range Best Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v4_P_OPT_PRICE")
+    description: Profit-maximising price (product fact on the history view).
+    ai_context:
+      instructions: Profit-maximising price (product fact on the history view).
+  - name: Range Elasticity
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v4_P_ELASTICITY")
+    description: Estimated price elasticity.
+    ai_context:
+      instructions: Estimated price elasticity.
+  - name: Range Margin Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v4_P_CURRENT_MARGIN_PCT")
+    description: Margin percentage at today's price.
+    ai_context:
+      instructions: Margin percentage at today's price.
+  - name: Range Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v4_P_CURRENT_PRICE")
+    description: Shelf price today (product fact on the history view).
+    ai_context:
+      instructions: Shelf price today (product fact on the history view).
+  - name: Range Revenue PoP
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: (MAX("v4_P_L4W_REVENUE") / NULLIF(MAX("v4_P_P4W_REVENUE"), 0) - 1)
+    description: Revenue, last 4 weeks versus the 4 weeks before.
+    ai_context:
+      instructions: Revenue, last 4 weeks versus the 4 weeks before.
+  - name: Range Stockout Day
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v4_P_CURRENT_STOCKOUT_DAY")
+    description: Stock-out day at today's price (57 = none in 8 weeks).
+    ai_context:
+      instructions: Stock-out day at today's price (57 = none in 8 weeks).
+  - name: Range Upside
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v4_P_UPSIDE_8W")
+    description: 8-week gross profit upside at the best price.
+    ai_context:
+      instructions: 8-week gross profit upside at the best price.
+  - name: Revenue 8 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v2_REVENUE_8W")
+    description: Revenue over the next 8 weeks at this price point.
+    ai_context:
+      instructions: Revenue over the next 8 weeks at this price point.
+  - name: Revenue Change Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v2_DELTA_REVENUE_PCT")
+    description: Change in 8-week revenue versus today's price.
+    ai_context:
+      instructions: Change in 8-week revenue versus today's price.
+  - name: Revenue Last 4 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_L4W_REVENUE")
+    description: Revenue in the last 4 weeks.
+    ai_context:
+      instructions: Revenue in the last 4 weeks.
+  - name: Revenue PoP
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: (SUM("v3_L4W_REVENUE") / NULLIF(SUM("v3_P4W_REVENUE"), 0) - 1)
+    description: Revenue, last 4 weeks versus the 4 weeks before.
+    ai_context:
+      instructions: Revenue, last 4 weeks versus the 4 weeks before.
+  - name: Stock Left After 8 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v2_STOCK_END_8W")
+    description: Units left in stock after 8 weeks at this price point.
+    ai_context:
+      instructions: Units left in stock after 8 weeks at this price point.
+  - name: Stock On Hand
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_STOCK_ON_HAND")
+    description: Units in stock today.
+    ai_context:
+      instructions: Units in stock today.
+  - name: Stockout Day
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v2_STOCKOUT_DAY")
+    description: >-
+      Day (1 to 56) on which stock runs out at this price point, given the stock on hand and the inbound delivery. 57
+      means no stock-out in the 8 weeks.
+    ai_context:
+      instructions: >-
+        Day (1 to 56) on which stock runs out at this price point, given the stock on hand and the inbound delivery. 57
+        means no stock-out in the 8 weeks.
+  - name: Stockout Shift Days
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v2_STOCKOUT_SHIFT_DAYS")
+    description: Stock-out day at this price minus the stock-out day at today's price.
+    ai_context:
+      instructions: Stock-out day at this price minus the stock-out day at today's price.
+  - name: Today Margin Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v3_CURRENT_MARGIN_PCT")
+    description: Gross margin percentage at today's price.
+    ai_context:
+      instructions: Gross margin percentage at today's price.
+  - name: Today Price
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v3_CURRENT_PRICE")
+    description: Shelf price today.
+    ai_context:
+      instructions: Shelf price today.
+  - name: Today Stockout Day
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MAX("v3_CURRENT_STOCKOUT_DAY")
+    description: Stock-out day at today's price (57 means none within 8 weeks).
+    ai_context:
+      instructions: Stock-out day at today's price (57 means none within 8 weeks).
+  - name: Units 8 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v2_UNITS_8W")
+    description: Units sold over the next 8 weeks at this price point.
+    ai_context:
+      instructions: Units sold over the next 8 weeks at this price point.
+  - name: Units Change Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v2_DELTA_UNITS_PCT")
+    description: Change in 8-week units versus today's price.
+    ai_context:
+      instructions: Change in 8-week units versus today's price.
+  - name: Units Last 4 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_L4W_UNITS")
+    description: Units in the last 4 weeks.
+    ai_context:
+      instructions: Units in the last 4 weeks.
+  - name: Units PoP
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: (SUM("v3_L4W_UNITS") / NULLIF(SUM("v3_P4W_UNITS"), 0) - 1)
+    description: Units, last 4 weeks versus the 4 weeks before.
+    ai_context:
+      instructions: Units, last 4 weeks versus the 4 weeks before.
+  - name: Upside 8 Weeks
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_UPSIDE_8W")
+    description: Extra 8-week gross profit from moving to the profit-maximising price.
+    ai_context:
+      instructions: Extra 8-week gross profit from moving to the profit-maximising price.
+  - name: Upside Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v3_UPSIDE_PCT")
+    description: Upside as a percentage of profit at today's price.
+    ai_context:
+      instructions: Upside as a percentage of profit at today's price.
+  - name: Weekly Demand
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v2_DEMAND_WK")
+    description: >-
+      Average weekly demand at this price point before the stock limit, from the elasticity curve fitted on 52 weeks of
+      history.
+    ai_context:
+      instructions: >-
+        Average weekly demand at this price point before the stock limit, from the elasticity curve fitted on 52 weeks
+        of history.
+  - name: Weekly Profit
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v2_PROFIT_WK")
+    description: Average weekly gross profit (price minus unit cost, times units sold) at this price point.
+    ai_context:
+      instructions: Average weekly gross profit (price minus unit cost, times units sold) at this price point.
+  - name: Weekly Revenue
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v2_REVENUE_WK")
+    description: Average weekly revenue at this price point.
+    ai_context:
+      instructions: Average weekly revenue at this price point.
+  - name: Weekly Units
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v2_UNITS_WK")
+    description: Average units sold per week over the next 8 weeks at this price point, limited by stock.
+    ai_context:
+      instructions: Average units sold per week over the next 8 weeks at this price point, limited by stock.
+custom_extensions:
+  - vendor_name: COMMON
+    data: |-
+      {
+        "datasourceDriver": "snowflake",
+        "diagnostics": [],
+        "document": {
+          "businessQuestions": {},
+          "datasource": "00000000-0000-0000-0000-000000000000",
+          "dimensions": {
+            "Forecast Week": {
+              "kind": "field",
+              "reference": {
+                "field": "Week Label",
+                "view": "Forecast"
+              },
+              "resultType": "string"
+            },
+            "Price Point": {
+              "kind": "field",
+              "reference": {
+                "field": "Price Label",
+                "view": "Grid"
+              },
+              "resultType": "string"
+            },
+            "Sales Week": {
+              "kind": "field",
+              "reference": {
+                "field": "Week Label",
+                "view": "Sales"
+              },
+              "resultType": "string"
+            }
+          },
+          "fileVersion": 3,
+          "joins": [],
+          "layout": {
+            "views": {
+              "Forecast": {
+                "column": 0,
+                "row": 0
+              },
+              "Grid": {
+                "column": 0,
+                "row": 0
+              },
+              "Products": {
+                "column": 0,
+                "row": 0
+              },
+              "Sales": {
+                "column": 0,
+                "row": 0
+              }
+            }
+          },
+          "locale": {
+            "calendar": {
+              "dayNames": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "dayNamesAbbr": [
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu",
+                "Fri",
+                "Sat",
+                "Sun"
+              ],
+              "monthNames": [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December"
+              ],
+              "monthNamesAbbr": [
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug",
+                "Sep",
+                "Oct",
+                "Nov",
+                "Dec"
+              ]
+            },
+            "formats": {
+              "date": "yyyy-mm-dd",
+              "datetime": "yyyy-mm-dd hh:mm:ss",
+              "money": "$#,###.00",
+              "number": "#,##0.00",
+              "numberInt": "#,##0",
+              "time": "hh:mm:ss"
+            },
+            "number": {
+              "decimalSep": ".",
+              "thousandSep": ","
+            },
+            "timezone": "Europe/London"
+          },
+          "measures": {
+            "Best Price": {
+              "description": "The profit-maximising price: the price point with the highest 8-week gross profit, after the stock limit.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0.00"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Opt Price",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Elasticity": {
+              "description": "Price elasticity of demand at today's price, estimated by regression on 52 weeks of sales controlling for season and promotion.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.00"
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Elasticity",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Forecast Demand": {
+              "description": "Unconstrained demand in the week at the chosen price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Demand Units",
+                      "view": "Forecast"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Forecast Profit": {
+              "description": "Gross profit in the week at the chosen price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Profit",
+                      "view": "Forecast"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Forecast Revenue": {
+              "description": "Revenue in the week at the chosen price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Revenue",
+                      "view": "Forecast"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Forecast Stock": {
+              "description": "Stock left at the end of the week at the chosen price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Stock End",
+                      "view": "Forecast"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Forecast Units": {
+              "description": "Units sold in the week at the chosen price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Units",
+                      "view": "Forecast"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Hist Avg Price": {
+              "description": "Average selling price in the week.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0.00"
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Avg Price",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Hist Margin": {
+              "description": "Gross profit divided by revenue.",
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.0%"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Profit",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Revenue",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Hist Profit": {
+              "description": "Gross profit in the 52-week history.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Profit",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Hist Revenue": {
+              "description": "Revenue in the 52-week history.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Revenue",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Hist Units": {
+              "description": "Units sold per week in the 52-week history.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Units",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Inbound Units": {
+              "description": "Units on the next delivery.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Inbound Units",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Max Price": {
+              "description": "Highest price point modelled (30% above today).",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0.00"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Max Price",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Min Price": {
+              "description": "Lowest price point modelled (30% below today).",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0.00"
+              },
+              "m1": {
+                "aggregate": "MIN",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Min Price",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Price Change Pct": {
+              "description": "Price change versus today's price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.0\"%\""
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Change Pct",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Price Margin Pct": {
+              "description": "Gross margin percentage at this price point.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.0\"%\""
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Margin Pct",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Price Value": {
+              "description": "The price at this price point.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0.00"
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Price",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Product Count": {
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "COUNT",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Product",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Profit 8 Weeks": {
+              "description": "Gross profit over the next 8 weeks at this price point.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Profit 8W",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Profit At Best 8 Weeks": {
+              "description": "8-week gross profit if every product moved to its profit-maximising price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Opt Profit 8W",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Profit Change 8 Weeks": {
+              "description": "Change in 8-week gross profit versus today's price, in pounds.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Delta Profit 8W",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Profit Change Pct": {
+              "description": "Change in 8-week profit versus today's price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.0\"%\""
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Delta Profit Pct",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Profit Last 4 Weeks": {
+              "description": "Gross profit in the last 4 weeks.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "L4w Profit",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Profit Now 8 Weeks": {
+              "description": "8-week gross profit at today's prices.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Current Profit 8W",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Profit PoP": {
+              "description": "Gross profit, last 4 weeks versus the 4 weeks before.",
+              "expression": "{m1} / {m2} - 1",
+              "format": {
+                "pattern": "0.0%"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "L4w Profit",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P4w Profit",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Range Best Price": {
+              "description": "Profit-maximising price (product fact on the history view).",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0.00"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P Opt Price",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Range Elasticity": {
+              "description": "Estimated price elasticity.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.00"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P Elasticity",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Range Margin Pct": {
+              "description": "Margin percentage at today's price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.0\"%\""
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P Current Margin Pct",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Range Price": {
+              "description": "Shelf price today (product fact on the history view).",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0.00"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P Current Price",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Range Revenue PoP": {
+              "description": "Revenue, last 4 weeks versus the 4 weeks before.",
+              "expression": "{m1} / {m2} - 1",
+              "format": {
+                "pattern": "0.0%"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P L4w Revenue",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P P4w Revenue",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Range Stockout Day": {
+              "description": "Stock-out day at today's price (57 = none in 8 weeks).",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P Current Stockout Day",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Range Upside": {
+              "description": "8-week gross profit upside at the best price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P Upside 8W",
+                      "view": "Sales"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Revenue 8 Weeks": {
+              "description": "Revenue over the next 8 weeks at this price point.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Revenue 8W",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Revenue Change Pct": {
+              "description": "Change in 8-week revenue versus today's price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.0\"%\""
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Delta Revenue Pct",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Revenue Last 4 Weeks": {
+              "description": "Revenue in the last 4 weeks.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "L4w Revenue",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Revenue PoP": {
+              "description": "Revenue, last 4 weeks versus the 4 weeks before.",
+              "expression": "{m1} / {m2} - 1",
+              "format": {
+                "pattern": "0.0%"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "L4w Revenue",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P4w Revenue",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Stock Left After 8 Weeks": {
+              "description": "Units left in stock after 8 weeks at this price point.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Stock End 8W",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Stock On Hand": {
+              "description": "Units in stock today.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Stock On Hand",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Stockout Day": {
+              "description": "Day (1 to 56) on which stock runs out at this price point, given the stock on hand and the inbound delivery. 57 means no stock-out in the 8 weeks.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Stockout Day",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Stockout Shift Days": {
+              "description": "Stock-out day at this price minus the stock-out day at today's price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Stockout Shift Days",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Today Margin Pct": {
+              "description": "Gross margin percentage at today's price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.0\"%\""
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Current Margin Pct",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Today Price": {
+              "description": "Shelf price today.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0.00"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Current Price",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Today Stockout Day": {
+              "description": "Stock-out day at today's price (57 means none within 8 weeks).",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0"
+              },
+              "m1": {
+                "aggregate": "MAX",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Current Stockout Day",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Units 8 Weeks": {
+              "description": "Units sold over the next 8 weeks at this price point.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Units 8W",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Units Change Pct": {
+              "description": "Change in 8-week units versus today's price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.0\"%\""
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Delta Units Pct",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Units Last 4 Weeks": {
+              "description": "Units in the last 4 weeks.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "L4w Units",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Units PoP": {
+              "description": "Units, last 4 weeks versus the 4 weeks before.",
+              "expression": "{m1} / {m2} - 1",
+              "format": {
+                "pattern": "0.0%"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "L4w Units",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "P4w Units",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Upside 8 Weeks": {
+              "description": "Extra 8-week gross profit from moving to the profit-maximising price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Upside 8W",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Upside Pct": {
+              "description": "Upside as a percentage of profit at today's price.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.0\"%\""
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Upside Pct",
+                      "view": "Products"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Weekly Demand": {
+              "description": "Average weekly demand at this price point before the stock limit, from the elasticity curve fitted on 52 weeks of history.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Demand Wk",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Weekly Profit": {
+              "description": "Average weekly gross profit (price minus unit cost, times units sold) at this price point.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Profit Wk",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Weekly Revenue": {
+              "description": "Average weekly revenue at this price point.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "£#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Revenue Wk",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Weekly Units": {
+              "description": "Average units sold per week over the next 8 weeks at this price point, limited by stock.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Units Wk",
+                      "view": "Grid"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            }
+          },
+          "name": "Price Slider (synthetic DIY retailer)",
+          "udfs": {},
+          "views": {
+            "Forecast": {
+              "fields": {
+                "Demand Units": {
+                  "dataType": "float",
+                  "source": "DEMAND_UNITS"
+                },
+                "Price": {
+                  "dataType": "float",
+                  "source": "PRICE"
+                },
+                "Price Idx": {
+                  "dataType": "int",
+                  "source": "PRICE_IDX"
+                },
+                "Price Label": {
+                  "dataType": "string",
+                  "source": "PRICE_LABEL"
+                },
+                "Product": {
+                  "dataType": "string",
+                  "source": "PRODUCT"
+                },
+                "Profit": {
+                  "dataType": "float",
+                  "source": "PROFIT"
+                },
+                "Revenue": {
+                  "dataType": "float",
+                  "source": "REVENUE"
+                },
+                "Stock End": {
+                  "dataType": "float",
+                  "source": "STOCK_END"
+                },
+                "Units": {
+                  "dataType": "float",
+                  "source": "UNITS"
+                },
+                "Week Label": {
+                  "dataType": "string",
+                  "source": "WEEK_LABEL"
+                },
+                "Week No": {
+                  "dataType": "int",
+                  "source": "WEEK_NO"
+                },
+                "Week Start": {
+                  "dataType": "string",
+                  "source": "WEEK_START"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FORECAST_WEEKLY_FLAT",
+                "type": "table"
+              }
+            },
+            "Grid": {
+              "fields": {
+                "Category": {
+                  "dataType": "string",
+                  "source": "CATEGORY"
+                },
+                "Change Pct": {
+                  "dataType": "float",
+                  "source": "CHANGE_PCT"
+                },
+                "Delta Profit 8W": {
+                  "dataType": "float",
+                  "source": "DELTA_PROFIT_8W"
+                },
+                "Delta Profit Pct": {
+                  "dataType": "float",
+                  "source": "DELTA_PROFIT_PCT"
+                },
+                "Delta Revenue Pct": {
+                  "dataType": "float",
+                  "source": "DELTA_REVENUE_PCT"
+                },
+                "Delta Units Pct": {
+                  "dataType": "float",
+                  "source": "DELTA_UNITS_PCT"
+                },
+                "Demand Wk": {
+                  "dataType": "float",
+                  "source": "DEMAND_WK"
+                },
+                "Is Best": {
+                  "dataType": "int",
+                  "source": "IS_BEST"
+                },
+                "Is Current": {
+                  "dataType": "int",
+                  "source": "IS_CURRENT"
+                },
+                "Margin Pct": {
+                  "dataType": "float",
+                  "source": "MARGIN_PCT"
+                },
+                "Marker": {
+                  "dataType": "string",
+                  "source": "MARKER"
+                },
+                "Price": {
+                  "dataType": "float",
+                  "source": "PRICE"
+                },
+                "Price Idx": {
+                  "dataType": "int",
+                  "source": "PRICE_IDX"
+                },
+                "Price Label": {
+                  "dataType": "string",
+                  "source": "PRICE_LABEL"
+                },
+                "Product": {
+                  "dataType": "string",
+                  "source": "PRODUCT"
+                },
+                "Profit 8W": {
+                  "dataType": "float",
+                  "source": "PROFIT_8W"
+                },
+                "Profit Wk": {
+                  "dataType": "float",
+                  "source": "PROFIT_WK"
+                },
+                "Revenue 8W": {
+                  "dataType": "float",
+                  "source": "REVENUE_8W"
+                },
+                "Revenue Wk": {
+                  "dataType": "float",
+                  "source": "REVENUE_WK"
+                },
+                "Stock End 8W": {
+                  "dataType": "float",
+                  "source": "STOCK_END_8W"
+                },
+                "Stockout Day": {
+                  "dataType": "int",
+                  "source": "STOCKOUT_DAY"
+                },
+                "Stockout Shift Days": {
+                  "dataType": "int",
+                  "source": "STOCKOUT_SHIFT_DAYS"
+                },
+                "Unit Cost": {
+                  "dataType": "float",
+                  "source": "UNIT_COST"
+                },
+                "Units 8W": {
+                  "dataType": "float",
+                  "source": "UNITS_8W"
+                },
+                "Units Wk": {
+                  "dataType": "float",
+                  "source": "UNITS_WK"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "PRICE_GRID_FLAT",
+                "type": "table"
+              }
+            },
+            "Products": {
+              "fields": {
+                "Category": {
+                  "dataType": "string",
+                  "source": "CATEGORY"
+                },
+                "Current Margin Pct": {
+                  "dataType": "float",
+                  "source": "CURRENT_MARGIN_PCT"
+                },
+                "Current Price": {
+                  "dataType": "float",
+                  "source": "CURRENT_PRICE"
+                },
+                "Current Profit 8W": {
+                  "dataType": "float",
+                  "source": "CURRENT_PROFIT_8W"
+                },
+                "Current Stockout Day": {
+                  "dataType": "int",
+                  "source": "CURRENT_STOCKOUT_DAY"
+                },
+                "Curvature": {
+                  "dataType": "float",
+                  "source": "CURVATURE"
+                },
+                "Elasticity": {
+                  "dataType": "float",
+                  "source": "ELASTICITY"
+                },
+                "Inbound Units": {
+                  "dataType": "int",
+                  "source": "INBOUND_UNITS"
+                },
+                "Inbound Week": {
+                  "dataType": "int",
+                  "source": "INBOUND_WEEK"
+                },
+                "L4w Profit": {
+                  "dataType": "float",
+                  "source": "L4W_PROFIT"
+                },
+                "L4w Revenue": {
+                  "dataType": "float",
+                  "source": "L4W_REVENUE"
+                },
+                "L4w Units": {
+                  "dataType": "int",
+                  "source": "L4W_UNITS"
+                },
+                "Max Price": {
+                  "dataType": "float",
+                  "source": "MAX_PRICE"
+                },
+                "Min Price": {
+                  "dataType": "float",
+                  "source": "MIN_PRICE"
+                },
+                "Opt Idx": {
+                  "dataType": "int",
+                  "source": "OPT_IDX"
+                },
+                "Opt Margin Pct": {
+                  "dataType": "float",
+                  "source": "OPT_MARGIN_PCT"
+                },
+                "Opt Price": {
+                  "dataType": "float",
+                  "source": "OPT_PRICE"
+                },
+                "Opt Profit 8W": {
+                  "dataType": "float",
+                  "source": "OPT_PROFIT_8W"
+                },
+                "P4w Profit": {
+                  "dataType": "float",
+                  "source": "P4W_PROFIT"
+                },
+                "P4w Revenue": {
+                  "dataType": "float",
+                  "source": "P4W_REVENUE"
+                },
+                "P4w Units": {
+                  "dataType": "int",
+                  "source": "P4W_UNITS"
+                },
+                "Pricing Stance": {
+                  "dataType": "string",
+                  "source": "PRICING_STANCE"
+                },
+                "Product": {
+                  "dataType": "string",
+                  "source": "PRODUCT"
+                },
+                "Product ID": {
+                  "dataType": "int",
+                  "source": "PRODUCT_ID"
+                },
+                "Stock On Hand": {
+                  "dataType": "int",
+                  "source": "STOCK_ON_HAND"
+                },
+                "Unit Cost": {
+                  "dataType": "float",
+                  "source": "UNIT_COST"
+                },
+                "Upside 8W": {
+                  "dataType": "float",
+                  "source": "UPSIDE_8W"
+                },
+                "Upside Pct": {
+                  "dataType": "float",
+                  "source": "UPSIDE_PCT"
+                },
+                "Weekly Profit Now": {
+                  "dataType": "float",
+                  "source": "WEEKLY_PROFIT_NOW"
+                },
+                "Weekly Revenue Now": {
+                  "dataType": "float",
+                  "source": "WEEKLY_REVENUE_NOW"
+                },
+                "Weekly Units Now": {
+                  "dataType": "float",
+                  "source": "WEEKLY_UNITS_NOW"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "PRODUCTS_FLAT",
+                "type": "table"
+              }
+            },
+            "Sales": {
+              "fields": {
+                "Avg Price": {
+                  "dataType": "float",
+                  "source": "AVG_PRICE"
+                },
+                "Category": {
+                  "dataType": "string",
+                  "source": "CATEGORY"
+                },
+                "Margin Pct": {
+                  "dataType": "float",
+                  "source": "MARGIN_PCT"
+                },
+                "P Current Margin Pct": {
+                  "dataType": "float",
+                  "source": "P_CURRENT_MARGIN_PCT"
+                },
+                "P Current Price": {
+                  "dataType": "float",
+                  "source": "P_CURRENT_PRICE"
+                },
+                "P Current Stockout Day": {
+                  "dataType": "int",
+                  "source": "P_CURRENT_STOCKOUT_DAY"
+                },
+                "P Elasticity": {
+                  "dataType": "float",
+                  "source": "P_ELASTICITY"
+                },
+                "P L4w Profit": {
+                  "dataType": "float",
+                  "source": "P_L4W_PROFIT"
+                },
+                "P L4w Revenue": {
+                  "dataType": "float",
+                  "source": "P_L4W_REVENUE"
+                },
+                "P L4w Units": {
+                  "dataType": "int",
+                  "source": "P_L4W_UNITS"
+                },
+                "P Opt Price": {
+                  "dataType": "float",
+                  "source": "P_OPT_PRICE"
+                },
+                "P P4w Profit": {
+                  "dataType": "float",
+                  "source": "P_P4W_PROFIT"
+                },
+                "P P4w Revenue": {
+                  "dataType": "float",
+                  "source": "P_P4W_REVENUE"
+                },
+                "P P4w Units": {
+                  "dataType": "int",
+                  "source": "P_P4W_UNITS"
+                },
+                "P Pricing Stance": {
+                  "dataType": "string",
+                  "source": "P_PRICING_STANCE"
+                },
+                "P Upside 8W": {
+                  "dataType": "float",
+                  "source": "P_UPSIDE_8W"
+                },
+                "Product": {
+                  "dataType": "string",
+                  "source": "PRODUCT"
+                },
+                "Profit": {
+                  "dataType": "float",
+                  "source": "PROFIT"
+                },
+                "Promo": {
+                  "dataType": "string",
+                  "source": "PROMO"
+                },
+                "Revenue": {
+                  "dataType": "float",
+                  "source": "REVENUE"
+                },
+                "Season Index": {
+                  "dataType": "float",
+                  "source": "SEASON_INDEX"
+                },
+                "Units": {
+                  "dataType": "int",
+                  "source": "UNITS"
+                },
+                "Week Label": {
+                  "dataType": "string",
+                  "source": "WEEK_LABEL"
+                },
+                "Week No": {
+                  "dataType": "int",
+                  "source": "WEEK_NO"
+                },
+                "Week Start": {
+                  "dataType": "string",
+                  "source": "WEEK_START"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "SALES_WEEKLY_FLAT",
+                "type": "table"
+              }
+            }
+          }
+        },
+        "documentRevision": "1",
+        "exportMode": "permissive",
+        "formatVersion": 1,
+        "measures": {
+          "Best Price": {
+            "compiledSql": "SELECT\n  MAX(\"v3_OPT_PRICE\") AS m1\nFROM (\n  SELECT\n    \"v3_OPT_PRICE\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.OPT_PRICE AS \"v3_OPT_PRICE\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Elasticity": {
+            "compiledSql": "SELECT\n  AVG(\"v3_ELASTICITY\") AS m1\nFROM (\n  SELECT\n    \"v3_ELASTICITY\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.ELASTICITY AS \"v3_ELASTICITY\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Forecast Demand": {
+            "compiledSql": "SELECT\n  SUM(\"v1_DEMAND_UNITS\") AS m1\nFROM (\n  SELECT\n    \"v1_DEMAND_UNITS\"\n  FROM (\n    SELECT -- GRAIN Forecast\n      v1.DEMAND_UNITS AS \"v1_DEMAND_UNITS\"\n    FROM YOUR_SCHEMA.FORECAST_WEEKLY_FLAT AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Forecast Profit": {
+            "compiledSql": "SELECT\n  SUM(\"v1_PROFIT\") AS m1\nFROM (\n  SELECT\n    \"v1_PROFIT\"\n  FROM (\n    SELECT -- GRAIN Forecast\n      v1.PROFIT AS \"v1_PROFIT\"\n    FROM YOUR_SCHEMA.FORECAST_WEEKLY_FLAT AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Forecast Revenue": {
+            "compiledSql": "SELECT\n  SUM(\"v1_REVENUE\") AS m1\nFROM (\n  SELECT\n    \"v1_REVENUE\"\n  FROM (\n    SELECT -- GRAIN Forecast\n      v1.REVENUE AS \"v1_REVENUE\"\n    FROM YOUR_SCHEMA.FORECAST_WEEKLY_FLAT AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Forecast Stock": {
+            "compiledSql": "SELECT\n  SUM(\"v1_STOCK_END\") AS m1\nFROM (\n  SELECT\n    \"v1_STOCK_END\"\n  FROM (\n    SELECT -- GRAIN Forecast\n      v1.STOCK_END AS \"v1_STOCK_END\"\n    FROM YOUR_SCHEMA.FORECAST_WEEKLY_FLAT AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Forecast Units": {
+            "compiledSql": "SELECT\n  SUM(\"v1_UNITS\") AS m1\nFROM (\n  SELECT\n    \"v1_UNITS\"\n  FROM (\n    SELECT -- GRAIN Forecast\n      v1.UNITS AS \"v1_UNITS\"\n    FROM YOUR_SCHEMA.FORECAST_WEEKLY_FLAT AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Hist Avg Price": {
+            "compiledSql": "SELECT\n  AVG(\"v4_AVG_PRICE\") AS m1\nFROM (\n  SELECT\n    \"v4_AVG_PRICE\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.AVG_PRICE AS \"v4_AVG_PRICE\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Hist Margin": {
+            "compiledSql": "SELECT\n  SUM(\"v4_PROFIT\") / NULLIF(SUM(\"v4_REVENUE\"), 0) AS m1\nFROM (\n  SELECT\n    \"v4_PROFIT\", \"v4_REVENUE\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.PROFIT AS \"v4_PROFIT\",\n      v4.REVENUE AS \"v4_REVENUE\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Hist Profit": {
+            "compiledSql": "SELECT\n  SUM(\"v4_PROFIT\") AS m1\nFROM (\n  SELECT\n    \"v4_PROFIT\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.PROFIT AS \"v4_PROFIT\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Hist Revenue": {
+            "compiledSql": "SELECT\n  SUM(\"v4_REVENUE\") AS m1\nFROM (\n  SELECT\n    \"v4_REVENUE\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.REVENUE AS \"v4_REVENUE\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Hist Units": {
+            "compiledSql": "SELECT\n  SUM(\"v4_UNITS\") AS m1\nFROM (\n  SELECT\n    \"v4_UNITS\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.UNITS AS \"v4_UNITS\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Inbound Units": {
+            "compiledSql": "SELECT\n  SUM(\"v3_INBOUND_UNITS\") AS m1\nFROM (\n  SELECT\n    \"v3_INBOUND_UNITS\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.INBOUND_UNITS AS \"v3_INBOUND_UNITS\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Max Price": {
+            "compiledSql": "SELECT\n  MAX(\"v3_MAX_PRICE\") AS m1\nFROM (\n  SELECT\n    \"v3_MAX_PRICE\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.MAX_PRICE AS \"v3_MAX_PRICE\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Min Price": {
+            "compiledSql": "SELECT\n  MIN(\"v3_MIN_PRICE\") AS m1\nFROM (\n  SELECT\n    \"v3_MIN_PRICE\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.MIN_PRICE AS \"v3_MIN_PRICE\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Price Change Pct": {
+            "compiledSql": "SELECT\n  AVG(\"v2_CHANGE_PCT\") AS m1\nFROM (\n  SELECT\n    \"v2_CHANGE_PCT\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.CHANGE_PCT AS \"v2_CHANGE_PCT\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Price Margin Pct": {
+            "compiledSql": "SELECT\n  AVG(\"v2_MARGIN_PCT\") AS m1\nFROM (\n  SELECT\n    \"v2_MARGIN_PCT\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.MARGIN_PCT AS \"v2_MARGIN_PCT\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Price Value": {
+            "compiledSql": "SELECT\n  AVG(\"v2_PRICE\") AS m1\nFROM (\n  SELECT\n    \"v2_PRICE\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.PRICE AS \"v2_PRICE\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Product Count": {
+            "compiledSql": "SELECT\n  COUNT(\"v3_PRODUCT\") AS m1\nFROM (\n  SELECT\n    \"v3_PRODUCT\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.PRODUCT AS \"v3_PRODUCT\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Profit 8 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v2_PROFIT_8W\") AS m1\nFROM (\n  SELECT\n    \"v2_PROFIT_8W\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.PROFIT_8W AS \"v2_PROFIT_8W\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Profit At Best 8 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v3_OPT_PROFIT_8W\") AS m1\nFROM (\n  SELECT\n    \"v3_OPT_PROFIT_8W\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.OPT_PROFIT_8W AS \"v3_OPT_PROFIT_8W\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Profit Change 8 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v2_DELTA_PROFIT_8W\") AS m1\nFROM (\n  SELECT\n    \"v2_DELTA_PROFIT_8W\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.DELTA_PROFIT_8W AS \"v2_DELTA_PROFIT_8W\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Profit Change Pct": {
+            "compiledSql": "SELECT\n  AVG(\"v2_DELTA_PROFIT_PCT\") AS m1\nFROM (\n  SELECT\n    \"v2_DELTA_PROFIT_PCT\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.DELTA_PROFIT_PCT AS \"v2_DELTA_PROFIT_PCT\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Profit Last 4 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v3_L4W_PROFIT\") AS m1\nFROM (\n  SELECT\n    \"v3_L4W_PROFIT\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.L4W_PROFIT AS \"v3_L4W_PROFIT\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Profit Now 8 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v3_CURRENT_PROFIT_8W\") AS m1\nFROM (\n  SELECT\n    \"v3_CURRENT_PROFIT_8W\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.CURRENT_PROFIT_8W AS \"v3_CURRENT_PROFIT_8W\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Profit PoP": {
+            "compiledSql": "SELECT\n  (SUM(\"v3_L4W_PROFIT\") / NULLIF(SUM(\"v3_P4W_PROFIT\"), 0) - 1) AS m1\nFROM (\n  SELECT\n    \"v3_L4W_PROFIT\", \"v3_P4W_PROFIT\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.L4W_PROFIT AS \"v3_L4W_PROFIT\",\n      v3.P4W_PROFIT AS \"v3_P4W_PROFIT\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Range Best Price": {
+            "compiledSql": "SELECT\n  MAX(\"v4_P_OPT_PRICE\") AS m1\nFROM (\n  SELECT\n    \"v4_P_OPT_PRICE\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.P_OPT_PRICE AS \"v4_P_OPT_PRICE\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Range Elasticity": {
+            "compiledSql": "SELECT\n  MAX(\"v4_P_ELASTICITY\") AS m1\nFROM (\n  SELECT\n    \"v4_P_ELASTICITY\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.P_ELASTICITY AS \"v4_P_ELASTICITY\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Range Margin Pct": {
+            "compiledSql": "SELECT\n  MAX(\"v4_P_CURRENT_MARGIN_PCT\") AS m1\nFROM (\n  SELECT\n    \"v4_P_CURRENT_MARGIN_PCT\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.P_CURRENT_MARGIN_PCT AS \"v4_P_CURRENT_MARGIN_PCT\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Range Price": {
+            "compiledSql": "SELECT\n  MAX(\"v4_P_CURRENT_PRICE\") AS m1\nFROM (\n  SELECT\n    \"v4_P_CURRENT_PRICE\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.P_CURRENT_PRICE AS \"v4_P_CURRENT_PRICE\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Range Revenue PoP": {
+            "compiledSql": "SELECT\n  (MAX(\"v4_P_L4W_REVENUE\") / NULLIF(MAX(\"v4_P_P4W_REVENUE\"), 0) - 1) AS m1\nFROM (\n  SELECT\n    \"v4_P_L4W_REVENUE\", \"v4_P_P4W_REVENUE\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.P_L4W_REVENUE AS \"v4_P_L4W_REVENUE\",\n      v4.P_P4W_REVENUE AS \"v4_P_P4W_REVENUE\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Range Stockout Day": {
+            "compiledSql": "SELECT\n  MAX(\"v4_P_CURRENT_STOCKOUT_DAY\") AS m1\nFROM (\n  SELECT\n    \"v4_P_CURRENT_STOCKOUT_DAY\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.P_CURRENT_STOCKOUT_DAY AS \"v4_P_CURRENT_STOCKOUT_DAY\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Range Upside": {
+            "compiledSql": "SELECT\n  MAX(\"v4_P_UPSIDE_8W\") AS m1\nFROM (\n  SELECT\n    \"v4_P_UPSIDE_8W\"\n  FROM (\n    SELECT -- GRAIN Sales\n      v4.P_UPSIDE_8W AS \"v4_P_UPSIDE_8W\"\n    FROM YOUR_SCHEMA.SALES_WEEKLY_FLAT AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Revenue 8 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v2_REVENUE_8W\") AS m1\nFROM (\n  SELECT\n    \"v2_REVENUE_8W\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.REVENUE_8W AS \"v2_REVENUE_8W\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Revenue Change Pct": {
+            "compiledSql": "SELECT\n  AVG(\"v2_DELTA_REVENUE_PCT\") AS m1\nFROM (\n  SELECT\n    \"v2_DELTA_REVENUE_PCT\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.DELTA_REVENUE_PCT AS \"v2_DELTA_REVENUE_PCT\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Revenue Last 4 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v3_L4W_REVENUE\") AS m1\nFROM (\n  SELECT\n    \"v3_L4W_REVENUE\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.L4W_REVENUE AS \"v3_L4W_REVENUE\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Revenue PoP": {
+            "compiledSql": "SELECT\n  (SUM(\"v3_L4W_REVENUE\") / NULLIF(SUM(\"v3_P4W_REVENUE\"), 0) - 1) AS m1\nFROM (\n  SELECT\n    \"v3_L4W_REVENUE\", \"v3_P4W_REVENUE\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.L4W_REVENUE AS \"v3_L4W_REVENUE\",\n      v3.P4W_REVENUE AS \"v3_P4W_REVENUE\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Stock Left After 8 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v2_STOCK_END_8W\") AS m1\nFROM (\n  SELECT\n    \"v2_STOCK_END_8W\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.STOCK_END_8W AS \"v2_STOCK_END_8W\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Stock On Hand": {
+            "compiledSql": "SELECT\n  SUM(\"v3_STOCK_ON_HAND\") AS m1\nFROM (\n  SELECT\n    \"v3_STOCK_ON_HAND\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.STOCK_ON_HAND AS \"v3_STOCK_ON_HAND\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Stockout Day": {
+            "compiledSql": "SELECT\n  MAX(\"v2_STOCKOUT_DAY\") AS m1\nFROM (\n  SELECT\n    \"v2_STOCKOUT_DAY\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.STOCKOUT_DAY AS \"v2_STOCKOUT_DAY\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Stockout Shift Days": {
+            "compiledSql": "SELECT\n  MAX(\"v2_STOCKOUT_SHIFT_DAYS\") AS m1\nFROM (\n  SELECT\n    \"v2_STOCKOUT_SHIFT_DAYS\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.STOCKOUT_SHIFT_DAYS AS \"v2_STOCKOUT_SHIFT_DAYS\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Today Margin Pct": {
+            "compiledSql": "SELECT\n  AVG(\"v3_CURRENT_MARGIN_PCT\") AS m1\nFROM (\n  SELECT\n    \"v3_CURRENT_MARGIN_PCT\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.CURRENT_MARGIN_PCT AS \"v3_CURRENT_MARGIN_PCT\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Today Price": {
+            "compiledSql": "SELECT\n  MAX(\"v3_CURRENT_PRICE\") AS m1\nFROM (\n  SELECT\n    \"v3_CURRENT_PRICE\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.CURRENT_PRICE AS \"v3_CURRENT_PRICE\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Today Stockout Day": {
+            "compiledSql": "SELECT\n  MAX(\"v3_CURRENT_STOCKOUT_DAY\") AS m1\nFROM (\n  SELECT\n    \"v3_CURRENT_STOCKOUT_DAY\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.CURRENT_STOCKOUT_DAY AS \"v3_CURRENT_STOCKOUT_DAY\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Units 8 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v2_UNITS_8W\") AS m1\nFROM (\n  SELECT\n    \"v2_UNITS_8W\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.UNITS_8W AS \"v2_UNITS_8W\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Units Change Pct": {
+            "compiledSql": "SELECT\n  AVG(\"v2_DELTA_UNITS_PCT\") AS m1\nFROM (\n  SELECT\n    \"v2_DELTA_UNITS_PCT\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.DELTA_UNITS_PCT AS \"v2_DELTA_UNITS_PCT\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Units Last 4 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v3_L4W_UNITS\") AS m1\nFROM (\n  SELECT\n    \"v3_L4W_UNITS\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.L4W_UNITS AS \"v3_L4W_UNITS\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Units PoP": {
+            "compiledSql": "SELECT\n  (SUM(\"v3_L4W_UNITS\") / NULLIF(SUM(\"v3_P4W_UNITS\"), 0) - 1) AS m1\nFROM (\n  SELECT\n    \"v3_L4W_UNITS\", \"v3_P4W_UNITS\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.L4W_UNITS AS \"v3_L4W_UNITS\",\n      v3.P4W_UNITS AS \"v3_P4W_UNITS\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Upside 8 Weeks": {
+            "compiledSql": "SELECT\n  SUM(\"v3_UPSIDE_8W\") AS m1\nFROM (\n  SELECT\n    \"v3_UPSIDE_8W\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.UPSIDE_8W AS \"v3_UPSIDE_8W\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Upside Pct": {
+            "compiledSql": "SELECT\n  AVG(\"v3_UPSIDE_PCT\") AS m1\nFROM (\n  SELECT\n    \"v3_UPSIDE_PCT\"\n  FROM (\n    SELECT -- GRAIN Products\n      v3.UPSIDE_PCT AS \"v3_UPSIDE_PCT\"\n    FROM YOUR_SCHEMA.PRODUCTS_FLAT AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Weekly Demand": {
+            "compiledSql": "SELECT\n  SUM(\"v2_DEMAND_WK\") AS m1\nFROM (\n  SELECT\n    \"v2_DEMAND_WK\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.DEMAND_WK AS \"v2_DEMAND_WK\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Weekly Profit": {
+            "compiledSql": "SELECT\n  SUM(\"v2_PROFIT_WK\") AS m1\nFROM (\n  SELECT\n    \"v2_PROFIT_WK\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.PROFIT_WK AS \"v2_PROFIT_WK\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Weekly Revenue": {
+            "compiledSql": "SELECT\n  SUM(\"v2_REVENUE_WK\") AS m1\nFROM (\n  SELECT\n    \"v2_REVENUE_WK\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.REVENUE_WK AS \"v2_REVENUE_WK\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Weekly Units": {
+            "compiledSql": "SELECT\n  SUM(\"v2_UNITS_WK\") AS m1\nFROM (\n  SELECT\n    \"v2_UNITS_WK\"\n  FROM (\n    SELECT -- GRAIN Grid\n      v2.UNITS_WK AS \"v2_UNITS_WK\"\n    FROM YOUR_SCHEMA.PRICE_GRID_FLAT AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          }
+        },
+        "namespace": "ASTRATO",
+        "ossieSpecVersion": "0.1.1",
+        "projectionFingerprint": {
+          "algorithm": "SHA-256",
+          "canonicalization": "astrato-stable-json-v1",
+          "value": "e626e24dfaad11d25141e4d05fecc242e6d96d8a8d800827c92e36351012a544"
+        },
+        "runtimeVendor": "snowflake"
+      }

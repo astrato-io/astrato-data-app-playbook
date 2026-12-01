@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sexual Health Testing — Astrato App</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6e6e'/%3E%3Cpath d='M9 9l11 14M20 9 9 23' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='23' r='2.4' fill='%239be3c9'/%3E%3C/svg%3E"
+    />
+    <!-- Before the stylesheets, so a reader who chose light never sees a dark first paint. -->
+    <script>
+      (() => {
+        let choice = null;
+        try {
+          choice = localStorage.getItem('sexual-health-testing.theme');
+        } catch {}
+        // Light by default, whatever the system prefers: only a stored choice opens dark.
+        document.documentElement.dataset.theme = choice === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+    <!-- Figtree for the page; Roboto because chart and
+         filter text stays in Roboto and falls back to a serif when it is not loaded. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tables draw their sort and indicator glyphs as Material Icons ligatures. -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app"><p class="boot" role="status"><span class="spinner" aria-hidden="true"></span>Connecting to Astrato…</p></div>
+    <div class="fault" id="fault" hidden>
+      <h2>This app could not start</h2>
+      <pre id="fault-text"></pre>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

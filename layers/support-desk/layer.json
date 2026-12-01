@@ -1,0 +1,1342 @@
+{
+  "fileVersion": 3,
+  "name": "Support Desk",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Assignee": {
+      "fields": {
+        "Name": {
+          "source": "NAME",
+          "dataType": "string"
+        },
+        "Email": {
+          "source": "EMAIL",
+          "dataType": "string"
+        },
+        "Image": {
+          "source": "IMAGE",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "USERS",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "Bugs History": {
+      "fields": {
+        "Bug ID": {
+          "source": "BUG_ID",
+          "dataType": "int"
+        },
+        "To From": {
+          "source": "TO_FROM",
+          "dataType": "string"
+        },
+        "Property": {
+          "source": "PROPERTY",
+          "dataType": "string"
+        },
+        "Updated At": {
+          "source": "UPDATED_AT",
+          "dataType": "timestamp"
+        },
+        "Updated By": {
+          "source": "UPDATED_BY",
+          "dataType": "string"
+        },
+        "Current Value": {
+          "source": "CURRENT_VALUE",
+          "dataType": "string"
+        },
+        "Previous Value": {
+          "source": "PREVIOUS_VALUE",
+          "dataType": "string"
+        },
+        "Update Message": {
+          "source": "UPDATE_MESSAGE",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "BUGS_HISTORY",
+        "schema": "BUG_REPORTER",
+        "objectType": "VIEW"
+      }
+    },
+    "Bugs Metadata Writeback Ct": {
+      "fields": {
+        "Value": {
+          "source": "VALUE",
+          "dataType": "string"
+        },
+        "Bug ID": {
+          "source": "BUG_ID",
+          "dataType": "int"
+        },
+        "Property": {
+          "source": "PROPERTY",
+          "dataType": "string"
+        },
+        "Updated By": {
+          "source": "UPDATED_BY",
+          "dataType": "string"
+        },
+        "Is Initial Value": {
+          "source": "IS_INITIAL_VALUE",
+          "dataType": "boolean"
+        },
+        "Is Creation Event": {
+          "source": "IS_CREATION_EVENT",
+          "dataType": "boolean"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "BUGS_METADATA_WRITEBACK_CT",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "Bugs": {
+      "fields": {
+        "Title": {
+          "source": "TITLE",
+          "dataType": "string"
+        },
+        "Bug ID": {
+          "source": "BUG_ID",
+          "dataType": "int"
+        },
+        "Status": {
+          "source": "STATUS",
+          "dataType": "string"
+        },
+        "Assignee": {
+          "source": "ASSIGNEE",
+          "dataType": "string"
+        },
+        "Priority": {
+          "source": "PRIORITY",
+          "dataType": "int"
+        },
+        "Reporter": {
+          "source": "REPORTER",
+          "dataType": "string"
+        },
+        "Resolved": {
+          "source": "RESOLVED",
+          "dataType": "boolean"
+        },
+        "Created At": {
+          "source": "CREATED_AT",
+          "dataType": "timestamp"
+        },
+        "Created By": {
+          "source": "CREATED_BY",
+          "dataType": "string"
+        },
+        "Updated At": {
+          "source": "UPDATED_AT",
+          "dataType": "timestamp"
+        },
+        "Updated By": {
+          "source": "UPDATED_BY",
+          "dataType": "string"
+        },
+        "Customer ID": {
+          "source": "CUSTOMER_ID",
+          "dataType": "int"
+        },
+        "Description": {
+          "source": "DESCRIPTION",
+          "dataType": "string"
+        },
+        "Resolved At": {
+          "source": "RESOLVED_AT",
+          "dataType": "timestamp"
+        },
+        "Resolved By": {
+          "source": "RESOLVED_BY",
+          "dataType": "string"
+        },
+        "Story Points": {
+          "source": "STORY_POINTS",
+          "dataType": "int"
+        },
+        "No Of Days Open": {
+          "source": "NO_OF_DAYS_OPEN",
+          "dataType": "int"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "BUGS",
+        "schema": "BUG_REPORTER",
+        "objectType": "VIEW"
+      }
+    },
+    "Changed By": {
+      "fields": {
+        "Name": {
+          "source": "NAME",
+          "dataType": "string"
+        },
+        "Email": {
+          "source": "EMAIL",
+          "dataType": "string"
+        },
+        "Image": {
+          "source": "IMAGE",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "USERS",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "CommentMadeBy": {
+      "fields": {
+        "Name": {
+          "source": "NAME",
+          "dataType": "string"
+        },
+        "Email": {
+          "source": "EMAIL",
+          "dataType": "string"
+        },
+        "Image": {
+          "source": "IMAGE",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "USERS",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "Comments": {
+      "fields": {
+        "ID": {
+          "source": "ID",
+          "dataType": "int"
+        },
+        "Bug ID": {
+          "source": "BUG_ID",
+          "dataType": "int"
+        },
+        "Comment": {
+          "source": "COMMENT",
+          "dataType": "string"
+        },
+        "Created At": {
+          "source": "CREATED_AT",
+          "dataType": "timestamp"
+        },
+        "Created By": {
+          "source": "CREATED_BY",
+          "dataType": "string"
+        },
+        "Is Deleted": {
+          "source": "IS_DELETED",
+          "dataType": "boolean"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "COMMENTS",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "Created By": {
+      "fields": {
+        "Name": {
+          "source": "NAME",
+          "dataType": "string"
+        },
+        "Email": {
+          "source": "EMAIL",
+          "dataType": "string"
+        },
+        "Image": {
+          "source": "IMAGE",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "USERS",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "Priority": {
+      "fields": {
+        "Priority": {
+          "source": "PRIORITY",
+          "dataType": "int"
+        },
+        "Priority Name": {
+          "source": "PRIORITY_NAME",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "PRIORITY",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "Reporters": {
+      "fields": {
+        "Name": {
+          "source": "NAME",
+          "dataType": "string"
+        },
+        "Email": {
+          "source": "EMAIL",
+          "dataType": "string"
+        },
+        "Image": {
+          "source": "IMAGE",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "USERS",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "Status": {
+      "fields": {
+        "Status": {
+          "source": "STATUS",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "STATUS",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "Updated By": {
+      "fields": {
+        "Name": {
+          "source": "NAME",
+          "dataType": "string"
+        },
+        "Email": {
+          "source": "EMAIL",
+          "dataType": "string"
+        },
+        "Image": {
+          "source": "IMAGE",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "USERS",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    },
+    "Users Writeback": {
+      "fields": {
+        "Name": {
+          "source": "NAME",
+          "dataType": "string"
+        },
+        "Email": {
+          "source": "EMAIL",
+          "dataType": "string"
+        },
+        "Image": {
+          "source": "IMAGE",
+          "dataType": "string"
+        },
+        "Updated By": {
+          "source": "UPDATED_BY",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "USERS_WRITEBACK",
+        "schema": "BUG_REPORTER",
+        "objectType": "BASE TABLE"
+      }
+    }
+  },
+  "joins": [
+    {
+      "views": [
+        "Bugs",
+        "Assignee"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Bugs",
+                "field": "Assignee"
+              }
+            },
+            {
+              "reference": {
+                "view": "Assignee",
+                "field": "Email"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Bugs History",
+        "Changed By"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Bugs History",
+                "field": "Updated By"
+              }
+            },
+            {
+              "reference": {
+                "view": "Changed By",
+                "field": "Email"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Bugs History",
+        "Bugs"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Bugs History",
+                "field": "Bug ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Bugs",
+                "field": "Bug ID"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Comments",
+        "Bugs"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Comments",
+                "field": "Bug ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Bugs",
+                "field": "Bug ID"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Bugs",
+        "Created By"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Bugs",
+                "field": "Created By"
+              }
+            },
+            {
+              "reference": {
+                "view": "Created By",
+                "field": "Email"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Bugs",
+        "Priority"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Bugs",
+                "field": "Priority"
+              }
+            },
+            {
+              "reference": {
+                "view": "Priority",
+                "field": "Priority"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Bugs",
+        "Reporters"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Bugs",
+                "field": "Reporter"
+              }
+            },
+            {
+              "reference": {
+                "view": "Reporters",
+                "field": "Email"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Bugs",
+        "Updated By"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Bugs",
+                "field": "Updated By"
+              }
+            },
+            {
+              "reference": {
+                "view": "Updated By",
+                "field": "Email"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Comments",
+        "CommentMadeBy"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Comments",
+                "field": "Created By"
+              }
+            },
+            {
+              "reference": {
+                "view": "CommentMadeBy",
+                "field": "Email"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    }
+  ],
+  "dimensions": {},
+  "measures": {
+    "Bugs in Backlog": {
+      "description": "Bugs with Status Backlog, times a weight parameter (default 1).",
+      "resultType": "float",
+      "expression": "{m1} * {m2}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Bugs",
+              "field": "Bug ID"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Bugs",
+                  "field": "Status"
+                }
+              },
+              {
+                "value": "Backlog"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "reference": {
+          "parameter": "Backlog Weight"
+        }
+      },
+      "parameters": {
+        "Backlog Weight": {
+          "default": 1,
+          "dataType": "float"
+        }
+      }
+    },
+    "Bugs in Progress": {
+      "description": "Bugs that are neither Backlog, Done nor Discontinued.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "options": {
+          "filters": [
+            {
+              "field": {
+                "name": "Status",
+                "view": "Bugs",
+                "schema": "Bug Reporter"
+              },
+              "values": [
+                {
+                  "isNull": false,
+                  "dataType": "string",
+                  "valueString": "Backlog"
+                },
+                {
+                  "isNull": false,
+                  "dataType": "string",
+                  "valueString": "Discontinued"
+                },
+                {
+                  "isNull": false,
+                  "dataType": "string",
+                  "valueString": "Done"
+                }
+              ],
+              "fieldKey": "",
+              "operator": "notinlist"
+            }
+          ]
+        },
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Bugs",
+              "field": "Bug ID"
+            }
+          }
+        ]
+      }
+    },
+    "Bugs raised L30D": {
+      "description": "Bugs created in the last 30 days (approximate distinct count).",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "options": {
+          "filters": [
+            {
+              "field": {
+                "name": "Created At",
+                "view": "Bugs",
+                "schema": "Bug Reporter"
+              },
+              "fieldKey": "",
+              "operator": "between",
+              "dynamicDateCalcRange": {
+                "type": "l30d"
+              }
+            }
+          ]
+        },
+        "aggregate": "APPROX_COUNT_DISTINCT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Bugs",
+              "field": "Bug ID"
+            }
+          }
+        ]
+      }
+    },
+    "No of bugs": {
+      "description": "Number of bugs.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Bugs",
+              "field": "Bug ID"
+            }
+          }
+        ]
+      }
+    },
+    "No of comments": {
+      "description": "Number of comments.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Comments",
+              "field": "ID"
+            }
+          }
+        ]
+      }
+    },
+    "Raised bugs (L7D)": {
+      "description": "Bugs created in the last 7 days.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "options": {
+          "filters": [
+            {
+              "field": {
+                "name": "Created At",
+                "view": "Bugs",
+                "schema": "Bug Reporter"
+              },
+              "fieldKey": "",
+              "operator": "between",
+              "dynamicDateCalcRange": {
+                "type": "l7d"
+              }
+            }
+          ]
+        },
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Bugs",
+              "field": "Bug ID"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Raised bugs (PW)": {
+      "description": "Bugs created in the previous week.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "options": {
+          "filters": [
+            {
+              "field": {
+                "name": "Created At",
+                "view": "Bugs",
+                "schema": "Bug Reporter"
+              },
+              "fieldKey": "",
+              "operator": "between",
+              "dynamicDateCalcRange": {
+                "type": "pw"
+              }
+            }
+          ]
+        },
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Bugs",
+              "field": "Bug ID"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Resolved bugs (L7D)": {
+      "description": "Bugs resolved in the last 7 days.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "options": {
+          "filters": [
+            {
+              "field": {
+                "name": "Resolved",
+                "view": "Bugs",
+                "schema": "Bug Reporter"
+              },
+              "values": [
+                {
+                  "isNull": false,
+                  "dataType": "boolean",
+                  "valueBoolean": true
+                }
+              ],
+              "fieldKey": "",
+              "operator": "equals"
+            },
+            {
+              "field": {
+                "name": "Resolved At",
+                "view": "Bugs",
+                "schema": "Bug Reporter"
+              },
+              "fieldKey": "",
+              "operator": "between",
+              "dynamicDateCalcRange": {
+                "type": "l7d"
+              }
+            }
+          ]
+        },
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Bugs",
+              "field": "Bug ID"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Resolved bugs (PW)": {
+      "description": "Bugs resolved in the previous week.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "options": {
+          "filters": [
+            {
+              "field": {
+                "name": "Resolved",
+                "view": "Bugs",
+                "schema": "Bug Reporter"
+              },
+              "values": [
+                {
+                  "isNull": false,
+                  "dataType": "boolean",
+                  "valueBoolean": true
+                }
+              ],
+              "fieldKey": "",
+              "operator": "equals"
+            },
+            {
+              "field": {
+                "name": "Resolved At",
+                "view": "Bugs",
+                "schema": "Bug Reporter"
+              },
+              "fieldKey": "",
+              "operator": "between",
+              "dynamicDateCalcRange": {
+                "type": "pw"
+              }
+            }
+          ]
+        },
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Bugs",
+              "field": "Bug ID"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    }
+  },
+  "udfs": {},
+  "businessQuestions": {},
+  "dataActions": {
+    "Add bug comment": {
+      "kind": "virtualProcedure",
+      "returns": {
+        "fields": {
+          "RESULT": {
+            "dataType": "string"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "bugId",
+          "dataType": "string"
+        },
+        {
+          "name": "commentText",
+          "dataType": "string"
+        }
+      ],
+      "description": "Posts a comment on a bug as the signed-in viewer.",
+      "implementation": {
+        "bindings": {
+          "actor": {
+            "dataType": "string",
+            "reference": {
+              "context": "user.email"
+            }
+          }
+        },
+        "dialects": {
+          "snowflake": {
+            "result": {
+              "mode": "rows",
+              "statement": "answer"
+            },
+            "statements": [
+              {
+                "sql": "SELECT TO_NUMBER(CASE WHEN LENGTH(TRIM(COALESCE({commentText:string},''))) = 0 THEN 'ASTRATO_WF_ERROR: COMMENT_REQUIRED: Write something before posting. :END_ASTRATO_WF_ERROR' WHEN TRY_TO_NUMBER({bugId:string}) IS NULL OR NOT EXISTS (SELECT 1 FROM BUG_REPORTER.BUGS WHERE BUG_ID = TRY_TO_NUMBER({bugId:string})) THEN 'ASTRATO_WF_ERROR: BUG_NOT_FOUND: No such bug. :END_ASTRATO_WF_ERROR' ELSE '0' END) AS CHECKED",
+                "name": "validate"
+              },
+              {
+                "sql": "INSERT INTO BUG_REPORTER.COMMENTS (BUG_ID, COMMENT, CREATED_BY) SELECT TRY_TO_NUMBER({bugId:string}), TRIM({commentText:string}), {actor:string}",
+                "name": "comment"
+              },
+              {
+                "sql": "SELECT TO_JSON(OBJECT_CONSTRUCT('status', 'OK', 'bugId', TRY_TO_NUMBER({bugId:string}), 'message', 'Comment posted.')) AS RESULT",
+                "name": "answer"
+              }
+            ]
+          }
+        },
+        "transaction": true
+      }
+    },
+    "Add person": {
+      "kind": "virtualProcedure",
+      "returns": {
+        "fields": {
+          "RESULT": {
+            "dataType": "string"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "email",
+          "dataType": "string"
+        },
+        {
+          "name": "name",
+          "dataType": "string"
+        },
+        {
+          "name": "image",
+          "dataType": "string",
+          "nullable": true
+        }
+      ],
+      "description": "Adds a person (email, name, image) to the people the App can assign and report as. Recorded as added by the signed-in viewer.",
+      "implementation": {
+        "bindings": {
+          "actor": {
+            "dataType": "string",
+            "reference": {
+              "context": "user.email"
+            }
+          }
+        },
+        "dialects": {
+          "snowflake": {
+            "result": {
+              "mode": "rows",
+              "statement": "answer"
+            },
+            "statements": [
+              {
+                "sql": "SELECT TO_NUMBER(CASE WHEN POSITION('@' IN COALESCE({email:string},'')) < 2 THEN 'ASTRATO_WF_ERROR: EMAIL_INVALID: Give a valid email address. :END_ASTRATO_WF_ERROR' WHEN LENGTH(TRIM(COALESCE({name:string},''))) = 0 THEN 'ASTRATO_WF_ERROR: NAME_REQUIRED: A person needs a name. :END_ASTRATO_WF_ERROR' WHEN EXISTS (SELECT 1 FROM BUG_REPORTER.USERS_WRITEBACK WHERE LOWER(EMAIL) = LOWER(TRIM({email:string}))) THEN 'ASTRATO_WF_ERROR: PERSON_EXISTS: That person is already added. :END_ASTRATO_WF_ERROR' ELSE '0' END) AS CHECKED",
+                "name": "validate"
+              },
+              {
+                "sql": "INSERT INTO BUG_REPORTER.USERS_WRITEBACK (EMAIL, NAME, IMAGE, UPDATED_BY) SELECT TRIM({email:string}), TRIM({name:string}), COALESCE({image:string}, ''), {actor:string}",
+                "name": "add"
+              },
+              {
+                "sql": "SELECT TO_JSON(OBJECT_CONSTRUCT('status', 'OK', 'message', TRIM({name:string}) || ' added.')) AS RESULT",
+                "name": "answer"
+              }
+            ]
+          }
+        },
+        "transaction": true
+      }
+    },
+    "Create bug": {
+      "kind": "virtualProcedure",
+      "returns": {
+        "fields": {
+          "RESULT": {
+            "dataType": "string"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "title",
+          "dataType": "string"
+        },
+        {
+          "name": "description",
+          "dataType": "string",
+          "nullable": true
+        },
+        {
+          "name": "priority",
+          "dataType": "string",
+          "description": "1 (Low) to 4 (Critical)"
+        },
+        {
+          "name": "reporter",
+          "dataType": "string",
+          "nullable": true
+        },
+        {
+          "name": "assignee",
+          "dataType": "string",
+          "nullable": true
+        },
+        {
+          "name": "storyPoints",
+          "dataType": "string",
+          "nullable": true
+        }
+      ],
+      "description": "Creates a bug: the creation event plus its initial values (Status Backlog, Resolved false). The id is one more than the highest in the change history. Reporter defaults to the signed-in viewer.",
+      "implementation": {
+        "bindings": {
+          "actor": {
+            "dataType": "string",
+            "reference": {
+              "context": "user.email"
+            }
+          }
+        },
+        "dialects": {
+          "snowflake": {
+            "result": {
+              "mode": "rows",
+              "statement": "answer"
+            },
+            "statements": [
+              {
+                "sql": "SELECT TO_NUMBER(CASE WHEN LENGTH(TRIM(COALESCE({title:string},''))) = 0 THEN 'ASTRATO_WF_ERROR: TITLE_REQUIRED: A bug needs a title. :END_ASTRATO_WF_ERROR' WHEN TRY_TO_NUMBER({priority:string}) IS NULL OR TRY_TO_NUMBER({priority:string}) NOT IN (1,2,3,4) THEN 'ASTRATO_WF_ERROR: PRIORITY_INVALID: Priority must be 1 (Low) to 4 (Critical). :END_ASTRATO_WF_ERROR' WHEN NULLIF(TRIM({storyPoints:string}),'') IS NOT NULL AND (TRY_TO_NUMBER({storyPoints:string}) IS NULL OR TRY_TO_NUMBER({storyPoints:string}) < 0) THEN 'ASTRATO_WF_ERROR: POINTS_INVALID: Story points must be a number, zero or more. :END_ASTRATO_WF_ERROR' ELSE '0' END) AS CHECKED",
+                "name": "validate"
+              },
+              {
+                "sql": "INSERT INTO BUG_REPORTER.BUGS_METADATA_WRITEBACK_CT (BUG_ID, PROPERTY, VALUE, IS_INITIAL_VALUE, IS_CREATION_EVENT, UPDATED_BY) WITH n AS (SELECT COALESCE(MAX(BUG_ID), 0) + 1 AS ID FROM BUG_REPORTER.BUGS_METADATA_WRITEBACK_CT) SELECT n.ID, NULL, NULL, FALSE, TRUE, {actor:string} FROM n UNION ALL SELECT n.ID, 'Title', TRIM({title:string}), TRUE, FALSE, {actor:string} FROM n UNION ALL SELECT n.ID, 'Description', COALESCE({description:string}, ''), TRUE, FALSE, {actor:string} FROM n UNION ALL SELECT n.ID, 'Status', 'Backlog', TRUE, FALSE, {actor:string} FROM n UNION ALL SELECT n.ID, 'Priority', CAST(TRY_TO_NUMBER({priority:string}) AS VARCHAR), TRUE, FALSE, {actor:string} FROM n UNION ALL SELECT n.ID, 'Reporter', COALESCE(NULLIF(TRIM({reporter:string}), ''), {actor:string}), TRUE, FALSE, {actor:string} FROM n UNION ALL SELECT n.ID, 'Resolved', 'false', TRUE, FALSE, {actor:string} FROM n UNION ALL SELECT n.ID, 'Story Points', CAST(TRY_TO_NUMBER({storyPoints:string}) AS VARCHAR), TRUE, FALSE, {actor:string} FROM n WHERE NULLIF(TRIM({storyPoints:string}), '') IS NOT NULL UNION ALL SELECT n.ID, 'Assignee', TRIM({assignee:string}), TRUE, FALSE, {actor:string} FROM n WHERE NULLIF(TRIM({assignee:string}), '') IS NOT NULL",
+                "name": "create"
+              },
+              {
+                "sql": "SELECT TO_JSON(OBJECT_CONSTRUCT('status', 'OK', 'bugId', MAX(BUG_ID), 'message', 'Created bug ' || MAX(BUG_ID))) AS RESULT FROM BUG_REPORTER.BUGS_METADATA_WRITEBACK_CT",
+                "name": "answer"
+              }
+            ]
+          }
+        },
+        "transaction": true
+      }
+    },
+    "Set bug status": {
+      "kind": "virtualProcedure",
+      "returns": {
+        "fields": {
+          "RESULT": {
+            "dataType": "string"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "bugId",
+          "dataType": "string"
+        },
+        {
+          "name": "newStatus",
+          "dataType": "string"
+        }
+      ],
+      "description": "Changes a bug's status: the Status row, the Resolved, Resolved By and Resolved At rows when it becomes Done (Resolved false when a Done bug is reopened), and the comment the original workbook always left. A no-op when the bug already has that status.",
+      "implementation": {
+        "bindings": {
+          "actor": {
+            "dataType": "string",
+            "reference": {
+              "context": "user.email"
+            }
+          }
+        },
+        "dialects": {
+          "snowflake": {
+            "result": {
+              "mode": "rows",
+              "statement": "answer"
+            },
+            "statements": [
+              {
+                "sql": "SELECT TO_NUMBER(CASE WHEN NOT EXISTS (SELECT 1 FROM BUG_REPORTER.STATUS WHERE STATUS = {newStatus:string}) THEN 'ASTRATO_WF_ERROR: STATUS_INVALID: Unknown status. :END_ASTRATO_WF_ERROR' WHEN TRY_TO_NUMBER({bugId:string}) IS NULL OR NOT EXISTS (SELECT 1 FROM BUG_REPORTER.BUGS WHERE BUG_ID = TRY_TO_NUMBER({bugId:string})) THEN 'ASTRATO_WF_ERROR: BUG_NOT_FOUND: No such bug. :END_ASTRATO_WF_ERROR' ELSE '0' END) AS CHECKED",
+                "name": "validate"
+              },
+              {
+                "sql": "INSERT INTO BUG_REPORTER.BUGS_METADATA_WRITEBACK_CT (BUG_ID, PROPERTY, VALUE, IS_INITIAL_VALUE, IS_CREATION_EVENT, UPDATED_BY) SELECT b.BUG_ID, 'Resolved', 'false', FALSE, FALSE, {actor:string} FROM BUG_REPORTER.BUGS b WHERE b.BUG_ID = TRY_TO_NUMBER({bugId:string}) AND b.STATUS = 'Done' AND {newStatus:string} <> 'Done' UNION ALL SELECT b.BUG_ID, 'Resolved By', NULL, FALSE, FALSE, {actor:string} FROM BUG_REPORTER.BUGS b WHERE b.BUG_ID = TRY_TO_NUMBER({bugId:string}) AND b.STATUS = 'Done' AND {newStatus:string} <> 'Done'",
+                "name": "reopen"
+              },
+              {
+                "sql": "INSERT INTO BUG_REPORTER.BUGS_METADATA_WRITEBACK_CT (BUG_ID, PROPERTY, VALUE, IS_INITIAL_VALUE, IS_CREATION_EVENT, UPDATED_BY) SELECT b.BUG_ID, 'Resolved', 'true', FALSE, FALSE, {actor:string} FROM BUG_REPORTER.BUGS b WHERE b.BUG_ID = TRY_TO_NUMBER({bugId:string}) AND {newStatus:string} = 'Done' AND b.STATUS <> 'Done' UNION ALL SELECT b.BUG_ID, 'Resolved By', {actor:string}, FALSE, FALSE, {actor:string} FROM BUG_REPORTER.BUGS b WHERE b.BUG_ID = TRY_TO_NUMBER({bugId:string}) AND {newStatus:string} = 'Done' AND b.STATUS <> 'Done' UNION ALL SELECT b.BUG_ID, 'Resolved At', TO_VARCHAR(SYSDATE(), 'YYYY-MM-DD HH24:MI:SS'), FALSE, FALSE, {actor:string} FROM BUG_REPORTER.BUGS b WHERE b.BUG_ID = TRY_TO_NUMBER({bugId:string}) AND {newStatus:string} = 'Done' AND b.STATUS <> 'Done'",
+                "name": "resolve"
+              },
+              {
+                "sql": "INSERT INTO BUG_REPORTER.COMMENTS (BUG_ID, COMMENT, CREATED_BY) SELECT b.BUG_ID, 'Changing status to: ' || {newStatus:string} || '.', {actor:string} FROM BUG_REPORTER.BUGS b WHERE b.BUG_ID = TRY_TO_NUMBER({bugId:string}) AND b.STATUS <> {newStatus:string}",
+                "name": "comment"
+              },
+              {
+                "sql": "INSERT INTO BUG_REPORTER.BUGS_METADATA_WRITEBACK_CT (BUG_ID, PROPERTY, VALUE, IS_INITIAL_VALUE, IS_CREATION_EVENT, UPDATED_BY) SELECT b.BUG_ID, 'Status', {newStatus:string}, FALSE, FALSE, {actor:string} FROM BUG_REPORTER.BUGS b WHERE b.BUG_ID = TRY_TO_NUMBER({bugId:string}) AND b.STATUS <> {newStatus:string}",
+                "name": "status"
+              },
+              {
+                "sql": "SELECT TO_JSON(OBJECT_CONSTRUCT('status', 'OK', 'bugId', TRY_TO_NUMBER({bugId:string}), 'message', 'Bug ' || {bugId:string} || ' is now ' || {newStatus:string})) AS RESULT",
+                "name": "answer"
+              }
+            ]
+          }
+        },
+        "transaction": true
+      }
+    },
+    "Update bug property": {
+      "kind": "virtualProcedure",
+      "returns": {
+        "fields": {
+          "RESULT": {
+            "dataType": "string"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "bugId",
+          "dataType": "string"
+        },
+        {
+          "name": "property",
+          "dataType": "string",
+          "description": "Title, Description, Priority, Reporter, Assignee or Story Points"
+        },
+        {
+          "name": "newValue",
+          "dataType": "string",
+          "nullable": true
+        }
+      ],
+      "description": "Sets one property of one bug: appends a row to the bug's change history (the Bugs view reads the newest row per property). A cleared Story Points or Assignee is null.",
+      "implementation": {
+        "bindings": {
+          "actor": {
+            "dataType": "string",
+            "reference": {
+              "context": "user.email"
+            }
+          }
+        },
+        "dialects": {
+          "snowflake": {
+            "result": {
+              "mode": "rows",
+              "statement": "answer"
+            },
+            "statements": [
+              {
+                "sql": "SELECT TO_NUMBER(CASE WHEN {property:string} NOT IN ('Title','Description','Priority','Reporter','Assignee','Story Points') THEN 'ASTRATO_WF_ERROR: PROPERTY_INVALID: That property cannot be changed here. :END_ASTRATO_WF_ERROR' WHEN TRY_TO_NUMBER({bugId:string}) IS NULL OR NOT EXISTS (SELECT 1 FROM BUG_REPORTER.BUGS WHERE BUG_ID = TRY_TO_NUMBER({bugId:string})) THEN 'ASTRATO_WF_ERROR: BUG_NOT_FOUND: No such bug. :END_ASTRATO_WF_ERROR' WHEN {property:string} = 'Title' AND LENGTH(TRIM(COALESCE({newValue:string},''))) = 0 THEN 'ASTRATO_WF_ERROR: TITLE_REQUIRED: A bug needs a title. :END_ASTRATO_WF_ERROR' WHEN {property:string} = 'Priority' AND (TRY_TO_NUMBER({newValue:string}) IS NULL OR TRY_TO_NUMBER({newValue:string}) NOT IN (1,2,3,4)) THEN 'ASTRATO_WF_ERROR: PRIORITY_INVALID: Priority must be 1 (Low) to 4 (Critical). :END_ASTRATO_WF_ERROR' WHEN {property:string} = 'Story Points' AND NULLIF(TRIM({newValue:string}),'') IS NOT NULL AND (TRY_TO_NUMBER({newValue:string}) IS NULL OR TRY_TO_NUMBER({newValue:string}) < 0) THEN 'ASTRATO_WF_ERROR: POINTS_INVALID: Story points must be a number, zero or more. :END_ASTRATO_WF_ERROR' ELSE '0' END) AS CHECKED",
+                "name": "validate"
+              },
+              {
+                "sql": "INSERT INTO BUG_REPORTER.BUGS_METADATA_WRITEBACK_CT (BUG_ID, PROPERTY, VALUE, IS_INITIAL_VALUE, IS_CREATION_EVENT, UPDATED_BY) SELECT TRY_TO_NUMBER({bugId:string}), {property:string}, NULLIF(TRIM({newValue:string}), ''), FALSE, FALSE, {actor:string}",
+                "name": "change"
+              },
+              {
+                "sql": "SELECT TO_JSON(OBJECT_CONSTRUCT('status', 'OK', 'bugId', TRY_TO_NUMBER({bugId:string}), 'message', 'Bug ' || {bugId:string} || ': ' || LOWER({property:string}) || ' updated.')) AS RESULT",
+                "name": "answer"
+              }
+            ]
+          }
+        },
+        "transaction": true
+      }
+    }
+  },
+  "writeback": {
+    "mode": "dataActions"
+  }
+}

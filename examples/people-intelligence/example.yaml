@@ -92,5 +92,4 @@ caveats:
   - "Not shipped: the mock-data generator and the layer-authoring scripts. layers/people-intelligence/schema/ddl.sql gives the tables; recreate the layer from layer.json."
   - "Web fonts load from a public font CDN and basemap tiles from a public tile service at run time."
   - "Runs on @astrato-io/visualizations 0.9.0 and app-runtime 0.8.0 with Vite. Checked in staging with the kit smoke test at 1440, 1280 and 1024 (213 objects rendered across 13 tabs, 9 app checks), compile-check 217/217 and vite build."
-  - No screenshots are shipped yet.
   - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

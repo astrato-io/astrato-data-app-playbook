@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guide Dogs Journey (illustrative)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <canvas id="shader" aria-hidden="true"></canvas>
+    <div class="splash" id="splash">
+      <img class="splash-logo" src="/brand/logo.svg" alt="Paw-print logo" />
+      <p id="splash-status">Connecting to Astrato…</p>
+    </div>
+    <div id="root"></div>
+    <div class="fault" id="fault" hidden>
+      <h2>This app could not start</h2>
+      <pre id="fault-text"></pre>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+# Apache Ossie projection of layer.json, written for this playbook from the layer's definitions (not the
+# Astrato export, which also carries Astrato-only extensions). Time axes, drill-throughs and buckets have no
+# Ossie form and are only in layer.json. Replace YOUR_DATABASE / YOUR_SCHEMA with your own.
+version: 0.1.1
+name: Data Superhero Map
+datasets:
+  - name: HEROES
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."DATA_SUPERHEROES"'
+    description: The Data Superheroes, from the public Snowflake community listing. Latitude and longitude are stored as text.
+    fields:
+      - name: ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ID"'
+        dimension: {}
+      - name: CITY
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CITY"'
+        dimension: {}
+      - name: COMPANY
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COMPANY"'
+        dimension: {}
+      - name: COUNTRY
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COUNTRY"'
+        dimension: {}
+      - name: JOBTITLE
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOBTITLE"'
+        dimension: {}
+      - name: HERO_NAME
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: TRIM(FIRST || ' ' || LAST)
+        dimension: {}
+      - name: REGIONNAME
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGIONNAME"'
+        dimension: {}
+      - name: HERO_LATITUDE
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: TRY_TO_DOUBLE(LATITUDE)
+        dimension: {}
+      - name: HERO_LONGITUDE
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: TRY_TO_DOUBLE(LONGITUDE)
+        dimension: {}
+      - name: LINKEDINPROFILE
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LINKEDINPROFILE"'
+        dimension: {}
+  - name: USER_GROUPS
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."USER_GROUPS"'
+    description: Snowflake User Groups from the public user-group pages. Positions are the city centre.
+    fields:
+      - name: GROUP_ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GROUP_ID"'
+        dimension: {}
+      - name: GROUP_AREA
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GROUP_AREA"'
+        dimension: {}
+      - name: GROUP_CITY
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GROUP_CITY"'
+        dimension: {}
+      - name: GROUP_NAME
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GROUP_NAME"'
+        dimension: {}
+      - name: GROUP_COUNTRY
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GROUP_COUNTRY"'
+        dimension: {}
+      - name: GROUP_LATITUDE
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GROUP_LATITUDE"'
+        dimension: {}
+      - name: GROUP_LONGITUDE
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GROUP_LONGITUDE"'
+        dimension: {}
+      - name: GROUP_COUNTRY_CODE
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GROUP_COUNTRY_CODE"'
+        dimension: {}
+metrics:
+  - name: DATA_SUPERHEROES
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT("ID")
+    description: Number of Data Superheroes.
+    ai_context:
+      instructions: Number of Data Superheroes.
+  - name: USER_GROUPS
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT("GROUP_ID")
+    description: Number of user groups.
+    ai_context:
+      instructions: Number of user groups.

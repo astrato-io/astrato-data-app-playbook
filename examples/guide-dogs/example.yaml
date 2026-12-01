@@ -1,0 +1,67 @@
+slug: guide-dogs
+title: "Guide Dogs: charity and volunteering"
+company: None (an illustrative charity demo on synthetic data; not Guide Dogs data, not affiliated with or endorsed by Guide Dogs)
+layer: guide-dog-charity-journey
+summary: >-
+  An illustrative app for a charity that turns gifts into guide dog partnerships, on invented data.
+  It follows the whole journey: fundraising income and supporters, the dog pipeline (puppies bred,
+  raised by volunteer families, trained, matched), volunteers and services, and a plan for the next
+  twelve months whose four sliders re-price parameterised stored measures in the engine, with a
+  mocked queue to approve dog-to-client matches, campaign budgets and plans. Built from one prompt
+  as a demo.
+industry: charity
+function: planning
+persona: Director of fundraising or of dog services at a charity; trustees reading the journey
+archetype: command-centre
+look: >-
+  light; deep navy header (#002B5B) with a paw-print logo and a numbered journey rail of five pages,
+  the active page a gold (#FFDF7F) pill; a period segmented control and dropdown filters under it;
+  pale blue page (#F4FAFD) with a quiet WebGL wash of sky and gold and paw prints walking across the
+  header, both stopped under prefers-reduced-motion; white cards with a gold top edge, KPI cards with
+  native area sparklines, sky-blue callout cards for the story in the data; Trebuchet MS / Segoe UI
+tabs:
+  - The journey — how is the whole journey going, from a supporter's gift to a working partnership? A hero sentence, six KPIs with sparklines and change on last year, a four-stage strip (supporters give, puppies are born and raised, dogs train, partnerships begin), four callouts, income by month and stream, the pipeline by breed, the waiting list and a regional table
+  - Supporters and income — who gives, what does it cost to raise, and which campaigns earn their budget? Six KPIs, income by stream, monthly donor attrition by supporter type, a campaign table, return per £1 by channel, attrition by region, cost to raise £1, supporters gained and lost
+  - Dog pipeline — where does the journey slow? Six KPIs, four callouts, dogs at each stage month by month, success by breed, why dogs leave, months in the pipeline by region, and the dogs waiting to be matched
+  - Volunteers and services — who raises the dogs, and who is waiting for a service? Six KPIs, volunteers by role month by month, who is leaving, the puppy-raiser leaving rate by region, people supported and waiting by service
+  - Plan and decisions — what if we breed more puppies, hire trainers, lose more donors or raise more? Five presets and four sliders over the next twelve months, six outcome cards against the baseline, which regions are limited by trainers, qualified dogs, the bottleneck and the funding gap by region, and a decision queue to approve or decline matches, budget releases and plans
+patterns:
+  - what-if-parameters
+  - kpi-sparkline-comparison
+  - xlsx-export
+charts: [kpi, sparkline, area, bar, stacked-bar, grouped-bar, line, table]
+interactions: [tabs, period-picker, filter-bar, sliders, scenario-picker, approve-decline, compare, deep-link]
+workflows: [scenario-approval, decision-log]
+writeback: false
+exports: [xlsx]
+objects: 16  # Plan and decisions: 4 region charts that stay mounted while the sliders move; The journey: 6 KPI sparklines and 4 charts
+start_here:
+  - project/src/app.ts — the shell: header and journey rail, the filter bar, the hash router, the period scopes (this period, last year, month-end) and the Export button each page feeds
+  - project/src/pages/plan.ts — the plan: presets, four sliders, governed scenario measures re-priced by parameter, the bottleneck note and the mocked decision queue
+  - project/src/charts.ts — the chart factory: specs compiled to native objects, themed, and re-priced in place with reparam
+  - project/src/fields.ts — the field catalog, which also reads each measure's parameters, inherited ones included
+  - project/src/data.ts — one governed query helper per view, with the page filters turned into inList filters on the columns that view has
+capabilities:
+  - what-if — project/src/pages/plan.ts:239
+  - simulated-workflow — project/src/pages/plan.ts:265
+  - narrative-headline — project/src/pages/overview.ts:65
+  - excel-export — project/src/xlsx.ts:142
+stealable:
+  - "Sliders that re-price stored measures in the engine: the scenario measures declare four layer parameters, and moving a slider sends setMeasureDefinedParameter to the mounted charts instead of remounting them — project/src/charts.ts:235"
+  - "Reading a measure's parameters, inherited ones included: an IF measure takes the parameters of its operands, so the catalog walks calculation.conditional.params and the operands' calculations — project/src/fields.ts:65"
+  - "Unjoined views filtered as one: each page names its filters, and scopeFilters turns them into inList filters only on the columns the queried view has — project/src/data.ts:36"
+  - "Last year computed in the app from the same months shifted back twelve, so every KPI reads \"vs last year\" whatever the period — project/src/app.ts:226"
+  - "A binding-constraint sentence: per region, the plan compares dogs the programme could qualify if dogs were the limit with if trainers were, and says how many regions trainers hold back — project/src/pages/plan.ts:233"
+  - "A four-stage journey strip of governed numbers, from income to partnerships, under a hero sentence — project/src/pages/overview.ts:53"
+  - "Paw prints across the header and a shader wash, both one still frame under prefers-reduced-motion — project/src/fx.ts:114"
+caveats:
+  - "Illustrative only: every figure, dog, client and campaign is invented by a data generator (not included). It is not Guide Dogs data, and the app is not affiliated with or endorsed by Guide Dogs; the app says so in its footer."
+  - "The live demo uses the charity's own logo and favicon. They are not in this copy: public/brand/logo.svg and public/favicon.svg are placeholders."
+  - "Built from one prompt as a demo, not to the playbook's standard: one dimension and no stored business questions; charts are built from raw fields and measures."
+  - "A derived measure that combined several measures and parameters failed to publish (HTTP 422), so Scenario Income, Cost and Funding Gap are written over aggregate inputs, and Scenario Qualified Dogs and Scenario Waiting End are IF measures over single-parameter measures."
+  - "The views are not joined; each chart queries one view, and a filter applies only where that view has the column."
+  - "Changes on last year are computed in the app from a second query, not stored."
+  - "The decision queue is mocked and lives in localStorage (key gd-decisions-v2, src/pages/plan.ts:69); its first items are seeded from the data."
+  - "The volunteers-by-role stacked chart sorts its segments by value each month, so the colours move between bars."
+  - "Runs on @astrato-io/app-runtime 0.8, @astrato-io/sdk 0.7 and @astrato-io/visualizations 0.8; it builds and was screenshotted against the live layer, but no kit smoke test was run."
+  - "astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too."

@@ -1,0 +1,318 @@
+# Partial Apache Ossie projection of "Northwind Billing (SaaS subscriptions)", written from the layer's MCP read tools.
+# Datasets and fields only: the measure formulas could not be read (see layer.json's $comment), so no metrics are listed.
+# Measure names, formats and descriptions are in layer.json.
+version: 0.1.1
+name: Northwind Billing (SaaS subscriptions)
+datasets:
+  - name: Subscriptions
+    source: '"your_schema"."subscription_months"'
+    description: 'One row per customer per month (Nov 2023 to Oct 2026): plan, seats, MRR and its movement (new, expansion, contraction, churned), trial flags, invoiced, collected and refunded amounts, failed and recovered payments, disputes and processing fees, plus the customer''s segment, region, country, channel, industry and signup cohort.'
+    fields:
+      - name: Mrr
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"mrr"'
+      - name: Plan
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"plan"'
+      - name: Seats
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"seats"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"region"'
+      - name: Status
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"status"'
+      - name: Channel
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"channel"'
+      - name: Country
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"country"'
+      - name: New Mrr
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"new_mrr"'
+      - name: Segment
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"segment"'
+      - name: Disputed
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"disputed"'
+      - name: Industry
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"industry"'
+      - name: Movement
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"movement"'
+      - name: Active Flag
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"active_flag"'
+      - name: Churned Mrr
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"churned_mrr"'
+      - name: Customer ID
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"customer_id"'
+      - name: Month Label
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"month_label"'
+      - name: Month Start
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"month_start"'
+      - name: Signup Plan
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"signup_plan"'
+      - name: Processing Fees
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"processing_fees"'
+      - name: Churn Reason
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"churn_reason"'
+      - name: Churned Flag
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"churned_flag"'
+      - name: Signup Month
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"signup_month"'
+      - name: Customer Name
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"customer_name"'
+      - name: Expansion Mrr
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"expansion_mrr"'
+      - name: Tenure Months
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"tenure_months"'
+      - name: Trial Started
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"trial_started"'
+      - name: Payment Method
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"payment_method"'
+      - name: Contraction Mrr
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"contraction_mrr"'
+      - name: Failed Payments
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"failed_payments"'
+      - name: Invoiced Amount
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"invoiced_amount"'
+      - name: Refunded Amount
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"refunded_amount"'
+      - name: Subscription ID
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"subscription_id"'
+      - name: Trial Converted
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"trial_converted"'
+      - name: Billing Interval
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"billing_interval"'
+      - name: Collected Amount
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"collected_amount"'
+      - name: New Customer Flag
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"new_customer_flag"'
+      - name: Recovered Payments
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"recovered_payments"'
+  - name: Price Proposals
+    source: '"your_schema"."price_proposals"'
+    description: 'One row per price-change proposal written by the Submit price proposal workflow, with its decision written by Decide price proposal. Empty until the app writes to it.'
+    fields:
+      - name: Plan
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"plan"'
+      - name: Status
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"status"'
+      - name: Mrr Today
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"mrr_today"'
+      - name: Decided At
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"decided_at"'
+      - name: Decided By
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"decided_by"'
+      - name: Mrr Change
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"mrr_change"'
+      - name: Proposal ID
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"proposal_id"'
+      - name: Submitted At
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"submitted_at"'
+      - name: Submitted By
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"submitted_by"'
+      - name: Projected Mrr
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"projected_mrr"'
+      - name: Extra Churn Pct
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"extra_churn_pct"'
+      - name: Price Change Pct
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"price_change_pct"'
+      - name: Accounts Affected
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"accounts_affected"'
+  - name: Dunning Actions
+    source: '"your_schema"."dunning_actions"'
+    description: 'One row per action taken on a failed payment (retry the charge, send the update-card email, offer 10% off), written by the Log dunning action workflow. Empty until the app writes to it.'
+    fields:
+      - name: Mrr
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"mrr"'
+      - name: Plan
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"plan"'
+      - name: Action
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"action"'
+      - name: Outcome
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"outcome"'
+      - name: Acted At
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"acted_at"'
+      - name: Acted By
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"acted_by"'
+      - name: Action ID
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"action_id"'
+      - name: Customer ID
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"customer_id"'
+      - name: Billing Month
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"billing_month"'
+      - name: Customer Name
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"customer_name"'

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Companies by Town</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23003078'/%3E%3Cpath%20d='M8%2027V7h10v6h6v14z'%20fill='%23fff'/%3E%3Cg%20fill='%23003078'%3E%3Crect%20x='11'%20y='10'%20width='3'%20height='3'/%3E%3Crect%20x='11'%20y='16'%20width='3'%20height='3'/%3E%3Crect%20x='11'%20y='22'%20width='3'%20height='3'/%3E%3Crect%20x='19'%20y='16'%20width='3'%20height='3'/%3E%3Crect%20x='19'%20y='22'%20width='3'%20height='3'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- Tables draw their sort and indicator glyphs as Material Icons ligatures. -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app"><p class="boot" role="status">Connecting to Astrato…</p></div>
+    <div class="fault" id="fault" hidden>
+      <h2>This app could not start</h2>
+      <pre id="fault-text"></pre>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

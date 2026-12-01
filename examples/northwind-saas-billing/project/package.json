@@ -1,0 +1,20 @@
+{
+  "name": "northwind-saas-billing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@astrato-io/app-runtime": "^0.5.0",
+    "@astrato-io/sdk": "^0.6.0",
+    "@astrato-io/visualizations": "^0.6.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.5"
+  }
+}

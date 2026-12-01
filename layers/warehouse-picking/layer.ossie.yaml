@@ -1,0 +1,573 @@
+version: 0.1.1
+name: Warehouse picking (illustrative synthetic data)
+description: "Five flat tables for a warehouse pick-coaching app: picks by picker and hour, aisles by day, tomorrow's
+  aisle forecast and roster by volume scenario, and walking routes."
+datasets:
+  - name: Aisles
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."AISLES_FLAT"'
+    description: One row per aisle and working day.
+    fields:
+      - name: Week
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK"'
+        dimension: {}
+      - name: Zone
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ZONE"'
+        dimension: {}
+      - name: Aisle
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AISLE"'
+        dimension: {}
+      - name: Weekday
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEKDAY"'
+        dimension: {}
+      - name: Row Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROW_COUNT"'
+      - name: Work Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WORK_DATE"'
+        dimension: {}
+      - name: Aisle Lines
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AISLE_LINES"'
+      - name: Short Picks
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SHORT_PICKS"'
+      - name: Secs Per Line
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SECS_PER_LINE"'
+      - name: Congestion Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CONGESTION_PCT"'
+      - name: Blocked Minutes
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BLOCKED_MINUTES"'
+      - name: Difficulty Score
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DIFFICULTY_SCORE"'
+  - name: Forecast
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."AISLE_FORECAST_FLAT"'
+    description: Tomorrow's forecast, one row per aisle and volume scenario.
+    fields:
+      - name: Why
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WHY"'
+        dimension: {}
+      - name: Zone
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ZONE"'
+        dimension: {}
+      - name: Aisle
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AISLE"'
+        dimension: {}
+      - name: Is Tough
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_TOUGH"'
+      - name: Scenario
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCENARIO"'
+        dimension: {}
+      - name: Peak Hour
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PEAK_HOUR"'
+        dimension: {}
+      - name: Row Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROW_COUNT"'
+      - name: Scenario Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCENARIO_PCT"'
+      - name: Difficulty Band
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DIFFICULTY_BAND"'
+        dimension: {}
+      - name: Predicted Lines
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PREDICTED_LINES"'
+      - name: Difficulty Score
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DIFFICULTY_SCORE"'
+      - name: Predicted Secs Per Line
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PREDICTED_SECS_PER_LINE"'
+  - name: Picks
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."PICKS_FLAT"'
+    description: One row per picker, working day and hour of shift.
+    fields:
+      - name: Week
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK"'
+        dimension: {}
+      - name: Zone
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ZONE"'
+        dimension: {}
+      - name: Lines
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LINES"'
+      - name: Shift
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SHIFT"'
+        dimension: {}
+      - name: Units
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UNITS"'
+      - name: Errors
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ERRORS"'
+      - name: Picker
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PICKER"'
+        dimension: {}
+      - name: Weekday
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEKDAY"'
+        dimension: {}
+      - name: Row Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROW_COUNT"'
+      - name: Team Lead
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TEAM_LEAD"'
+        dimension: {}
+      - name: Work Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WORK_DATE"'
+        dimension: {}
+      - name: Err Damaged
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ERR_DAMAGED"'
+      - name: Pick Minutes
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PICK_MINUTES"'
+      - name: Err Short Qty
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ERR_SHORT_QTY"'
+      - name: Hour Of Shift
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOUR_OF_SHIFT"'
+        dimension: {}
+      - name: Err Wrong Item
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ERR_WRONG_ITEM"'
+      - name: Travel Minutes
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TRAVEL_MINUTES"'
+      - name: Standard Minutes
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STANDARD_MINUTES"'
+      - name: Personal Best Rate
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PERSONAL_BEST_RATE"'
+  - name: Roster
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."ROSTER_FORECAST_FLAT"'
+    description: Tomorrow's roster against forecast demand, one row per shift, zone and volume scenario.
+    fields:
+      - name: Zone
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ZONE"'
+        dimension: {}
+      - name: Shift
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SHIFT"'
+        dimension: {}
+      - name: Scenario
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCENARIO"'
+        dimension: {}
+      - name: Row Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROW_COUNT"'
+      - name: Picker Gap
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PICKER_GAP"'
+      - name: Scenario Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SCENARIO_PCT"'
+      - name: Lines At Risk
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LINES_AT_RISK"'
+      - name: Pickers Short
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PICKERS_SHORT"'
+      - name: Capacity Lines
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CAPACITY_LINES"'
+      - name: Pickers Needed
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PICKERS_NEEDED"'
+      - name: Predicted Lines
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PREDICTED_LINES"'
+      - name: Pickers Rostered
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PICKERS_ROSTERED"'
+  - name: Routes
+    source: '"YOUR_DATABASE"."YOUR_SCHEMA"."ROUTES_FLAT"'
+    description: One row per leg of the usual and the suggested walk through a zone.
+    fields:
+      - name: Zone
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ZONE"'
+        dimension: {}
+      - name: Aisle
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AISLE"'
+        dimension: {}
+      - name: Route
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROUTE"'
+        dimension: {}
+      - name: Leg No
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LEG_NO"'
+        dimension: {}
+      - name: Metres
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"METRES"'
+      - name: Minutes
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MINUTES"'
+      - name: Row Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROW_COUNT"'
+      - name: Cum Metres
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CUM_METRES"'
+      - name: Cum Minutes
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CUM_MINUTES"'
+metrics:
+  - name: Lines Picked
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."LINES")
+    description: Order lines picked.
+    ai_context:
+      instructions: Order lines picked.
+  - name: Units Picked
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."UNITS")
+  - name: Pick Minutes Total
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."PICK_MINUTES")
+  - name: Picking Hours
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."PICK_MINUTES")/60
+    description: Active picking hours (minutes / 60).
+    ai_context:
+      instructions: Active picking hours (minutes / 60).
+  - name: Pick Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."LINES")/SUM(Picks."PICK_MINUTES")*60
+    description: "THE pick rate: order lines picked per active picking hour. Defined once; pickers and managers see the same
+      figure."
+    ai_context:
+      instructions: "THE pick rate: order lines picked per active picking hour. Defined once; pickers and managers see the
+        same figure."
+  - name: Errors Made
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."ERRORS")
+  - name: Accuracy
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: (SUM(Picks."LINES")-SUM(Picks."ERRORS"))/l*100
+    description: "THE accuracy: share of order lines picked without an error, as a percentage."
+    ai_context:
+      instructions: "THE accuracy: share of order lines picked without an error, as a percentage."
+  - name: Pace Vs Standard
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."STANDARD_MINUTES")/SUM(Picks."PICK_MINUTES")*100
+    description: "Fair pace: standard minutes earned over minutes taken, so cold or heavy zones are not penalised. 100 = on
+      standard."
+    ai_context:
+      instructions: "Fair pace: standard minutes earned over minutes taken, so cold or heavy zones are not penalised. 100 = on
+        standard."
+  - name: Travel Share
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."TRAVEL_MINUTES")/SUM(Picks."PICK_MINUTES")*100
+    description: Share of picking time spent walking.
+    ai_context:
+      instructions: Share of picking time spent walking.
+  - name: Personal Best Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(Picks."PERSONAL_BEST_RATE")
+    description: A picker's best day pick rate to date.
+    ai_context:
+      instructions: A picker's best day pick rate to date.
+  - name: Wrong Item Errors
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."ERR_WRONG_ITEM")
+  - name: Short Qty Errors
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."ERR_SHORT_QTY")
+  - name: Damaged Errors
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Picks."ERR_DAMAGED")
+  - name: Aisle Lines
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Aisles."AISLE_LINES")
+  - name: Aisle Difficulty
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(Aisles."DIFFICULTY_SCORE")
+    description: 0-100 difficulty score for an aisle on a day.
+    ai_context:
+      instructions: 0-100 difficulty score for an aisle on a day.
+  - name: Aisle Congestion
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(Aisles."CONGESTION_PCT")
+  - name: Aisle Secs Per Line
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(Aisles."SECS_PER_LINE")
+  - name: Blocked Minutes Total
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Aisles."BLOCKED_MINUTES")
+  - name: Short Picks Total
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Aisles."SHORT_PICKS")
+  - name: Forecast Lines
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Forecast."PREDICTED_LINES")
+  - name: Forecast Difficulty
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(Forecast."DIFFICULTY_SCORE")
+  - name: Forecast Secs Per Line
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(Forecast."PREDICTED_SECS_PER_LINE")
+  - name: Tough Aisles
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Forecast."IS_TOUGH")
+  - name: Roster Predicted Lines
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Roster."PREDICTED_LINES")
+  - name: Roster Capacity
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Roster."CAPACITY_LINES")
+  - name: Pickers Rostered
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Roster."PICKERS_ROSTERED")
+  - name: Pickers Needed
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Roster."PICKERS_NEEDED")
+  - name: Pickers Short
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Roster."PICKERS_SHORT")
+  - name: Lines At Risk
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Roster."LINES_AT_RISK")
+  - name: Coverage Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Roster."CAPACITY_LINES")/SUM(Roster."PREDICTED_LINES")*100
+    description: Rostered capacity as a percentage of predicted lines.
+    ai_context:
+      instructions: Rostered capacity as a percentage of predicted lines.
+  - name: Leg Metres
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Routes."METRES")
+  - name: Cumulative Metres
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(Routes."CUM_METRES")
+  - name: Route Minutes
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM(Routes."MINUTES")
+  - name: Cumulative Minutes
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG(Routes."CUM_MINUTES")

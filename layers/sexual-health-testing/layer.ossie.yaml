@@ -1,0 +1,313 @@
+version: 0.1.1
+name: Sexual Health Testing
+datasets:
+  - name: Areas
+    source: '"DEMO_DATA"."SEXUAL_HEALTH"."TEST_AREAS"'
+    description: Local authority areas with population, deprivation and clinic counts
+    fields:
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+        dimension: {}
+      - name: Area ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AREA_ID"'
+        dimension: {}
+      - name: Area Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AREA_NAME"'
+        dimension: {}
+      - name: Population
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"POPULATION"'
+        dimension: {}
+      - name: Urban Rural
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"URBAN_RURAL"'
+        dimension: {}
+      - name: Clinic Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CLINIC_COUNT"'
+        dimension: {}
+      - name: Commissioner
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COMMISSIONER"'
+        dimension: {}
+      - name: Clinics Per 100K
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CLINICS_PER_100K"'
+        dimension: {}
+      - name: Deprivation Decile
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DEPRIVATION_DECILE"'
+        dimension: {}
+  - name: Customers
+    source: '"DEMO_DATA"."SEXUAL_HEALTH"."TEST_CUSTOMERS"'
+    description: One row per customer
+    fields:
+      - name: Age
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AGE"'
+        dimension: {}
+      - name: Gender
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GENDER"'
+        dimension: {}
+      - name: Area ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AREA_ID"'
+        dimension: {}
+      - name: Age Band
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AGE_BAND"'
+        dimension: {}
+      - name: Ethnicity
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ETHNICITY"'
+        dimension: {}
+      - name: Sexuality
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SEXUALITY"'
+        dimension: {}
+      - name: Customer ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CUSTOMER_ID"'
+        dimension: {}
+  - name: Kits
+    source: '"DEMO_DATA"."SEXUAL_HEALTH"."TEST_KITS"'
+    description: One row per testing kit ordered
+    fields:
+      - name: Lab
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LAB"'
+        dimension: {}
+      - name: Brand
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BRAND"'
+        dimension: {}
+      - name: Kit ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"KIT_ID"'
+        dimension: {}
+      - name: Reason
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REASON"'
+        dimension: {}
+      - name: Area ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AREA_ID"'
+        dimension: {}
+      - name: Channel
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CHANNEL"'
+        dimension: {}
+      - name: Reactive
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REACTIVE"'
+        dimension: {}
+      - name: Returned
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RETURNED"'
+        dimension: {}
+      - name: Test Type
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TEST_TYPE"'
+        dimension: {}
+      - name: Order Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ORDER_DATE"'
+        dimension: {}
+      - name: Customer ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CUSTOMER_ID"'
+        dimension: {}
+      - name: Result Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RESULT_DATE"'
+        dimension: {}
+      - name: Returned Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RETURNED_DATE"'
+        dimension: {}
+      - name: Sample Status
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SAMPLE_STATUS"'
+        dimension: {}
+      - name: Clinic Offered
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CLINIC_OFFERED"'
+        dimension: {}
+      - name: Days To Return
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAYS_TO_RETURN"'
+        dimension: {}
+      - name: Dispatched Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DISPATCHED_DATE"'
+        dimension: {}
+      - name: Turnaround Days
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TURNAROUND_DAYS"'
+        dimension: {}
+      - name: Rejection Reason
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REJECTION_REASON"'
+        dimension: {}
+relationships:
+  - name: relationship_1_Kits_to_Areas
+    from: Kits
+    to: Areas
+    from_columns:
+      - Area ID
+    to_columns:
+      - Area ID
+  - name: relationship_2_Kits_to_Customers
+    from: Kits
+    to: Customers
+    from_columns:
+      - Customer ID
+    to_columns:
+      - Customer ID
+metrics:
+  - name: Avg Days To Return
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("DAYS_TO_RETURN")'
+    description: Average days between dispatch and the sample coming back
+    ai_context:
+      instructions: Average days between dispatch and the sample coming back
+  - name: Avg Turnaround Days
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'AVG("TURNAROUND_DAYS")'
+    description: Average days from sample return to result
+    ai_context:
+      instructions: Average days from sample return to result
+  - name: Clinic Referral Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'COUNT(DISTINCT CASE WHEN "CLINIC_OFFERED" THEN "KIT_ID" END) / NULLIF(COUNT(DISTINCT CASE WHEN "REACTIVE" THEN "KIT_ID" END), 0)'
+    description: Share of reactive results where the person was offered a clinic appointment
+    ai_context:
+      instructions: Share of reactive results where the person was offered a clinic appointment
+  - name: Kits Ordered
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'COUNT(DISTINCT "KIT_ID")'
+    description: Number of testing kits ordered
+    ai_context:
+      instructions: Number of testing kits ordered
+  - name: Kits Per 1000 People
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'COUNT(DISTINCT "KIT_ID") / NULLIF(SUM("POPULATION"), 0) * 1000 -- population summed once per area'
+    description: Kits ordered per 1,000 residents of the area, to compare access between areas
+    ai_context:
+      instructions: Kits ordered per 1,000 residents of the area, to compare access between areas
+  - name: Positivity Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'COUNT(DISTINCT CASE WHEN "REACTIVE" THEN "KIT_ID" END) / NULLIF(COUNT(DISTINCT CASE WHEN "SAMPLE_STATUS" = ''Valid'' THEN "KIT_ID" END), 0)'
+    description: Share of valid results that were reactive
+    ai_context:
+      instructions: Share of valid results that were reactive
+  - name: Rejection Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'COUNT(DISTINCT CASE WHEN "SAMPLE_STATUS" = ''Rejected'' THEN "KIT_ID" END) / NULLIF(COUNT(DISTINCT CASE WHEN "RETURNED" THEN "KIT_ID" END), 0)'
+    description: Share of returned samples the lab rejected as unusable
+    ai_context:
+      instructions: Share of returned samples the lab rejected as unusable
+  - name: Return Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'COUNT(DISTINCT CASE WHEN "RETURNED" THEN "KIT_ID" END) / NULLIF(COUNT(DISTINCT "KIT_ID"), 0)'
+    description: Share of ordered kits that were posted back
+    ai_context:
+      instructions: Share of ordered kits that were posted back
+  - name: Samples Rejected
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'COUNT(DISTINCT CASE WHEN "SAMPLE_STATUS" = ''Rejected'' THEN "KIT_ID" END)'
+    description: Returned samples the lab rejected as unusable
+    ai_context:
+      instructions: Returned samples the lab rejected as unusable

@@ -1,0 +1,61 @@
+slug: sexual-health-testing
+title: Sexual Health Testing
+company: None (a fictional remote testing service, synthetic data)
+layer: sexual-health-testing
+summary: >-
+  A remote sexual health testing service's performance page: who orders a home testing kit and
+  why, whether the kits come back, how well the lab reads them, whether access is fair across
+  regions and deprivation, and who is being served. Six KPI cards double as the metric switcher
+  for every breakdown that follows one, and one chart click filters the whole page. Synthetic data:
+  46,000 kits from January 2025 to September 2026.
+industry: healthcare
+function: operations
+persona: Service manager or commissioner of a remote testing service
+archetype: explorer
+look: >-
+  light by default with a dark theme toggle; a deep-green hero (#0B3A3D to #0F6E6E) with a slow mint
+  (#9BE3C9) mesh and a faint drifting constellation behind the title; teal for single-measure bars,
+  a six-colour category palette for ranked bars; Figtree for the page, Roboto inside charts; white
+  cards in a 3 → 2 → 1 grid, each with a chart/table switch and a "…" object menu; selections show
+  as chips in the hero bar only while some exist
+tabs:
+  - Who orders and why — how many kits are ordered each month, for what reason, through which channel and of which test type?
+  - Returns and quality — is the rejection rate rising, why are samples rejected, which lab rejects most, and which channels, regions, age bands and deprivation deciles post the fewest kits back?
+  - Local access — how many residents per 1,000 order a kit in each region and deprivation decile, where is positivity highest, who is offered a clinic, and how does every area compare?
+  - Who is served — who orders kits by age band, gender, sexuality, ethnicity and urban or rural area?
+patterns:
+  - selection-bar
+charts: [kpi, line, bar, table]
+interactions: [click-to-filter, selection-bar, tabs, metric-switcher, chart-table-switch, object-menu, theme-toggle]
+workflows: []
+writeback: false
+exports: [xlsx, csv]
+objects: 22  # one native object per card on the open tab, mounted only while shown (4 + 8 + 5 + 5 cards, the area table included); KPI cards are HTML over one totals query
+start_here:
+  - project/src/config.ts — the page as data: measures, tabs and every card (dimension, fixed or following measure, title, order, top N)
+  - project/src/app.ts — the shell, the KPI metric switcher, mount-on-show per tab, the object menu (show as table, CSV, Excel) and the scope line
+  - project/src/objects.ts — object definitions, theme operations from the CSS tokens, and a mount/unmount chain where hidden means unmounted
+  - project/src/selections.ts — the manual-mode selection bar: pending chart clicks become applied filters for the whole page
+capabilities:
+  - excel-export — project/src/xlsx.ts:176
+stealable:
+  - "KPI cards as the metric switcher: pressing one re-ranks every card that follows it, while cards that name their own measure (\"Rejection rate by lab\") stay put; titles and subtitles are rewritten from the card config — project/src/app.ts:243"
+  - "The whole page as data: each card is one entry with its dimension, an optional fixed measure, title, note, order and top N, so a new breakdown is one line — project/src/config.ts:94"
+  - "Hidden means unmounted: one MountedObject per card and view, mount and unmount serialised through one promise chain so a fast show/hide/show cannot land a mount after its unmount — project/src/objects.ts:184"
+  - "Chart and table views of the same card as separate objects, only the shown one mounted — project/src/app.ts:367"
+  - "Manual selection mode with a chip bar that appears only while something is selected, so a drag across a bar chart is one query per chart, not a burst — project/src/selections.ts:52"
+  - "An object menu (right-click or \"…\") that shows the card's rows as a table and downloads CSV or .xlsx from the same governed query, with the page's applied selections — project/src/app.ts:490"
+  - "A dependency-free single-sheet .xlsx writer (stored zip, inline strings, numbers as numbers) — project/src/xlsx.ts:176"
+  - "Chart colours read from CSS custom properties and handed to the objects as operations, so the page and charts cannot drift apart in either theme — project/src/objects.ts:74"
+  - "Field names resolved from live layer metadata at boot; a missing name fails loudly with the list of what the layer does expose, instead of an empty chart — project/src/fields.ts:54"
+caveats:
+  - "Synthetic data for a fictional service: 46,000 kits, January 2025 to September 2026. The planted stories are one lab's rejection spike in spring 2026 and a lower return rate in the North East."
+  - "The layer has no stored business questions: every chart is a native Astrato object built in the app from the layer's dimensions and nine stored measures, not from a stored question. The playbook standard is one stored question per object."
+  - "The KPIs are values only, with no comparison period and no mini chart: the cards are the metric switcher, not period KPIs."
+  - "Two columns in the layer, the kit's service brand (Kits.Brand) and the area's commissioner (Areas.Commissioner), are not used by the app."
+  - "No writeback and no workflow; nothing is stored apart from the theme choice in localStorage."
+  - "Kits Per 1000 People only means something broken down by an area attribute (region, deprivation decile, area)."
+  - "No kit smoke test or compile check is wired in; checked by eye at 1440 against a local copy of the layer, and npm run build passes."
+  - "Runs on @astrato-io/app-runtime 0.8, sdk 0.7 and visualizations 0.8 with Vite and TypeScript, not the plain-JS layout the playbook recommends."
+  - "layer.json was rebuilt from the layer's field list and measure definitions as read over MCP, not exported byte for byte; table, schema and database names are placeholders."
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

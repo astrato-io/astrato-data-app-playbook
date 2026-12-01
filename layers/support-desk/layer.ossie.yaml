@@ -1,0 +1,531 @@
+version: 0.1.1
+name: Support Desk
+datasets:
+  - name: Assignee
+    source: '"BUG_REPORTER"."USERS"'
+    fields:
+      - name: Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NAME"'
+      - name: Email
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EMAIL"'
+      - name: Image
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IMAGE"'
+  - name: Bugs History
+    source: '"BUG_REPORTER"."BUGS_HISTORY"'
+    fields:
+      - name: Bug ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BUG_ID"'
+      - name: To From
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TO_FROM"'
+      - name: Property
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROPERTY"'
+      - name: Updated At
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UPDATED_AT"'
+      - name: Updated By
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UPDATED_BY"'
+      - name: Current Value
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CURRENT_VALUE"'
+      - name: Previous Value
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PREVIOUS_VALUE"'
+      - name: Update Message
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UPDATE_MESSAGE"'
+  - name: Bugs Metadata Writeback Ct
+    source: '"BUG_REPORTER"."BUGS_METADATA_WRITEBACK_CT"'
+    fields:
+      - name: Value
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"VALUE"'
+      - name: Bug ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BUG_ID"'
+      - name: Property
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROPERTY"'
+      - name: Updated By
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UPDATED_BY"'
+      - name: Is Initial Value
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_INITIAL_VALUE"'
+      - name: Is Creation Event
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_CREATION_EVENT"'
+  - name: Bugs
+    source: '"BUG_REPORTER"."BUGS"'
+    fields:
+      - name: Title
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TITLE"'
+      - name: Bug ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BUG_ID"'
+      - name: Status
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATUS"'
+      - name: Assignee
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ASSIGNEE"'
+      - name: Priority
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRIORITY"'
+      - name: Reporter
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REPORTER"'
+      - name: Resolved
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RESOLVED"'
+      - name: Created At
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CREATED_AT"'
+      - name: Created By
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CREATED_BY"'
+      - name: Updated At
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UPDATED_AT"'
+      - name: Updated By
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UPDATED_BY"'
+      - name: Customer ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CUSTOMER_ID"'
+      - name: Description
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DESCRIPTION"'
+      - name: Resolved At
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RESOLVED_AT"'
+      - name: Resolved By
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RESOLVED_BY"'
+      - name: Story Points
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STORY_POINTS"'
+      - name: No Of Days Open
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NO_OF_DAYS_OPEN"'
+  - name: Changed By
+    source: '"BUG_REPORTER"."USERS"'
+    fields:
+      - name: Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NAME"'
+      - name: Email
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EMAIL"'
+      - name: Image
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IMAGE"'
+  - name: CommentMadeBy
+    source: '"BUG_REPORTER"."USERS"'
+    fields:
+      - name: Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NAME"'
+      - name: Email
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EMAIL"'
+      - name: Image
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IMAGE"'
+  - name: Comments
+    source: '"BUG_REPORTER"."COMMENTS"'
+    fields:
+      - name: ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ID"'
+      - name: Bug ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BUG_ID"'
+      - name: Comment
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COMMENT"'
+      - name: Created At
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CREATED_AT"'
+      - name: Created By
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CREATED_BY"'
+      - name: Is Deleted
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_DELETED"'
+  - name: Created By
+    source: '"BUG_REPORTER"."USERS"'
+    fields:
+      - name: Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NAME"'
+      - name: Email
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EMAIL"'
+      - name: Image
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IMAGE"'
+  - name: Priority
+    source: '"BUG_REPORTER"."PRIORITY"'
+    fields:
+      - name: Priority
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRIORITY"'
+      - name: Priority Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRIORITY_NAME"'
+  - name: Reporters
+    source: '"BUG_REPORTER"."USERS"'
+    fields:
+      - name: Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NAME"'
+      - name: Email
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EMAIL"'
+      - name: Image
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IMAGE"'
+  - name: Status
+    source: '"BUG_REPORTER"."STATUS"'
+    fields:
+      - name: Status
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATUS"'
+  - name: Updated By
+    source: '"BUG_REPORTER"."USERS"'
+    fields:
+      - name: Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NAME"'
+      - name: Email
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EMAIL"'
+      - name: Image
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IMAGE"'
+  - name: Users Writeback
+    source: '"BUG_REPORTER"."USERS_WRITEBACK"'
+    fields:
+      - name: Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NAME"'
+      - name: Email
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EMAIL"'
+      - name: Image
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IMAGE"'
+      - name: Updated By
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UPDATED_BY"'
+relationships:
+  - name: relationship_1_Bugs_to_Assignee
+    from: Bugs
+    to: Assignee
+    from_columns:
+      - Assignee
+    to_columns:
+      - Email
+  - name: relationship_2_Bugs History_to_Changed By
+    from: Bugs History
+    to: Changed By
+    from_columns:
+      - Updated By
+    to_columns:
+      - Email
+  - name: relationship_3_Bugs History_to_Bugs
+    from: Bugs History
+    to: Bugs
+    from_columns:
+      - Bug ID
+    to_columns:
+      - Bug ID
+  - name: relationship_4_Comments_to_Bugs
+    from: Comments
+    to: Bugs
+    from_columns:
+      - Bug ID
+    to_columns:
+      - Bug ID
+  - name: relationship_5_Bugs_to_Created By
+    from: Bugs
+    to: Created By
+    from_columns:
+      - Created By
+    to_columns:
+      - Email
+  - name: relationship_6_Bugs_to_Priority
+    from: Bugs
+    to: Priority
+    from_columns:
+      - Priority
+    to_columns:
+      - Priority
+  - name: relationship_7_Bugs_to_Reporters
+    from: Bugs
+    to: Reporters
+    from_columns:
+      - Reporter
+    to_columns:
+      - Email
+  - name: relationship_8_Bugs_to_Updated By
+    from: Bugs
+    to: Updated By
+    from_columns:
+      - Updated By
+    to_columns:
+      - Email
+  - name: relationship_9_Comments_to_CommentMadeBy
+    from: Comments
+    to: CommentMadeBy
+    from_columns:
+      - Created By
+    to_columns:
+      - Email
+metrics:
+  - name: Bugs in Backlog
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Bugs in Backlog uses advanced semantics (a filter or a relative date
+            range) that Apache Ossie cannot represent as one reusable metric expression. The SQL below is context for
+            people and AI agents; it is not directly executable as this metric.
+
+
+            -- COUNT(DISTINCT CASE WHEN "STATUS" = 'Backlog' THEN "BUG_ID" END) * {Backlog Weight, default 1}
+    description: Bugs with Status Backlog, times a weight parameter (default 1).
+    ai_context:
+      instructions: Bugs with Status Backlog, times a weight parameter (default 1).
+  - name: Bugs in Progress
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Bugs in Progress uses advanced semantics (a filter or a relative date
+            range) that Apache Ossie cannot represent as one reusable metric expression. The SQL below is context for
+            people and AI agents; it is not directly executable as this metric.
+
+
+            -- COUNT(DISTINCT CASE WHEN "STATUS" NOT IN ('Backlog', 'Discontinued', 'Done') THEN "BUG_ID" END)
+    description: Bugs that are neither Backlog, Done nor Discontinued.
+    ai_context:
+      instructions: Bugs that are neither Backlog, Done nor Discontinued.
+  - name: Bugs raised L30D
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Bugs raised L30D uses advanced semantics (a filter or a relative date
+            range) that Apache Ossie cannot represent as one reusable metric expression. The SQL below is context for
+            people and AI agents; it is not directly executable as this metric.
+
+
+            -- APPROX_COUNT_DISTINCT(CASE WHEN "CREATED_AT" in the last 30 days THEN "BUG_ID" END)
+    description: Bugs created in the last 30 days (approximate distinct count).
+    ai_context:
+      instructions: Bugs created in the last 30 days (approximate distinct count).
+  - name: No of bugs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(DISTINCT "BUG_ID")
+    description: Number of bugs.
+    ai_context:
+      instructions: Number of bugs.
+  - name: No of comments
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(DISTINCT "ID")
+    description: Number of comments.
+    ai_context:
+      instructions: Number of comments.
+  - name: Raised bugs (L7D)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Raised bugs (L7D) uses advanced semantics (a filter or a relative date
+            range) that Apache Ossie cannot represent as one reusable metric expression. The SQL below is context for
+            people and AI agents; it is not directly executable as this metric.
+
+
+            -- COUNT(DISTINCT CASE WHEN "CREATED_AT" in the last 7 days THEN "BUG_ID" END)
+    description: Bugs created in the last 7 days.
+    ai_context:
+      instructions: Bugs created in the last 7 days.
+  - name: Raised bugs (PW)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Raised bugs (PW) uses advanced semantics (a filter or a relative date
+            range) that Apache Ossie cannot represent as one reusable metric expression. The SQL below is context for
+            people and AI agents; it is not directly executable as this metric.
+
+
+            -- COUNT(DISTINCT CASE WHEN "CREATED_AT" in the previous week THEN "BUG_ID" END)
+    description: Bugs created in the previous week.
+    ai_context:
+      instructions: Bugs created in the previous week.
+  - name: Resolved bugs (L7D)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Resolved bugs (L7D) uses advanced semantics (a filter or a relative date
+            range) that Apache Ossie cannot represent as one reusable metric expression. The SQL below is context for
+            people and AI agents; it is not directly executable as this metric.
+
+
+            -- COUNT(DISTINCT CASE WHEN "RESOLVED" AND "RESOLVED_AT" in the last 7 days THEN "BUG_ID" END)
+    description: Bugs resolved in the last 7 days.
+    ai_context:
+      instructions: Bugs resolved in the last 7 days.
+  - name: Resolved bugs (PW)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Resolved bugs (PW) uses advanced semantics (a filter or a relative date
+            range) that Apache Ossie cannot represent as one reusable metric expression. The SQL below is context for
+            people and AI agents; it is not directly executable as this metric.
+
+
+            -- COUNT(DISTINCT CASE WHEN "RESOLVED" AND "RESOLVED_AT" in the previous week THEN "BUG_ID" END)
+    description: Bugs resolved in the previous week.
+    ai_context:
+      instructions: Bugs resolved in the previous week.

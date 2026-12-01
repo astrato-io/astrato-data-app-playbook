@@ -1,0 +1,64 @@
+slug: northwind-saas-billing
+title: Northwind SaaS Billing
+company: Northwind Cloud (fictional SaaS company)
+layer: northwind-billing
+summary: >-
+  The revenue operations lead at a fictional SaaS company reads the month's subscription revenue
+  and acts on it: where MRR came from and went, which channels' trials convert, who churns and why,
+  which payments fail, then works the failed-payment queue and models a price change that goes to
+  finance for approval. Five pages on one governed layer over monthly subscription data, with every
+  write going through a Business Workflow registered in the layer.
+industry: saas
+function: finance
+persona: Head of revenue operations, SaaS company
+archetype: command-centre
+look: >-
+  light; an animated multi-colour gradient header (WebGL shader, still under reduced motion) behind
+  a pill tab bar and a large page title; white cards with soft shadows on a pale page; violet
+  (#635BFF) as the accent and chart colour, navy ink (#061B31), green and red delta chips; Inter or
+  the system UI font; a sticky filter bar (month stepper, segment, plan, region, channel, Reset
+  filters) and Export to Excel in the header
+tabs:
+  - Overview — how much recurring revenue do we have this month, and what moved it from the start of the month to the end?
+  - Growth — where does new revenue come from, how do trials convert by channel, and how much do accounts expand?
+  - Retention — who stays and who leaves, why, and in which plan, segment and channel?
+  - Payments — how much of what we invoice do we collect, which charges fail, and how many do we recover?
+  - Revenue ops scenario — which failed payments should we chase this month, and what would a price change do to MRR before it goes for approval?
+patterns:
+  - kpi-sparkline-comparison
+  - writeback-workflow
+  - in-app-calc-engine
+  - xlsx-export
+charts: [kpi, sparkline, line, area, bar, stacked-bar, waterfall, combo, heatmap, pie, table]
+interactions: [filter-bar, period-picker, tabs, sliders, approve-decline]
+workflows: [scenario-approval, maker-checker-approval]
+writeback: true
+exports: [xlsx]
+objects: 48  # approximate, from the source: 28 native charts and tables (Overview 5, Growth 7, Retention 6, Payments 5, Revenue ops 5) and about 20 KPI sparklines; KPI values are HTML from one governed series query per filter state
+start_here:
+  - project/src/app.ts — the shell: tabs, the filter bar, one series query that feeds every KPI card and the Excel export, and the in-place refresh
+  - project/src/charts.ts — a small spec → compile → theme → mount layer over the native objects, with in-place updates when the filters change
+  - project/src/workflows.ts — running a Business Workflow: named arguments only, refusals versus unknown outcomes
+  - project/src/pages/actions.ts — the failed-payment worker, the price-change scenario and the approval queue, each saved through a workflow and read back in native tables
+capabilities:
+  - writeback-workflow — project/src/workflows.ts:32
+  - what-if — project/src/pages/actions.ts:186
+  - excel-export — project/src/app.ts:238
+stealable:
+  - "Writes through Business Workflows: the app names a workflow and sends named arguments; the SQL, the tables and the acting user live in the layer. A refusal leaves nothing saved and shows the workflow's message; an unknown outcome is never replayed — project/src/workflows.ts:32"
+  - "Read back what was saved through the same layer, in native tables, with uncached queries after each write — project/src/pages/actions.ts:50"
+  - "One governed series query (every KPI measure by month, under the current filters) feeds every KPI card's value, its month-on-month chip and the Excel export — project/src/app.ts:106"
+  - "Charts declared as spec functions that are re-read on a filter change, so each object updates in place instead of remounting — project/src/charts.ts:292"
+  - "KPI card = HTML value and delta chip + a bare native sparkline under the same filters — project/src/pages/shared.ts:66"
+  - "MRR bridge as a native waterfall over Opening, New, Expansion, Lost to Contraction, Lost to Churn and closing MRR — project/src/pages/overview.ts:33"
+  - "A price-change scenario on three sliders, projected in the app from governed MRR and customer counts, then submitted for approval with its inputs — project/src/pages/actions.ts:186"
+  - "A WebGL gradient header that drops to a still frame under reduced motion — project/src/shader.ts:85"
+caveats:
+  - "Dummy data for a fictional company: 5,200 customers over 36 months (Nov 2023 to Oct 2026), generated with planted stories (paid-search customers churn more, a Starter price rise in March 2026 lifts churn, cards fail most). The generator is not included."
+  - "The layer has no stored business questions: charts are declared on measures and raw fields in the app. It falls short of the playbook's 'every object on a stored question' rule."
+  - "KPI values and their deltas are HTML from a governed query; only the sparklines are native. The price-change projection is arithmetic in the app over governed figures (src/pages/actions.ts:186), not a layer parameter."
+  - "Public publications cannot run workflows. A public copy shows the Revenue ops scenario but its writes are refused; publish to signed-in viewers to use them."
+  - "Renamed for this repository: the original layer and app named the fees measure after a payment provider; here it is 'Processing Fees' (src/app.ts, src/pages/payments.ts). The original also loaded a commercial brand typeface, which is not included; the app falls back to Inter or the system UI font."
+  - "Measure formulas are not in layer.json (the export could not read the full snapshot); names, formats, fields and workflow arguments are."
+  - "Runs on @astrato-io/visualizations 0.6 and app-runtime 0.5 with Vite and TypeScript. Builds; not checked with the kit smoke test."
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.
