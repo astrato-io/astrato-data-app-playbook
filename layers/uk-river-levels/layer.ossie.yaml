@@ -1,0 +1,442 @@
+# Partial Apache Ossie projection of "UK River Levels and Flood Warnings", written from the layer's MCP read tools.
+# Only plain-aggregate metrics are included; conditional, ratio and period-comparison measures are
+# in layer.json by name, description and format. Not included here: Mean Level vs Previous Day, Mean Level vs Previous Day %, Share Falling, Share Rising, Stations Above Typical High, Stations Below Typical Low, Stations Falling Over 10 cm, Stations Reporting, Stations Reporting vs Previous Day, Stations Rising Over 10 cm, Stations With Day Pair, Stations With Typical Range, Warnings in Force.
+version: 0.1.1
+name: UK River Levels and Flood Warnings
+datasets:
+  - name: Flood Areas
+    source: '"YOUR_SCHEMA"."FLOOD_AREAS"'
+    description: One row per flood warning or alert area, with its centroid.
+    fields:
+      - name: Lat
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LAT"'
+      - name: Lon
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LON"'
+      - name: Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LABEL"'
+        dimension: {}
+      - name: County
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COUNTY"'
+        dimension: {}
+      - name: Ea Area
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EA_AREA"'
+        dimension: {}
+      - name: Description
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DESCRIPTION"'
+        dimension: {}
+      - name: River Or Sea
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RIVER_OR_SEA"'
+        dimension: {}
+      - name: Flood Area ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FLOOD_AREA_ID"'
+        dimension: {}
+  - name: Flood Warnings
+    source: '"YOUR_SCHEMA"."FLOOD_WARNINGS"'
+    description: One row per flood warning or alert listed at download time. Severity 1 severe warning, 2 warning, 3 alert,
+      4 no longer in force.
+    fields:
+      - name: County
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"COUNTY"'
+        dimension: {}
+      - name: Ea Area
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"EA_AREA"'
+        dimension: {}
+      - name: Message
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MESSAGE"'
+        dimension: {}
+      - name: Is Tidal
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"IS_TIDAL"'
+        dimension: {}
+      - name: Severity
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SEVERITY"'
+        dimension: {}
+      - name: Description
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DESCRIPTION"'
+        dimension: {}
+      - name: Time Raised
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TIME_RAISED"'
+        dimension: {}
+      - name: River Or Sea
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RIVER_OR_SEA"'
+        dimension: {}
+      - name: Flood Area ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FLOOD_AREA_ID"'
+        dimension: {}
+      - name: Severity Level
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SEVERITY_LEVEL"'
+      - name: Time Message Changed
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TIME_MESSAGE_CHANGED"'
+        dimension: {}
+      - name: Time Severity Changed
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TIME_SEVERITY_CHANGED"'
+        dimension: {}
+  - name: Readings
+    source: '"YOUR_SCHEMA"."READINGS"'
+    description: "One row per station measure per UTC hour: the hourly mean of the 15-minute level readings, last 7 complete
+      UTC days."
+    fields:
+      - name: Unit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UNIT"'
+        dimension: {}
+      - name: Level
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LEVEL"'
+      - name: Measure
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MEASURE"'
+        dimension: {}
+      - name: Hour Utc
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOUR_UTC"'
+        dimension: {}
+      - name: Qualifier
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"QUALIFIER"'
+        dimension: {}
+      - name: N Readings
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"N_READINGS"'
+      - name: Station ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATION_ID"'
+        dimension: {}
+  - name: Station Days
+    source: -- SQL view, body not exported (see schema/ddl.sql)
+    description: One row per station per UTC day for the station's preferred level measure (Stage, then Downstream Stage,
+      Tidal Level, Groundwater; metres only). Daily mean is null on days with fewer than 12 hourly readings.
+      Day-over-day change is the daily mean minus the previous calendar day's daily mean (null when either is missing).
+      Range position is (daily mean - typical low) / (typical high - typical low), only for Stage and Downstream Stage
+      measures with a published typical range.
+    fields:
+      - name: Unit
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UNIT"'
+        dimension: {}
+      - name: Measure
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MEASURE"'
+        dimension: {}
+      - name: Qualifier
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"QUALIFIER"'
+        dimension: {}
+      - name: Station ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATION_ID"'
+        dimension: {}
+      - name: Reading Day
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"READING_DAY"'
+        dimension: {}
+      - name: Hours Reported
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOURS_REPORTED"'
+      - name: Range Position
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RANGE_POSITION"'
+      - name: Level Band Sort
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LEVEL_BAND_ORDER"'
+      - name: Daily Mean Level
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAILY_MEAN"'
+      - name: Level Band Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LEVEL_BAND"'
+        dimension: {}
+      - name: Station Day Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATION_DAY_COUNT"'
+      - name: Day over Day Change
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOD_CHANGE"'
+      - name: Prior Day Mean Level
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRIOR_DAY_MEAN"'
+      - name: Day over Day Change Pct
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOD_CHANGE_PCT"'
+      - name: Day over Day Trend Sort
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOD_TREND_ORDER"'
+      - name: Day over Day Trend Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOD_TREND"'
+        dimension: {}
+  - name: Stations
+    source: '"YOUR_SCHEMA"."STATIONS"'
+    description: "One row per Environment Agency river level station: location, river, catchment and the typical
+      (stage-scale) range."
+    fields:
+      - name: Lat
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LAT"'
+      - name: Lon
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LON"'
+      - name: Town
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TOWN"'
+        dimension: {}
+      - name: Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LABEL"'
+        dimension: {}
+      - name: River
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RIVER"'
+        dimension: {}
+      - name: Status
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATUS"'
+        dimension: {}
+      - name: Catchment
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CATCHMENT"'
+        dimension: {}
+      - name: Station ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATION_ID"'
+        dimension: {}
+      - name: Date Opened
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DATE_OPENED"'
+        dimension: {}
+      - name: Typical Low
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TYPICAL_LOW"'
+      - name: Typical High
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TYPICAL_HIGH"'
+relationships:
+  - name: relationship_1_Flood Warnings_to_Flood Areas
+    from: Flood Warnings
+    to: Flood Areas
+    from_columns:
+      - Flood Area ID
+    to_columns:
+      - Flood Area ID
+  - name: relationship_2_Readings_to_Stations
+    from: Readings
+    to: Stations
+    from_columns:
+      - Station ID
+    to_columns:
+      - Station ID
+  - name: relationship_3_Station Days_to_Stations
+    from: Station Days
+    to: Stations
+    from_columns:
+      - Station ID
+    to_columns:
+      - Station ID
+metrics:
+  - name: Avg Daily Mean Level
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("DAILY_MEAN")
+    description: "Average of station daily mean levels. Mixes datums (mASD, mAOD): read it per station or for one level type."
+    ai_context:
+      instructions: "Average of station daily mean levels. Mixes datums (mASD, mAOD): read it per station or for one level type."
+  - name: Avg Day over Day Change
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("DOD_CHANGE")
+    description: Mean across stations of (daily mean - previous day's daily mean).
+    ai_context:
+      instructions: Mean across stations of (daily mean - previous day's daily mean).
+  - name: Avg Hourly Level
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("LEVEL")
+    description: Average of hourly mean levels (Readings). Use for one station measure at a time.
+    ai_context:
+      instructions: Average of hourly mean levels (Readings). Use for one station measure at a time.
+  - name: Flood Areas
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(DISTINCT "FLOOD_AREA_ID")
+    description: Distinct flood warning/alert areas.
+    ai_context:
+      instructions: Distinct flood warning/alert areas.
+  - name: Hourly Readings
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT("LEVEL")
+    description: Number of station-measure-hours with a level.
+    ai_context:
+      instructions: Number of station-measure-hours with a level.
+  - name: Median Day over Day Change
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MEDIAN("DOD_CHANGE")
+    description: Median across stations of (daily mean - previous day's daily mean).
+    ai_context:
+      instructions: Median across stations of (daily mean - previous day's daily mean).
+  - name: Median Day over Day Change Pct
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: MEDIAN("DOD_CHANGE_PCT")
+    description: Median station % change vs the previous day, only where the previous day mean is at least 0.1 m.
+    ai_context:
+      instructions: Median station % change vs the previous day, only where the previous day mean is at least 0.1 m.
+  - name: Raw Readings
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("N_READINGS")
+    description: Number of 15-minute readings averaged into the hourly means.
+    ai_context:
+      instructions: Number of 15-minute readings averaged into the hourly means.
+  - name: Stations
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(DISTINCT "STATION_ID")
+    description: Distinct level stations in the station list.
+    ai_context:
+      instructions: Distinct level stations in the station list.
+  - name: Warnings Listed
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT("FLOOD_AREA_ID")
+    description: Flood warnings and alerts listed at download time, including those no longer in force.
+    ai_context:
+      instructions: Flood warnings and alerts listed at download time, including those no longer in force.

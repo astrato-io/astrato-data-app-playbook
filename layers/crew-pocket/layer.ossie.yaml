@@ -1,0 +1,258 @@
+version: 0.1.1
+name: Crew Pocket
+datasets:
+  - name: Jobs
+    source: '"CREW_POCKET"."JOBS_FLAT"'
+    description: >-
+      One row per job: who, where, when, and the four checks that decide whether it is ready.
+    fields:
+      - name: Area
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"AREA"'
+      - name: Crew
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CREW"'
+      - name: Site
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SITE"'
+      - name: Trade
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TRADE"'
+      - name: Job ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOB_ID"'
+      - name: Status
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STATUS"'
+      - name: Worker
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WORKER"'
+      - name: Job Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOB_DATE"'
+      - name: Priority
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRIORITY"'
+      - name: Slip1 Ok
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SLIP1_OK"'
+      - name: Slip2 Ok
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SLIP2_OK"'
+      - name: Supplier
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SUPPLIER"'
+      - name: Access Ok
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ACCESS_OK"'
+      - name: Day Label
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAY_LABEL"'
+      - name: Done Flag
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DONE_FLAG"'
+      - name: Job Count
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOB_COUNT"'
+      - name: Job Title
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"JOB_TITLE"'
+      - name: Permit Ok
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PERMIT_OK"'
+      - name: Start Time
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"START_TIME"'
+      - name: Weather Ok
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEATHER_OK"'
+      - name: Week Start
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEEK_START"'
+      - name: Permit Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PERMIT_NAME"'
+      - name: Delivery Eta
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELIVERY_ETA"'
+      - name: Duration Hrs
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DURATION_HRS"'
+      - name: Materials Ok
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MATERIALS_OK"'
+      - name: On Time Flag
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ON_TIME_FLAG"'
+      - name: Weather Note
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WEATHER_NOTE"'
+      - name: Material Item
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MATERIAL_ITEM"'
+      - name: Priority Rank
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PRIORITY_RANK"'
+      - name: Access Contact
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ACCESS_CONTACT"'
+      - name: Delivery Slack Days
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DELIVERY_SLACK_DAYS"'
+relationships: []
+metrics:
+  - name: Held Up By Access
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM(CASE WHEN "v1_ACCESS_OK" = 0 THEN "v1_JOB_COUNT" END)'
+  - name: Held Up By Delivery
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM(CASE WHEN "v1_MATERIALS_OK" = 0 THEN "v1_JOB_COUNT" END)'
+  - name: Held Up By Permit
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM(CASE WHEN "v1_PERMIT_OK" = 0 THEN "v1_JOB_COUNT" END)'
+  - name: Held Up By Weather
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM(CASE WHEN "v1_WEATHER_OK" = 0 THEN "v1_JOB_COUNT" END)'
+  - name: Hours Planned
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_DURATION_HRS")'
+  - name: Jobs Blocked
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_JOB_COUNT") - SUM("v1_MATERIALS_OK" * "v1_PERMIT_OK" * "v1_ACCESS_OK" * "v1_WEATHER_OK")'
+    description: 'Jobs planned that are not ready.'
+    ai_context:
+      instructions: 'Jobs planned that are not ready.'
+  - name: Jobs Done
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_DONE_FLAG")'
+  - name: Jobs On Time
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_ON_TIME_FLAG")'
+  - name: Jobs Planned
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_JOB_COUNT")'
+    description: 'Number of jobs.'
+    ai_context:
+      instructions: 'Number of jobs.'
+  - name: Jobs Ready
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_MATERIALS_OK" * "v1_PERMIT_OK" * "v1_ACCESS_OK" * "v1_WEATHER_OK")'
+    description: 'Governed Job Ready: a job is ready only when materials are delivered, the permit is signed, access is confirmed and the weather is fit.'
+    ai_context:
+      instructions: 'Governed Job Ready: a job is ready only when materials are delivered, the permit is signed, access is confirmed and the weather is fit.'
+  - name: Jobs Ready If Delivery Slips 1 Day
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_SLIP1_OK" * "v1_PERMIT_OK" * "v1_ACCESS_OK" * "v1_WEATHER_OK")'
+    description: 'Job Ready, if every delivery arrives one day later than booked.'
+    ai_context:
+      instructions: 'Job Ready, if every delivery arrives one day later than booked.'
+  - name: Jobs Ready If Delivery Slips 2 Days
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_SLIP2_OK" * "v1_PERMIT_OK" * "v1_ACCESS_OK" * "v1_WEATHER_OK")'
+    description: 'Job Ready, if every delivery arrives two days later than booked.'
+    ai_context:
+      instructions: 'Job Ready, if every delivery arrives two days later than booked.'
+  - name: On Time Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_ON_TIME_FLAG") / NULLIF(SUM("v1_DONE_FLAG"), 0)'
+  - name: Ready Rate
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_MATERIALS_OK" * "v1_PERMIT_OK" * "v1_ACCESS_OK" * "v1_WEATHER_OK") / NULLIF(SUM("v1_JOB_COUNT"), 0)'
+    description: 'Share of jobs that are ready.'
+    ai_context:
+      instructions: 'Share of jobs that are ready.'
+  - name: Ready Rate If Delivery Slips 1 Day
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: 'SUM("v1_SLIP1_OK" * "v1_PERMIT_OK" * "v1_ACCESS_OK" * "v1_WEATHER_OK") / NULLIF(SUM("v1_JOB_COUNT"), 0)'

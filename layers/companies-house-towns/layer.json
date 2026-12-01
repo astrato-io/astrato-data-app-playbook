@@ -1,0 +1,692 @@
+{
+  "$comment": "Reconstructed from the Astrato MCP read tools (views, fields, joins, names, descriptions, formats and stored questions). The full V3 snapshot and the Ossie export are returned only as MCP resource links, which the exporting client could not read, so formulas are given only where the build script states them (definition) and SQL view bodies are not included. See README.md.",
+  "fileVersion": 3,
+  "name": "Companies by Town (Companies House)",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Companies": {
+      "description": "Companies House Basic Company Data snapshot 1 Oct 2026: 5,000 sampled live companies in each of 12 English towns. One row per company.",
+      "fields": {
+        "County": {
+          "source": "COUNTY",
+          "dataType": "string"
+        },
+        "Country": {
+          "source": "COUNTRY",
+          "dataType": "string"
+        },
+        "Latitude": {
+          "source": "LATITUDE",
+          "dataType": "number"
+        },
+        "Postcode": {
+          "source": "POSTCODE",
+          "dataType": "string"
+        },
+        "SIC Code": {
+          "source": "SIC_CODE",
+          "dataType": "string"
+        },
+        "Age Years": {
+          "source": "AGE_YEARS",
+          "dataType": "number"
+        },
+        "Is Active": {
+          "source": "IS_ACTIVE",
+          "dataType": "number"
+        },
+        "Longitude": {
+          "source": "LONGITUDE",
+          "dataType": "number"
+        },
+        "Post Town": {
+          "source": "POST_TOWN",
+          "dataType": "string"
+        },
+        "Company Name": {
+          "source": "COMPANY_NAME",
+          "dataType": "string"
+        },
+        "Company Number": {
+          "source": "COMPANY_NUMBER",
+          "dataType": "string"
+        },
+        "Company Status": {
+          "source": "COMPANY_STATUS",
+          "dataType": "string"
+        },
+        "SIC Description": {
+          "source": "SIC_DESCRIPTION",
+          "dataType": "string"
+        },
+        "Company Category": {
+          "source": "COMPANY_CATEGORY",
+          "dataType": "string"
+        },
+        "Dissolution Date": {
+          "source": "DISSOLUTION_DATE",
+          "dataType": "date"
+        },
+        "Incorporation Date": {
+          "source": "INCORPORATION_DATE",
+          "dataType": "date"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "COMPANIES",
+        "schema": "YOUR_SCHEMA"
+      }
+    }
+  },
+  "joins": [],
+  "dimensions": {
+    "Age Band": {
+      "description": "Bucketed company age (years since incorporation at the 1 Oct 2026 snapshot) as labelled ordered bands 00-01, 01-03, 03-05, 05-10, 10-20, 20+ yrs (zero-padded so they sort in age order). Lower bound inclusive, upper exclusive. Survivors only.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "Age Bucket (5-year)": {
+      "description": "Equal-width 5-year age buckets from 0 to 40; older companies fall in the outer bucket. Each row reads as the value its bucket starts at.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "Company": {
+      "description": "Registered company name.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "Company Status": {
+      "description": "Status on the register as published.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "Incorporation Rolling 12 Months": {
+      "description": "Time axis on incorporation date: the 12 months to the snapshot (Oct 2025 - Sep 2026), compared with the 12 months before.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "Incorporation Year": {
+      "description": "Time axis on incorporation date, read as of the 1 Oct 2026 snapshot: the latest full incorporation year (2025). YoY measures compare it with 2024.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "Postcode": {
+      "description": "Registered-office postcode; the map groups companies by its centroid.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "Sector": {
+      "description": "Broad sector from the 2-digit SIC 2007 division of the first SIC code (string ranges). 98000/99999 (dormant, residents property) and missing codes are Unclassified.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "SIC Description": {
+      "description": "Description of the first SIC code only.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "Status Group": {
+      "description": "Active, Proposal to strike off, Liquidation, or Administration / other.",
+      "views": [
+        "Companies"
+      ]
+    },
+    "Town": {
+      "description": "Registered-office post town (upper case as Companies House publishes it). 12 towns, 5,000 sampled companies each.",
+      "views": [
+        "Companies"
+      ]
+    }
+  },
+  "measures": {
+    "Active 5+ Years": {
+      "description": "Conditional: companies counted only where Is Active = 1 (status exactly Active) AND Age Years >= 5.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Aged 20+ Share": {
+      "description": "Conditional share: companies with Age Years >= 20 divided by all companies.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Avg Age (Years)": {
+      "description": "Average years since incorporation, survivors only (no dissolved companies in the extract).",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "0.0"
+      }
+    },
+    "Avg Latitude": {
+      "description": "Average postcode-centroid latitude (for map placement).",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "0.0000"
+      }
+    },
+    "Avg Longitude": {
+      "description": "Average postcode-centroid longitude (for map placement).",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "0.0000"
+      }
+    },
+    "Companies": {
+      "description": "Number of companies (distinct company numbers) in the sample.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Established Share": {
+      "description": "Conditional share: companies with status Active AND age >= 5 years, divided by all companies.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Incorporated Last 12 Months": {
+      "description": "Conditional: companies counted only where Age Years < 1, i.e. incorporated in the 12 months to the 1 Oct 2026 snapshot.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Incorporations (Last 12 Months)": {
+      "description": "Sample companies incorporated Oct 2025 - Sep 2026 on the rolling 12-month axis.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Incorporations (Latest Year)": {
+      "description": "Companies in the sample incorporated in the latest full year (2025) on the Incorporation Year axis.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Incorporations (Previous Year)": {
+      "description": "Companies in the sample incorporated in the year before the latest full year (2024).",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Incorporations 12M vs Prior 12M %": {
+      "description": "Not YoY: change in sample incorporations, 12 months to Sep 2026 vs the 12 months before.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "+0%;-0%"
+      }
+    },
+    "Incorporations YoY %": {
+      "description": "Year-on-year change in sample incorporations: 2025 vs 2024 ((current - prior) / prior). Survivors only.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "+0%;-0%"
+      }
+    },
+    "Median Age (Years)": {
+      "description": "Median years since incorporation, survivors only.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "0.0"
+      }
+    },
+    "New Company Share": {
+      "description": "Conditional share: companies with Age Years < 1 divided by all companies.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Young Company Distress Rate": {
+      "description": "Conditional: among companies with Age Years < 3, the share whose status is not exactly Active (Is Active = 0). Not a failure rate: dissolved companies are absent.",
+      "views": [
+        "Companies"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    }
+  },
+  "businessQuestions": {
+    "How are companies spread across age bands?": {
+      "question": "How are companies spread across age bands?",
+      "description": "Companies by bucketed age band, youngest band first.",
+      "categories": [
+        "Companies by Town app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_band",
+          "reference": {
+            "dimension": "Age Band"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Companies"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "d_band"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "How did incorporations change over the last 12 months?": {
+      "question": "How did incorporations change over the last 12 months?",
+      "description": "Not YoY: incorporations in the 12 months to Sep 2026 and the change against the 12 months before, by town.",
+      "categories": [
+        "Companies by Town app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_town",
+          "reference": {
+            "dimension": "Town"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "l12",
+          "reference": {
+            "measure": "Incorporations (Last 12 Months)"
+          }
+        },
+        {
+          "key": "chg",
+          "reference": {
+            "measure": "Incorporations 12M vs Prior 12M %"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "l12"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    },
+    "How old are companies in each town?": {
+      "question": "How old are companies in each town?",
+      "description": "Companies, median and average age, established share and the 2025 vs 2024 incorporation YoY, by town. Survivors only.",
+      "categories": [
+        "Companies by Town app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_town",
+          "reference": {
+            "dimension": "Town"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Companies"
+          }
+        },
+        {
+          "key": "med",
+          "reference": {
+            "measure": "Median Age (Years)"
+          }
+        },
+        {
+          "key": "avg",
+          "reference": {
+            "measure": "Avg Age (Years)"
+          }
+        },
+        {
+          "key": "est",
+          "reference": {
+            "measure": "Established Share"
+          }
+        },
+        {
+          "key": "yoy",
+          "reference": {
+            "measure": "Incorporations YoY %"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "n"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    },
+    "What are the conditional company measures?": {
+      "question": "What are the conditional company measures?",
+      "description": "Active 5+ years, established share, incorporated in the last 12 months (age < 1), new share, aged 20+ share and young-company distress rate, by town.",
+      "categories": [
+        "Companies by Town app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_town",
+          "reference": {
+            "dimension": "Town"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "a5",
+          "reference": {
+            "measure": "Active 5+ Years"
+          }
+        },
+        {
+          "key": "est",
+          "reference": {
+            "measure": "Established Share"
+          }
+        },
+        {
+          "key": "l12",
+          "reference": {
+            "measure": "Incorporated Last 12 Months"
+          }
+        },
+        {
+          "key": "new",
+          "reference": {
+            "measure": "New Company Share"
+          }
+        },
+        {
+          "key": "old",
+          "reference": {
+            "measure": "Aged 20+ Share"
+          }
+        },
+        {
+          "key": "dis",
+          "reference": {
+            "measure": "Young Company Distress Rate"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "a5"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    },
+    "What is the age distribution in 5-year buckets?": {
+      "question": "What is the age distribution in 5-year buckets?",
+      "description": "Companies by equal-width 5-year age bucket (40+ in the last).",
+      "categories": [
+        "Companies by Town app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_bucket",
+          "reference": {
+            "dimension": "Age Bucket (5-year)"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Companies"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "d_bucket"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "What is the status mix?": {
+      "question": "What is the status mix?",
+      "description": "Companies by status group.",
+      "categories": [
+        "Companies by Town app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_status",
+          "reference": {
+            "dimension": "Status Group"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Companies"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "n"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "Which sectors are growing incorporations year on year?": {
+      "question": "Which sectors are growing incorporations year on year?",
+      "description": "Companies and incorporations in 2025 vs 2024 with YoY %, by sector.",
+      "categories": [
+        "Companies by Town app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_sector",
+          "reference": {
+            "dimension": "Sector"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Companies"
+          }
+        },
+        {
+          "key": "cur",
+          "reference": {
+            "measure": "Incorporations (Latest Year)"
+          }
+        },
+        {
+          "key": "prev",
+          "reference": {
+            "measure": "Incorporations (Previous Year)"
+          }
+        },
+        {
+          "key": "yoy",
+          "reference": {
+            "measure": "Incorporations YoY %"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "n"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    }
+  }
+}

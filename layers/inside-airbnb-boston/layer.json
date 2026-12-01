@@ -1,0 +1,916 @@
+{
+  "fileVersion": 3,
+  "name": "Inside Airbnb – Boston",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Listings": {
+      "description": "One row per listing (Inside Airbnb listings file). Many numeric-looking columns are text.",
+      "fields": {
+        "Id": {
+          "source": "ID",
+          "dataType": "float"
+        },
+        "Beds": {
+          "source": "BEDS",
+          "dataType": "string"
+        },
+        "Name": {
+          "source": "NAME",
+          "dataType": "string"
+        },
+        "Notes": {
+          "source": "NOTES",
+          "dataType": "string"
+        },
+        "Price": {
+          "source": "PRICE",
+          "dataType": "string"
+        },
+        "Space": {
+          "source": "SPACE",
+          "dataType": "string"
+        },
+        "State": {
+          "source": "STATE",
+          "dataType": "string"
+        },
+        "Access": {
+          "source": "ACCESS",
+          "dataType": "string"
+        },
+        "Market": {
+          "source": "MARKET",
+          "dataType": "string"
+        },
+        "Street": {
+          "source": "STREET",
+          "dataType": "string"
+        },
+        "Country": {
+          "source": "COUNTRY",
+          "dataType": "string"
+        },
+        "Geocode": {
+          "source": "GEOCODE",
+          "dataType": "string"
+        },
+        "Host Id": {
+          "source": "HOST_ID",
+          "dataType": "string"
+        },
+        "License": {
+          "source": "LICENSE",
+          "dataType": "float"
+        },
+        "Summary": {
+          "source": "SUMMARY",
+          "dataType": "string"
+        },
+        "Transit": {
+          "source": "TRANSIT",
+          "dataType": "string"
+        },
+        "Zipcode": {
+          "source": "ZIPCODE",
+          "dataType": "string"
+        },
+        "Bed Type": {
+          "source": "BED_TYPE",
+          "dataType": "string"
+        },
+        "Bedrooms": {
+          "source": "BEDROOMS",
+          "dataType": "string"
+        },
+        "City xyz": {
+          "source": "CITY",
+          "dataType": "string"
+        },
+        "Host Url": {
+          "source": "HOST_URL",
+          "dataType": "string"
+        },
+        "Latitude": {
+          "source": "LATITUDE",
+          "dataType": "string"
+        },
+        "Bathrooms": {
+          "source": "BATHROOMS",
+          "dataType": "string"
+        },
+        "Host Name": {
+          "source": "HOST_NAME",
+          "dataType": "string"
+        },
+        "Longitude": {
+          "source": "LONGITUDE",
+          "dataType": "string"
+        },
+        "Room Type": {
+          "source": "ROOM_TYPE",
+          "dataType": "string"
+        },
+        "Scrape Id": {
+          "source": "SCRAPE_ID",
+          "dataType": "float"
+        },
+        "Host About": {
+          "source": "HOST_ABOUT",
+          "dataType": "string"
+        },
+        "Host Since": {
+          "source": "HOST_SINCE",
+          "dataType": "string"
+        },
+        "Medium Url": {
+          "source": "MEDIUM_URL",
+          "dataType": "string"
+        },
+        "Description": {
+          "source": "DESCRIPTION",
+          "dataType": "string"
+        },
+        "House Rules": {
+          "source": "HOUSE_RULES",
+          "dataType": "string"
+        },
+        "Interaction": {
+          "source": "INTERACTION",
+          "dataType": "string"
+        },
+        "Listing Url": {
+          "source": "LISTING_URL",
+          "dataType": "string"
+        },
+        "Picture Url": {
+          "source": "PICTURE_URL",
+          "dataType": "string"
+        },
+        "Score Value": {
+          "source": "SCORE_VALUE",
+          "dataType": "int"
+        },
+        "Square Feet": {
+          "source": "SQUARE_FEET",
+          "dataType": "string"
+        },
+        "zipcode_len": {
+          "source": "len(zipcode)",
+          "dataType": "int"
+        },
+        "Accommodates": {
+          "source": "ACCOMMODATES",
+          "dataType": "string"
+        },
+        "Cleaning Fee": {
+          "source": "CLEANING_FEE",
+          "dataType": "string"
+        },
+        "Country Code": {
+          "source": "COUNTRY_CODE",
+          "dataType": "string"
+        },
+        "Extra People": {
+          "source": "EXTRA_PEOPLE",
+          "dataType": "string"
+        },
+        "Join Key One": {
+          "source": "JOIN_KEY_ONE",
+          "dataType": "int"
+        },
+        "Last Scraped": {
+          "source": "LAST_SCRAPED",
+          "dataType": "string"
+        },
+        "Price Number": {
+          "source": "PRICE_NUMBER",
+          "dataType": "float"
+        },
+        "Score Rating": {
+          "source": "SCORE_RATING",
+          "dataType": "int"
+        },
+        "Weekly Price": {
+          "source": "WEEKLY_PRICE",
+          "dataType": "string"
+        },
+        "Host Location": {
+          "source": "HOST_LOCATION",
+          "dataType": "string"
+        },
+        "Monthly Price": {
+          "source": "MONTHLY_PRICE",
+          "dataType": "string"
+        },
+        "Neighbourhood": {
+          "source": "NEIGHBOURHOOD",
+          "dataType": "string"
+        },
+        "Property Type": {
+          "source": "PROPERTY_TYPE",
+          "dataType": "string"
+        },
+        "Score Checkin": {
+          "source": "SCORE_CHECKIN",
+          "dataType": "int"
+        },
+        "Summary Short": {
+          "source": "LTRIM(\"SUMMARY\", '15')",
+          "dataType": "float"
+        },
+        "Thumbnail Url": {
+          "source": "THUMBNAIL_URL",
+          "dataType": "string"
+        },
+        "Maximum Nights": {
+          "source": "MAXIMUM_NIGHTS",
+          "dataType": "string"
+        },
+        "Minimum Nights": {
+          "source": "MINIMUM_NIGHTS",
+          "dataType": "string"
+        },
+        "Score Accuracy": {
+          "source": "SCORE_ACCURACY",
+          "dataType": "int"
+        },
+        "Score Location": {
+          "source": "SCORE_LOCATION",
+          "dataType": "int"
+        },
+        "Smart Location": {
+          "source": "SMART_LOCATION",
+          "dataType": "string"
+        },
+        "Xl Picture Url": {
+          "source": "XL_PICTURE_URL",
+          "dataType": "string"
+        },
+        "Amenities_Array": {
+          "source": "AMENITIES",
+          "dataType": "string"
+        },
+        "Availability 30": {
+          "source": "AVAILABILITY_30",
+          "dataType": "float"
+        },
+        "Availability 60": {
+          "source": "AVAILABILITY_60",
+          "dataType": "string"
+        },
+        "Availability 90": {
+          "source": "AVAILABILITY_90",
+          "dataType": "string"
+        },
+        "Guests Included": {
+          "source": "GUESTS_INCLUDED",
+          "dataType": "string"
+        },
+        "Availability 365": {
+          "source": "AVAILABILITY_365",
+          "dataType": "string"
+        },
+        "Calendar Updated": {
+          "source": "CALENDAR_UPDATED",
+          "dataType": "string"
+        },
+        "Has Availability": {
+          "source": "HAS_AVAILABILITY",
+          "dataType": "float"
+        },
+        "Host Picture Url": {
+          "source": "HOST_PICTURE_URL",
+          "dataType": "string"
+        },
+        "Instant Bookable": {
+          "source": "INSTANT_BOOKABLE",
+          "dataType": "string"
+        },
+        "Security Deposit": {
+          "source": "SECURITY_DEPOSIT",
+          "dataType": "string"
+        },
+        "Host Is Superhost": {
+          "source": "HOST_IS_SUPERHOST",
+          "dataType": "string"
+        },
+        "Is Location Exact": {
+          "source": "IS_LOCATION_EXACT",
+          "dataType": "string"
+        },
+        "Number Of Reviews": {
+          "source": "NUMBER_OF_REVIEWS",
+          "dataType": "string"
+        },
+        "Reviews Per Month": {
+          "source": "REVIEWS_PER_MONTH",
+          "dataType": "float"
+        },
+        "Score Cleanliness": {
+          "source": "SCORE_CLEANLINESS",
+          "dataType": "int"
+        },
+        "Host Neighbourhood": {
+          "source": "HOST_NEIGHBOURHOOD",
+          "dataType": "string"
+        },
+        "Host Response Rate": {
+          "source": "HOST_RESPONSE_RATE",
+          "dataType": "string"
+        },
+        "Host Response Time": {
+          "source": "HOST_RESPONSE_TIME",
+          "dataType": "string"
+        },
+        "Host Thumbnail Url": {
+          "source": "HOST_THUMBNAIL_URL",
+          "dataType": "string"
+        },
+        "Host Verifications": {
+          "source": "HOST_VERIFICATIONS",
+          "dataType": "string"
+        },
+        "Jurisdiction Names": {
+          "source": "JURISDICTION_NAMES",
+          "dataType": "string"
+        },
+        "Accommodates Number": {
+          "source": "ACCOMMODATES_NUMBER",
+          "dataType": "int"
+        },
+        "Cancellation Policy": {
+          "source": "CANCELLATION_POLICY",
+          "dataType": "string"
+        },
+        "Experiences Offered": {
+          "source": "EXPERIENCES_OFFERED",
+          "dataType": "string"
+        },
+        "Host Listings Count": {
+          "source": "HOST_LISTINGS_COUNT",
+          "dataType": "string"
+        },
+        "Pct Availability 30": {
+          "source": "PCT_AVAILABILITY_30",
+          "dataType": "float"
+        },
+        "Pct Availability 60": {
+          "source": "PCT_AVAILABILITY_60",
+          "dataType": "float"
+        },
+        "Pct Availability 90": {
+          "source": "PCT_AVAILABILITY_90",
+          "dataType": "float"
+        },
+        "Score Communication": {
+          "source": "SCORE_COMMUNICATION",
+          "dataType": "int"
+        },
+        "AVAILABILITY_365_INT": {
+          "source": "CAST(AVAILABILITY_365 AS INTEGER)",
+          "dataType": "int"
+        },
+        "Host Acceptance Rate": {
+          "source": "HOST_ACCEPTANCE_RATE",
+          "dataType": "string"
+        },
+        "Host Has Profile Pic": {
+          "source": "HOST_HAS_PROFILE_PIC",
+          "dataType": "string"
+        },
+        "Pct Availability 365": {
+          "source": "PCT_AVAILABILITY_365",
+          "dataType": "float"
+        },
+        "Calendar Last Scraped": {
+          "source": "CALENDAR_LAST_SCRAPED",
+          "dataType": "string"
+        },
+        "Neighborhood Overview": {
+          "source": "NEIGHBORHOOD_OVERVIEW",
+          "dataType": "string"
+        },
+        "Host Identity Verified": {
+          "source": "HOST_IDENTITY_VERIFIED",
+          "dataType": "string"
+        },
+        "Neighbourhood Cleansed": {
+          "source": "NEIGHBOURHOOD_CLEANSED",
+          "dataType": "string"
+        },
+        "Host Total Listings Count": {
+          "source": "HOST_TOTAL_LISTINGS_COUNT",
+          "dataType": "string"
+        },
+        "Neighbourhood Group Cleansed": {
+          "source": "NEIGHBOURHOOD_GROUP_CLEANSED",
+          "dataType": "string"
+        },
+        "Require Guest Profile Picture": {
+          "source": "REQUIRE_GUEST_PROFILE_PICTURE",
+          "dataType": "string"
+        },
+        "Calculated Host Listings Count": {
+          "source": "CALCULATED_HOST_LISTINGS_COUNT",
+          "dataType": "float"
+        },
+        "Require Guest Phone Verification": {
+          "source": "REQUIRE_GUEST_PHONE_VERIFICATION",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "LISTINGS",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Calendar": {
+      "description": "One row per listing and night (Inside Airbnb calendar file).",
+      "fields": {
+        "Date": {
+          "source": "DATE",
+          "dataType": "date"
+        },
+        "Price": {
+          "source": "PRICE",
+          "dataType": "float"
+        },
+        "Days Ago": {
+          "source": "DAYS_AGO",
+          "dataType": "int"
+        },
+        "Price 30": {
+          "source": "PRICE_30",
+          "dataType": "float"
+        },
+        "Available": {
+          "source": "AVAILABLE",
+          "dataType": "float"
+        },
+        "Listing Id": {
+          "source": "LISTING_ID",
+          "dataType": "float"
+        },
+        "Listing Price": {
+          "source": "\"PRICE\"",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "CALENDAR",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Reviews": {
+      "description": "One row per guest review (Inside Airbnb reviews file).",
+      "fields": {
+        "Id": {
+          "source": "ID",
+          "dataType": "float"
+        },
+        "Date": {
+          "source": "DATE",
+          "dataType": "date"
+        },
+        "Comments": {
+          "source": "COMMENTS",
+          "dataType": "string"
+        },
+        "Listing Id": {
+          "source": "LISTING_ID",
+          "dataType": "float"
+        },
+        "Reviewer Id": {
+          "source": "REVIEWER_ID",
+          "dataType": "float"
+        },
+        "Reviewer Name": {
+          "source": "REVIEWER_NAME",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "REVIEWS",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Scores By Category": {
+      "description": "The listing review scores unpivoted: one row per listing and score category.",
+      "fields": {
+        "Score": {
+          "source": "SCORE",
+          "dataType": "int"
+        },
+        "Category": {
+          "source": "CATEGORY",
+          "dataType": "string"
+        },
+        "Listing ID": {
+          "source": "LISTING_ID",
+          "dataType": "float"
+        },
+        "Neighbourhood": {
+          "source": "NEIGHBOURHOOD",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "SCORES_BY_CATEGORY",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Vw Amenities": {
+      "description": "Amenities split out: one row per listing and amenity (a database view over Listings).",
+      "fields": {
+        "ID": {
+          "source": "ID",
+          "dataType": "float"
+        },
+        "Amenities": {
+          "source": "AMENITIES",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "VW_AMENITIES",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Reviews Wordcloud": {
+      "description": "Cleaned words from review comments with their frequency.",
+      "fields": {
+        "Keyword": {
+          "source": "CLEANED_WORD",
+          "dataType": "string"
+        },
+        "Commentid": {
+          "source": "COMMENTID",
+          "dataType": "float"
+        },
+        "Frequency": {
+          "source": "FREQUENCY",
+          "dataType": "int"
+        },
+        "Listing ID": {
+          "source": "LISTING_ID",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "REVIEWS_WORDCLOUD",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    },
+    "Bnb Zips": {
+      "description": "Zip code boundaries (a separate geography schema in the original).",
+      "fields": {
+        "ID": {
+          "source": "ID",
+          "dataType": "int"
+        },
+        "Name": {
+          "source": "NAME",
+          "dataType": "string"
+        },
+        "Zipcode": {
+          "source": "ZIPCODE",
+          "dataType": "string"
+        },
+        "Geography": {
+          "source": "GEOGRAPHY",
+          "dataType": "geography"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "BNB_ZIPS",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      }
+    }
+  },
+  "joins": [
+    {
+      "views": [
+        "Calendar",
+        "Listings"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Calendar",
+                "field": "Listing Id"
+              }
+            },
+            {
+              "reference": {
+                "view": "Listings",
+                "field": "Id"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Reviews",
+        "Listings"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Reviews",
+                "field": "Listing Id"
+              }
+            },
+            {
+              "reference": {
+                "view": "Listings",
+                "field": "Id"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Scores By Category",
+        "Listings"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Scores By Category",
+                "field": "Listing ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Listings",
+                "field": "Id"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Vw Amenities",
+        "Listings"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Vw Amenities",
+                "field": "ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Listings",
+                "field": "Id"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Reviews Wordcloud",
+        "Listings"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Reviews Wordcloud",
+                "field": "Listing ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Listings",
+                "field": "Id"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    },
+    {
+      "views": [
+        "Listings",
+        "Bnb Zips"
+      ],
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Listings",
+                "field": "Zipcode"
+              }
+            },
+            {
+              "reference": {
+                "view": "Bnb Zips",
+                "field": "Zipcode"
+              }
+            }
+          ]
+        }
+      ],
+      "cardinality": "many-to-one"
+    }
+  ],
+  "dimensions": {
+    "Price Group": {
+      "kind": "bucket",
+      "format": {
+        "pattern": "$#,##0.0"
+      },
+      "bucketing": {
+        "buckets": 8,
+        "bucketNo": false,
+        "maxValue": 500,
+        "minValue": 10,
+        "outerBuckets": true
+      },
+      "reference": {
+        "view": "Listings",
+        "field": "Price Number"
+      },
+      "resultType": "float",
+      "description": "Nightly price in eight bands from $10 to $500, with outer bands either side."
+    },
+    "Accomodates / Beds": {
+      "kind": "drillthrough",
+      "levels": [
+        {
+          "reference": {
+            "view": "Listings",
+            "field": "Accommodates Number"
+          }
+        },
+        {
+          "reference": {
+            "view": "Listings",
+            "field": "Beds"
+          }
+        },
+        {
+          "reference": {
+            "view": "Listings",
+            "field": "Bedrooms"
+          }
+        }
+      ],
+      "description": "Drill path: guests the listing sleeps, then beds, then bedrooms. The name keeps the original spelling, which the app refers to."
+    }
+  },
+  "measures": {
+    "# Listings": {
+      "description": "Listings with at least one review: a distinct count of Listing Id in Reviews.",
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "distinct": true,
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Reviews",
+              "field": "Listing Id"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0;-#,##0;"
+      }
+    },
+    "Avg Price": {
+      "description": "Average nightly price from the calendar.",
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "fanout": "allow",
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Calendar",
+              "field": "Price"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0.0"
+      }
+    }
+  },
+  "udfs": {},
+  "businessQuestions": {},
+  "dataActions": {},
+  "layout": {}
+}

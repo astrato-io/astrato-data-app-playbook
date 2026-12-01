@@ -1,0 +1,1796 @@
+{
+  "$comment": "Reconstructed from the Astrato MCP read tools (views, fields, source columns, types, measure names, descriptions and formats) and the measure definitions in the script that created them. The full V3 snapshot is returned only as an MCP resource link, which the exporting client could not read. The layer has no joins, no dimensions (the app groups by view fields) and no stored business questions. See README.md.",
+  "fileVersion": 3,
+  "name": "Dispatch Board",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Driver History": {
+      "description": "One row per driver per day for the 14 days before the board day: jobs, on-time rate and overtime hours, for the driver sparklines.",
+      "fields": {
+        "Day": {
+          "source": "DAY",
+          "dataType": "string"
+        },
+        "Jobs": {
+          "source": "JOBS",
+          "dataType": "int"
+        },
+        "Day Label": {
+          "source": "DAY_LABEL",
+          "dataType": "string"
+        },
+        "Driver ID": {
+          "source": "DRIVER_ID",
+          "dataType": "string"
+        },
+        "Driver Name": {
+          "source": "DRIVER_NAME",
+          "dataType": "string"
+        },
+        "On Time Pct": {
+          "source": "ON_TIME_PCT",
+          "dataType": "float"
+        },
+        "Overtime Hours": {
+          "source": "OVERTIME_HOURS",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "DRIVER_HISTORY_FLAT",
+        "schema": "YOUR_SCHEMA"
+      }
+    },
+    "Grid": {
+      "description": "One row per job and candidate driver in each scenario: what the whole day looks like if that one job moves from its baseline driver to the candidate (ETA, lateness, plan totals and the change against the baseline).",
+      "fields": {
+        "Skill": {
+          "source": "SKILL",
+          "dataType": "string"
+        },
+        "Job ID": {
+          "source": "JOB_ID",
+          "dataType": "string"
+        },
+        "Is Best": {
+          "source": "IS_BEST",
+          "dataType": "int"
+        },
+        "To Name": {
+          "source": "TO_NAME",
+          "dataType": "string"
+        },
+        "Cand Key": {
+          "source": "CAND_KEY",
+          "dataType": "string"
+        },
+        "From Name": {
+          "source": "FROM_NAME",
+          "dataType": "string"
+        },
+        "Job Label": {
+          "source": "JOB_LABEL",
+          "dataType": "string"
+        },
+        "Plan Jobs": {
+          "source": "PLAN_JOBS",
+          "dataType": "int"
+        },
+        "To Driver": {
+          "source": "TO_DRIVER",
+          "dataType": "string"
+        },
+        "From Driver": {
+          "source": "FROM_DRIVER",
+          "dataType": "string"
+        },
+        "Job Is Late": {
+          "source": "JOB_IS_LATE",
+          "dataType": "int"
+        },
+        "Rank In Job": {
+          "source": "RANK_IN_JOB",
+          "dataType": "int"
+        },
+        "Scenario ID": {
+          "source": "SCENARIO_ID",
+          "dataType": "string"
+        },
+        "Eta After Min": {
+          "source": "ETA_AFTER_MIN",
+          "dataType": "float"
+        },
+        "Eta Before Min": {
+          "source": "ETA_BEFORE_MIN",
+          "dataType": "float"
+        },
+        "Late After Min": {
+          "source": "LATE_AFTER_MIN",
+          "dataType": "float"
+        },
+        "Plan Late Jobs": {
+          "source": "PLAN_LATE_JOBS",
+          "dataType": "int"
+        },
+        "Delta Drive Min": {
+          "source": "DELTA_DRIVE_MIN",
+          "dataType": "float"
+        },
+        "Delta Late Jobs": {
+          "source": "DELTA_LATE_JOBS",
+          "dataType": "int"
+        },
+        "Eta After Label": {
+          "source": "ETA_AFTER_LABEL",
+          "dataType": "string"
+        },
+        "Late Before Min": {
+          "source": "LATE_BEFORE_MIN",
+          "dataType": "float"
+        },
+        "Source Route Key": {
+          "source": "SOURCE_ROUTE_KEY",
+          "dataType": "string"
+        },
+        "Target Route Key": {
+          "source": "TARGET_ROUTE_KEY",
+          "dataType": "string"
+        },
+        "Plan On Time Jobs": {
+          "source": "PLAN_ON_TIME_JOBS",
+          "dataType": "int"
+        },
+        "Plan Overtime Min": {
+          "source": "PLAN_OVERTIME_MIN",
+          "dataType": "float"
+        },
+        "Delta On Time Jobs": {
+          "source": "DELTA_ON_TIME_JOBS",
+          "dataType": "int"
+        },
+        "Delta Overtime Min": {
+          "source": "DELTA_OVERTIME_MIN",
+          "dataType": "float"
+        },
+        "Plan Overtime Cost": {
+          "source": "PLAN_OVERTIME_COST",
+          "dataType": "float"
+        },
+        "Delta Overtime Cost": {
+          "source": "DELTA_OVERTIME_COST",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "GRID_FLAT",
+        "schema": "YOUR_SCHEMA"
+      }
+    },
+    "History": {
+      "description": "One row per day for the 14 days before the board day: fleet jobs, late jobs, on-time rate and overtime, for the KPI sparklines.",
+      "fields": {
+        "Day": {
+          "source": "DAY",
+          "dataType": "string"
+        },
+        "Jobs": {
+          "source": "JOBS",
+          "dataType": "int"
+        },
+        "Day Label": {
+          "source": "DAY_LABEL",
+          "dataType": "string"
+        },
+        "Late Jobs": {
+          "source": "LATE_JOBS",
+          "dataType": "int"
+        },
+        "On Time Pct": {
+          "source": "ON_TIME_PCT",
+          "dataType": "float"
+        },
+        "Overtime Cost": {
+          "source": "OVERTIME_COST",
+          "dataType": "float"
+        },
+        "Overtime Hours": {
+          "source": "OVERTIME_HOURS",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "HISTORY_FLAT",
+        "schema": "YOUR_SCHEMA"
+      }
+    },
+    "Routes": {
+      "description": "One row per driver route version: a driver's whole day in a scenario if they hand over up to three jobs (Rem Job), take on one (Add Job), or swap one for one. Plan totals are additive across drivers, so any plan is the sum over its twelve route keys.",
+      "fields": {
+        "Home": {
+          "source": "HOME",
+          "dataType": "string"
+        },
+        "Jobs": {
+          "source": "JOBS",
+          "dataType": "int"
+        },
+        "Skills": {
+          "source": "SKILLS",
+          "dataType": "string"
+        },
+        "Status": {
+          "source": "STATUS",
+          "dataType": "string"
+        },
+        "Add Job": {
+          "source": "ADD_JOB",
+          "dataType": "string"
+        },
+        "Is Base": {
+          "source": "IS_BASE",
+          "dataType": "int"
+        },
+        "Rem Job": {
+          "source": "REM_JOB",
+          "dataType": "string"
+        },
+        "Van Lat": {
+          "source": "VAN_LAT",
+          "dataType": "float"
+        },
+        "Van Lon": {
+          "source": "VAN_LON",
+          "dataType": "float"
+        },
+        "Scenario": {
+          "source": "SCENARIO",
+          "dataType": "string"
+        },
+        "Drive Min": {
+          "source": "DRIVE_MIN",
+          "dataType": "float"
+        },
+        "Driver ID": {
+          "source": "DRIVER_ID",
+          "dataType": "string"
+        },
+        "Late Jobs": {
+          "source": "LATE_JOBS",
+          "dataType": "int"
+        },
+        "Route Key": {
+          "source": "ROUTE_KEY",
+          "dataType": "string"
+        },
+        "Van State": {
+          "source": "VAN_STATE",
+          "dataType": "string"
+        },
+        "Finish Min": {
+          "source": "FINISH_MIN",
+          "dataType": "float"
+        },
+        "Load Units": {
+          "source": "LOAD_UNITS",
+          "dataType": "int"
+        },
+        "Driver Name": {
+          "source": "DRIVER_NAME",
+          "dataType": "string"
+        },
+        "Scenario ID": {
+          "source": "SCENARIO_ID",
+          "dataType": "string"
+        },
+        "At Risk Jobs": {
+          "source": "AT_RISK_JOBS",
+          "dataType": "int"
+        },
+        "Finish Label": {
+          "source": "FINISH_LABEL",
+          "dataType": "string"
+        },
+        "On Time Jobs": {
+          "source": "ON_TIME_JOBS",
+          "dataType": "int"
+        },
+        "Overtime Min": {
+          "source": "OVERTIME_MIN",
+          "dataType": "float"
+        },
+        "Overtime Cost": {
+          "source": "OVERTIME_COST",
+          "dataType": "float"
+        },
+        "Van Now Label": {
+          "source": "VAN_NOW_LABEL",
+          "dataType": "string"
+        },
+        "Capacity Units": {
+          "source": "CAPACITY_UNITS",
+          "dataType": "int"
+        },
+        "Late Min Total": {
+          "source": "LATE_MIN_TOTAL",
+          "dataType": "float"
+        },
+        "Yday Late Jobs": {
+          "source": "YDAY_LATE_JOBS",
+          "dataType": "int"
+        },
+        "Yday On Time Pct": {
+          "source": "YDAY_ON_TIME_PCT",
+          "dataType": "float"
+        },
+        "Yday Overtime Cost": {
+          "source": "YDAY_OVERTIME_COST",
+          "dataType": "float"
+        },
+        "Yday Overtime Hours": {
+          "source": "YDAY_OVERTIME_HOURS",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "ROUTES_FLAT",
+        "schema": "YOUR_SCHEMA"
+      }
+    },
+    "Stops": {
+      "description": "One row per stop of every route version (ETA, lateness, time window, status, coordinates and the previous stop for route lines), plus landmark towns and the depot for the map.",
+      "fields": {
+        "Lat": {
+          "source": "LAT",
+          "dataType": "float"
+        },
+        "Lon": {
+          "source": "LON",
+          "dataType": "float"
+        },
+        "Seq": {
+          "source": "SEQ",
+          "dataType": "int"
+        },
+        "Town": {
+          "source": "TOWN",
+          "dataType": "string"
+        },
+        "Skill": {
+          "source": "SKILL",
+          "dataType": "string"
+        },
+        "Job ID": {
+          "source": "JOB_ID",
+          "dataType": "string"
+        },
+        "Status": {
+          "source": "STATUS",
+          "dataType": "string"
+        },
+        "Eta Min": {
+          "source": "ETA_MIN",
+          "dataType": "float"
+        },
+        "Customer": {
+          "source": "CUSTOMER",
+          "dataType": "string"
+        },
+        "Eta Slot": {
+          "source": "ETA_SLOT",
+          "dataType": "string"
+        },
+        "Is Moved": {
+          "source": "IS_MOVED",
+          "dataType": "int"
+        },
+        "Late Min": {
+          "source": "LATE_MIN",
+          "dataType": "float"
+        },
+        "Prev Lat": {
+          "source": "PREV_LAT",
+          "dataType": "float"
+        },
+        "Prev Lon": {
+          "source": "PREV_LON",
+          "dataType": "float"
+        },
+        "Driver ID": {
+          "source": "DRIVER_ID",
+          "dataType": "string"
+        },
+        "Eta Label": {
+          "source": "ETA_LABEL",
+          "dataType": "string"
+        },
+        "Job Label": {
+          "source": "JOB_LABEL",
+          "dataType": "string"
+        },
+        "Route Key": {
+          "source": "ROUTE_KEY",
+          "dataType": "string"
+        },
+        "Load Units": {
+          "source": "LOAD_UNITS",
+          "dataType": "int"
+        },
+        "Driver Name": {
+          "source": "DRIVER_NAME",
+          "dataType": "string"
+        },
+        "Scenario ID": {
+          "source": "SCENARIO_ID",
+          "dataType": "string"
+        },
+        "Service Min": {
+          "source": "SERVICE_MIN",
+          "dataType": "int"
+        },
+        "Win End Min": {
+          "source": "WIN_END_MIN",
+          "dataType": "int"
+        },
+        "Status Level": {
+          "source": "STATUS_LEVEL",
+          "dataType": "int"
+        },
+        "Window Label": {
+          "source": "WINDOW_LABEL",
+          "dataType": "string"
+        },
+        "Origin Driver": {
+          "source": "ORIGIN_DRIVER",
+          "dataType": "string"
+        },
+        "Win Start Min": {
+          "source": "WIN_START_MIN",
+          "dataType": "int"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "STOPS_FLAT",
+        "schema": "YOUR_SCHEMA"
+      }
+    }
+  },
+  "joins": [],
+  "dimensions": {},
+  "measures": {
+    "Cand Delta Drive Min": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "+0;-0;0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Delta Drive Min"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+0;-0;0"
+        }
+      }
+    },
+    "Cand Delta Late Jobs": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "+0;-0;0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Delta Late Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+0;-0;0"
+        }
+      }
+    },
+    "Cand Delta On-Time Jobs": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "+0;-0;0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Delta On Time Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+0;-0;0"
+        }
+      }
+    },
+    "Cand Delta Overtime Cost": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "+£#,##0;-£#,##0;£0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Delta Overtime Cost"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+£#,##0;-£#,##0;£0"
+        }
+      }
+    },
+    "Cand Delta Overtime Hours": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "+0.0;-0.0;0.0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Delta Overtime Min"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "expression": "a/60",
+        "format": {
+          "mode": "custom",
+          "pattern": "+0.0;-0.0;0.0"
+        }
+      }
+    },
+    "Cand Job ETA Minute": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Eta After Min"
+            },
+            "aggregation": "MAX"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Cand Job Late After Min": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Late After Min"
+            },
+            "aggregation": "MAX"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Cand Job Late Before Min": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Late Before Min"
+            },
+            "aggregation": "MAX"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Cand Late Jobs": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Plan Late Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Cand On-Time %": {
+      "description": "Whole-day on-time rate if this one job is moved to this driver.",
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      },
+      "definition": {
+        "description": "Whole-day on-time rate if this one job is moved to this driver.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Plan On Time Jobs"
+            },
+            "aggregation": "SUM"
+          },
+          {
+            "id": "b",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Plan Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "expression": "a/b",
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0%"
+        }
+      }
+    },
+    "Cand Overtime Cost": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "£#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Plan Overtime Cost"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "£#,##0"
+        }
+      }
+    },
+    "Cand Overtime Hours": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "0.0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Plan Overtime Min"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "expression": "a/60",
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0"
+        }
+      }
+    },
+    "Cand Rank": {
+      "views": [
+        "Grid"
+      ],
+      "format": {
+        "pattern": "0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Grid",
+              "field": "Rank In Job"
+            },
+            "aggregation": "MIN"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0"
+        }
+      }
+    },
+    "DH On-Time %": {
+      "views": [
+        "Driver History"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Driver History",
+              "field": "On Time Pct"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "expression": "a/100",
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0%"
+        }
+      }
+    },
+    "DH Overtime Hours": {
+      "views": [
+        "Driver History"
+      ],
+      "format": {
+        "pattern": "0.00"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Driver History",
+              "field": "Overtime Hours"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.00"
+        }
+      }
+    },
+    "Driver Load %": {
+      "description": "Van load units over capacity.",
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "0%"
+      },
+      "definition": {
+        "description": "Van load units over capacity.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Load Units"
+            },
+            "aggregation": "SUM"
+          },
+          {
+            "id": "b",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Capacity Units"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "expression": "a/b",
+        "format": {
+          "mode": "custom",
+          "pattern": "0%"
+        }
+      }
+    },
+    "Hist Late Jobs": {
+      "views": [
+        "History"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "History",
+              "field": "Late Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Hist On-Time %": {
+      "views": [
+        "History"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "History",
+              "field": "On Time Pct"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "expression": "a/100",
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0%"
+        }
+      }
+    },
+    "Hist Overtime Cost": {
+      "views": [
+        "History"
+      ],
+      "format": {
+        "pattern": "£#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "History",
+              "field": "Overtime Cost"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "£#,##0"
+        }
+      }
+    },
+    "Hist Overtime Hours": {
+      "views": [
+        "History"
+      ],
+      "format": {
+        "pattern": "0.0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "History",
+              "field": "Overtime Hours"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0"
+        }
+      }
+    },
+    "Late Jobs vs Yesterday": {
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "+0;-0;0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Late Jobs"
+            },
+            "aggregation": "SUM"
+          },
+          {
+            "id": "c",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Yday Late Jobs"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "expression": "a-c",
+        "format": {
+          "mode": "custom",
+          "pattern": "+0;-0;0"
+        }
+      }
+    },
+    "Map Lat": {
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "0.0000"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Lat"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0000"
+        }
+      }
+    },
+    "Map Lon": {
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "0.0000"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Lon"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0000"
+        }
+      }
+    },
+    "Map Status": {
+      "description": "0 on time, 1 at risk, 2 late, 3 town, 4 depot.",
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "0"
+      },
+      "definition": {
+        "description": "0 on time, 1 at risk, 2 late, 3 town, 4 depot.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Status Level"
+            },
+            "aggregation": "MAX"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0"
+        }
+      }
+    },
+    "Moved Stops": {
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Is Moved"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "On-Time vs Yesterday": {
+      "description": "On-time rate minus yesterday, in percentage points.",
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "+0.0;-0.0;0.0"
+      },
+      "definition": {
+        "description": "On-time rate minus yesterday, in percentage points.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "On Time Jobs"
+            },
+            "aggregation": "SUM"
+          },
+          {
+            "id": "b",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Jobs"
+            },
+            "aggregation": "SUM"
+          },
+          {
+            "id": "c",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Yday On Time Pct"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "expression": "(a/b)*100-c",
+        "format": {
+          "mode": "custom",
+          "pattern": "+0.0;-0.0;0.0"
+        }
+      }
+    },
+    "Overtime Cost vs Yesterday": {
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "+£#,##0;-£#,##0;£0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Overtime Cost"
+            },
+            "aggregation": "SUM"
+          },
+          {
+            "id": "c",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Yday Overtime Cost"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "expression": "a-c",
+        "format": {
+          "mode": "custom",
+          "pattern": "+£#,##0;-£#,##0;£0"
+        }
+      }
+    },
+    "Overtime Hours vs Yesterday": {
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "+0.0;-0.0;0.0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Overtime Min"
+            },
+            "aggregation": "SUM"
+          },
+          {
+            "id": "c",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Yday Overtime Hours"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "expression": "a/60-c",
+        "format": {
+          "mode": "custom",
+          "pattern": "+0.0;-0.0;0.0"
+        }
+      }
+    },
+    "Plan At-Risk Jobs": {
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "At Risk Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Plan Drive Hours": {
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "0.0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Drive Min"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "expression": "a/60",
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0"
+        }
+      }
+    },
+    "Plan Jobs": {
+      "description": "Jobs in the plan (sum over the selected route versions).",
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Jobs in the plan (sum over the selected route versions).",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Plan Late Jobs": {
+      "description": "Jobs whose ETA is after the end of their time window.",
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Jobs whose ETA is after the end of their time window.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Late Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Plan Late Minutes": {
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Late Min Total"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Plan On-Time %": {
+      "description": "Share of jobs reached inside their time window.",
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      },
+      "definition": {
+        "description": "Share of jobs reached inside their time window.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "On Time Jobs"
+            },
+            "aggregation": "SUM"
+          },
+          {
+            "id": "b",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "expression": "a/b",
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0%"
+        }
+      }
+    },
+    "Plan On-Time Jobs": {
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "On Time Jobs"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Plan Overtime Cost": {
+      "description": "Overtime hours at 1.5x basic.",
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "£#,##0"
+      },
+      "definition": {
+        "description": "Overtime hours at 1.5x basic.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Overtime Cost"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "£#,##0"
+        }
+      }
+    },
+    "Plan Overtime Hours": {
+      "description": "Driver hours worked after the 16:30 shift end.",
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "0.0"
+      },
+      "definition": {
+        "description": "Driver hours worked after the 16:30 shift end.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Overtime Min"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "expression": "a/60",
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0"
+        }
+      }
+    },
+    "Prev Lat": {
+      "description": "Latitude of the previous stop on the route (the depot for the first stop).",
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "0.0000"
+      },
+      "definition": {
+        "description": "Latitude of the previous stop on the route (the depot for the first stop).",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Prev Lat"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0000"
+        }
+      }
+    },
+    "Prev Lon": {
+      "description": "Longitude of the previous stop on the route.",
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "0.0000"
+      },
+      "definition": {
+        "description": "Longitude of the previous stop on the route.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Prev Lon"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0000"
+        }
+      }
+    },
+    "Stop Count": {
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Job ID"
+            },
+            "aggregation": "COUNT"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Stop ETA Minute": {
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Eta Min"
+            },
+            "aggregation": "MAX"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Stop Late Minutes": {
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Late Min"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Stop Sequence": {
+      "description": "Position of the stop in its driver's route.",
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "0"
+      },
+      "definition": {
+        "description": "Position of the stop in its driver's route.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Seq"
+            },
+            "aggregation": "MAX"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0"
+        }
+      }
+    },
+    "Stop Service Minutes": {
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Service Min"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Stop Window End Minute": {
+      "views": [
+        "Stops"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stops",
+              "field": "Win End Min"
+            },
+            "aggregation": "MAX"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        }
+      }
+    },
+    "Van Lat": {
+      "description": "Van latitude at the live moment (11:30), from the route version.",
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "0.0000"
+      },
+      "definition": {
+        "description": "Van latitude at the live moment (11:30), from the route version.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Van Lat"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0000"
+        }
+      }
+    },
+    "Van Lon": {
+      "description": "Van longitude at the live moment (11:30).",
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "0.0000"
+      },
+      "definition": {
+        "description": "Van longitude at the live moment (11:30).",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Van Lon"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0000"
+        }
+      }
+    },
+    "Yesterday On-Time %": {
+      "views": [
+        "Routes"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      },
+      "definition": {
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Routes",
+              "field": "Yday On Time Pct"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "expression": "a/100",
+        "format": {
+          "mode": "custom",
+          "pattern": "0.0%"
+        }
+      }
+    }
+  },
+  "businessQuestions": {}
+}

@@ -1,0 +1,58 @@
+slug: snowflake-community-map
+title: Snowflake Data Superheroes & Community Map
+company: None (public Snowflake community listings; no data or names in this repository)
+layer: snowflake-community-map
+summary: >-
+  A community manager, or anyone going to a meetup, asks where the Snowflake Data Superheroes and
+  the Snowflake User Groups are, and which experts are near a given group. A full-screen map with a
+  toggle between the heroes and the 73 user groups, region chips, a search, "Near me", a card for
+  whatever is clicked (a group's card lists the heroes within 500 km and its chapter page with a
+  QR code on hover), and a story mode that plays the data as a slideshow. Everything is read once
+  at boot; filters, search and distances run in the browser.
+industry: technology
+function: marketing
+persona: Developer community manager
+archetype: explorer
+look: >-
+  light by default with a sun / moon switch to a midnight-blue night theme; falling snow; desaturated
+  OpenStreetMap tiles (tinted blue at night by a CSS filter); a glass header bar with Play story and a
+  Data Superheroes / User Groups toggle (Snowflake blue #29b5e8 for heroes, orange #ff9f36 for
+  groups); pulsing hero dots and spinning snowflake pins; a foldable side panel with three counting
+  figures, chips, search and a list; Hanken Grotesk. The published demo carries the Snowflake Data
+  Superheroes logo and polar-bear art on fourteen cities; neither is in this repository
+tabs:
+  - Data Superheroes — where are the experts? Count, regions, share within 100 km of a group; region chips; search by name, company or city; a list sorted by distance; a hero's card with job title, company, city, LinkedIn and the nearest user group
+  - User Groups — where can I meet people? 73 groups, countries, heroes within 100 km; area chips; search; a group's card with the heroes within 500 km and its chapter page
+  - Story mode — a 12–13 slide slideshow built from what was read: the total, each region in turn, the busiest city, the groups, cities with heroes but no group nearby, and how many heroes have a group within 100 km; play / pause, previous / next, loop, arrow keys
+patterns: []
+charts: [map]
+interactions: [toggle, chips, search, near-me, fly-to, story-player, dark-mode]
+workflows: []
+writeback: false
+exports: []
+objects: 0  # no mounted Astrato objects: two raw-dimension reads at boot, drawn as Leaflet markers
+start_here:
+  - project/src/config.ts — the layer field names for heroes and groups, regions, distance thresholds, the bear cities
+  - project/src/data.ts — the two reads, the stable jitter that fans out heroes in one city, distances and nearest group
+  - project/src/map.ts — Leaflet divIcon markers animated with CSS, flyTo that lands clear of the panel, QR codes for chapter pages
+  - project/src/story.ts — slides built from the data that was read
+  - project/sql/semantic-view.sql — the Snowflake semantic view the original layer was imported from
+capabilities:
+  - map — project/src/map.ts:64
+  - story-mode — project/src/story.ts:43
+stealable:
+  - "A story mode built from the data it was given, not written by hand: each slide's numbers and places come from what was read, so the story stays true when the data changes — project/src/story.ts:43"
+  - "flyTo that shifts the target so the point lands in the open part of the map, clear of the side panel or the story card, and jumps without animation under reduced motion — project/src/map.ts:236"
+  - "Stable jitter: a hash of the id nudges each dot a few km so people in one city fan out, while distances use the true position — project/src/data.ts:42"
+  - "Field lookup that ignores case, spaces and underscores, so the app runs on a layer imported from a Snowflake semantic view (HERO_ID) or built by hand (Hero Id) — project/src/fields.ts:73"
+  - "Markers as Leaflet divIcons with the animation on an inner element, because Leaflet owns the marker's own transform; past 400 heroes the pulse is switched off — project/src/map.ts:152"
+  - "A Snowflake semantic view as the source of a layer: TRY_TO_DOUBLE over text coordinates and two unrelated tables in one view — project/sql/semantic-view.sql:1"
+caveats:
+  - "No data is in this repository. Both lists are public Snowflake community listings that the reader must load themselves; the Data Superheroes list holds people's names, employers, job titles and LinkedIn links, so keep the published app to an audience allowed to see it. The screenshots of the heroes list and the group card here use made-up 'Sample Hero' rows from the dev-only ?preview mode."
+  - "The user-group loader script is not in this repository: create USER_GROUPS from schema/ddl.sql and fill it from the public chapter pages, geocoded to city centres. src/preview-data.json holds the 73 groups (city names and coordinates only) for the dev-only preview."
+  - "The published demo shows the Snowflake Data Superheroes logo, a mascot and polar-bear art on fourteen cities. That art is not licensed for redistribution, so this copy shows a text title and no mascot, and keeps only the bears whose image is in src/assets/bears (none): with the folder empty the map, list badges, group cards and story slides show no bears, and the story is shorter than the published one (src/config.ts:73)."
+  - "Filters, search and distances run in the browser over what was read once at boot (up to 10,000 rows). Past a few thousand markers a canvas layer would be better."
+  - "Country-level groups sit on the capital; one group with no city on its page is placed by hand."
+  - "Chapter links and QR codes point at the public user-group site (src/chapters.ts)."
+  - Runs on @astrato-io/app-runtime 0.8 with Vite and npm Leaflet; qrcode.js is vendored (MIT).
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

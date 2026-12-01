@@ -1,0 +1,63 @@
+slug: land-registry-price-map
+title: HM Land Registry market price map
+company: None (public HM Land Registry Price Paid Data, Greater London 2023–2025)
+layer: london-price-paid
+summary: >-
+  A residential property analyst or an estate agent's research lead asks where London sale prices
+  sit and how they moved: by borough, by street and by price band, with obviously wrong prices kept
+  out of the statistics. One long scrolling page with numbered sections: six headline KPIs and the
+  filter card, a map of borough and postcode circles, a borough league table, street search with
+  every sale on a street, price bands and buckets, and a monthly median trend beside the layer's
+  conditional measures. 311k registered sales, public open data.
+industry: real-estate
+function: strategy
+persona: Residential property analyst, London
+archetype: explorer
+look: >-
+  light; a white header with "Price Paid Explorer" and an "Unofficial data preview, not endorsed by
+  HM Land Registry" disclaimer (the published demo also shows the HM Land Registry logo, which is
+  not in this repository); a sticky numbered section nav (01 Overview … 06 Trends & measures);
+  Plus Jakarta Sans, deep teal (#00625e) chips and section badges, a yellow-to-purple eight-step
+  price ramp on the map; white rounded cards on a pale grey page; a glass panel over a full-width
+  Leaflet map on OpenStreetMap tiles; a ⋯ menu on every card
+tabs:
+  - 01 Overview — what does a London home sell for, and is that up or down? Median price, sales, median change 2025 v 2024, flagged outliers, sales volume change, median change 2024 v 2023, then the filter card (property type, year and price-band chips, a borough select, an "Include flagged outliers" switch, Reset)
+  - 02 Map — where are prices highest? Borough circles at city scale, postcode circles (those in view, up to 6,500) from zoom 12 or on request; colour = median price, size = sales; click a borough to filter the page, a postcode for its streets
+  - 03 Boroughs — which boroughs are most expensive, and which are rising? All 33 ranked by median with the latest change in median price and in sales, each labelled with the years it compares
+  - 04 Streets — which streets are dearest, and what sold on mine? Search over every street ("street, borough"), the priciest streets with 5+ sales, and a street's individual sales, sortable
+  - 05 Price bands — how do sales split by price? The four labelled bands (click to filter) and a mounted Astrato bar chart of the £250k bucket dimension
+  - 06 Trends & measures — how has the median moved month by month? A mounted Astrato line chart and the conditional measures (share £1m+, new-build sales, freehold share, latest quarter v the one before, labelled not year on year)
+patterns:
+  - governed-business-questions
+  - selection-bar
+charts: [kpi, map, table, bar, line]
+interactions: [click-to-filter, chips, search, map-zoom, deep-link, context-menu]
+workflows: []
+writeback: false
+exports: [csv]
+objects: 2  # mounted Astrato charts (price-bucket bar, median-by-month line); everything else is drawn by the app from runQuery results
+start_here:
+  - project/src/app.ts — boot, the measure set that swaps with the outlier switch, the comparison fallbacks in compare(), every section's queries and drawing, the borough and street tables, the deep link to a section
+  - project/src/map.ts — the Leaflet map, the colour ramp, borough and postcode layers
+  - project/src/queries.ts — runQuery, selection filters, CSV
+  - project/src/selections.ts — the selection bar that applies pending clicks from mounted charts
+capabilities:
+  - map — project/src/map.ts:1
+stealable:
+  - "The outlier switch swaps measures, not filters: the exclusion lives in the layer as a condition on each measure, so 'include outliers' means reading the (all) twins — project/src/app.ts:140"
+  - "Labelled comparison fallbacks: 2025 v 24 when both years have 5+ sales, else 2025 v 2023 (2-yr), else 2024 v 2023, else the two latest years marked † small sample, else n/a with the reason; anything not year on year says so — project/src/app.ts:78"
+  - "Postcode circles only for the map's current bounds, capped at 6,500, with a request counter so a slow answer for an old view never overwrites a newer one — project/src/app.ts:273"
+  - "Median change derived in the app from the governed per-year Median Price, because the engine refuses MEDIAN in a period comparison; volume uses the governed Sales YoY % — project/src/app.ts:78"
+  - "Every filter is a raw-field selection in one selection group (chips, borough select, map clicks, table rows, search), so app queries and mounted charts read the same state — project/src/app.ts:160"
+  - "A right-click / ⋯ menu per card with CSV export and copy, as a positioned <dialog> for focus trap and Escape for free — project/src/context-menu.ts:1"
+  - "?section=boroughs opens the page scrolled to a section, used for screenshots and links — project/src/app.ts:681"
+caveats:
+  - "Public data: HM Land Registry Price Paid Data, Greater London, 1 Jan 2023 – 31 Dec 2025, 311,469 sales, with postcode-centroid coordinates. Not live. No data is in this repository; build the Sales table yourself (layers/london-price-paid/README.md)."
+  - "The outlier rule is a heuristic. Category A sales of whole buildings under £100m, and bulk sales recorded at different prices per unit, can still slip through."
+  - "The original layer's Sales view is custom SQL over the raw Price Paid table; the playbook layer reads a table with the same columns, and the README gives the derivation rules rather than the SQL."
+  - "Only two objects are mounted Astrato charts; the KPIs, map and tables are drawn by the app from query results, so they do not take Astrato chart theming or the native context menu."
+  - "The bucket chart's axis shows bucket start values as plain numbers (the chart refuses a money format on a bucket dimension)."
+  - "No image export: the menu item is disabled with a reason."
+  - "The published demo shows the HM Land Registry logo in the header; the logo is not in this repository and the header here shows the title alone."
+  - Runs on @astrato-io/visualizations 0.8 and app-runtime 0.8 with Vite and npm Leaflet.
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

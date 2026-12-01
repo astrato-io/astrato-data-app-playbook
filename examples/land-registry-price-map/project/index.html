@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London House Prices</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%2300625e'/%3E%3Cpath%20d='M16%206%205%2016h3v10h6v-7h4v7h6V16h3z'%20fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+<header><div class="hd">
+  <div class="mark">Price Paid Explorer<small>Greater London · 2023–2025</small></div>
+  <span class="disc">Unofficial data preview, not endorsed by HM Land Registry.</span>
+</div></header>
+<nav class="top" aria-label="Sections"><div class="in">
+  <a href="#overview"><b>01</b>Overview</a><a href="#mapsec"><b>02</b>Map</a><a href="#boroughs"><b>03</b>Boroughs</a><a href="#streets"><b>04</b>Streets</a><a href="#bands"><b>05</b>Price bands</a><a href="#trends"><b>06</b>Trends &amp; measures</a>
+</div></nav>
+<main id="app">
+<section class="hero" id="overview" aria-label="Overview"><div class="wrap">
+  <span class="eyebrow"><i></i><span>HM Land Registry Price Paid · <span id="eyeN">311k</span> sales · Astrato semantic layer</span></span>
+  <h1>House sale prices <span>by street</span></h1>
+  <p class="sub" id="scopeLine">Every registered residential sale in Greater London, 2023–2025.</p>
+  <div class="kpis" aria-live="polite">
+    <div class="kpi"><b id="k1">–</b><span>Median price</span></div>
+    <div class="kpi"><b id="k2">–</b><span>Sales</span></div>
+    <div class="kpi"><b id="k3">–</b><span id="k3l">Median price, 2025 vs 2024</span></div>
+    <div class="kpi"><b id="k4">–</b><span id="k4l">Flagged outliers (excluded)</span></div>
+    <div class="kpi"><b id="k5">–</b><span id="k5l">Sales volume, 2025 vs 2024</span></div>
+    <div class="kpi"><b id="k6">–</b><span id="k6l">Median price, 2024 vs 2023</span></div>
+  </div>
+  <div class="card filters" aria-label="Filters">
+    <div class="fg"><label class="t">Property type</label><div class="chips" id="types"></div></div>
+    <div class="fg"><label class="t">Year</label><div class="chips" id="years"></div></div>
+    <div class="fg"><label class="t">Price band <span style="text-transform:none;letter-spacing:0;font-weight:500">(bucketed from sale price)</span></label><div class="chips" id="bandChips"></div></div>
+    <div class="fg"><label class="t" for="distSel">Borough</label><select id="distSel"><option value="">All Greater London</option></select></div>
+    <div class="ftail"><label class="check"><input type="checkbox" id="incOut"> Include flagged outliers in statistics</label><div id="applyBar"></div><button class="btn" id="reset" type="button">Reset all filters</button></div>
+  </div>
+</div></section>
+
+<section class="sec" id="mapsec" aria-label="Map">
+  <div class="wrap"><div class="sh rv"><div><h2 class="st"><span class="num">02</span>Map</h2><p class="intro">Boroughs at city scale, individual postcodes as you zoom in. Colour shows median price, size shows number of sales. Click a borough to filter the page; click a postcode for its streets.</p></div></div></div>
+  <div class="mwrap">
+  <div id="mapwrap">
+    <div id="map" role="application" aria-label="Map of sale prices"></div>
+    <div class="status" id="status"><div><div class="spin"></div>Querying the semantic layer…<p id="statusP">Connecting to Astrato</p></div></div>
+  </div>
+  <div class="mpanel glass">
+    <div class="fg"><label class="t">Map layer</label><div class="seg maptools" role="group" aria-label="Map layer"><button class="chip" data-m="auto" aria-pressed="true">Auto</button><button class="chip" data-m="d" aria-pressed="false">Boroughs</button><button class="chip" data-m="p" aria-pressed="false">Postcodes</button></div></div>
+    <div class="key"><b id="keyT">Median price</b><div class="sc" id="keySc"></div><div class="lab"><span>under £300k</span><span>£2m+</span></div><div class="lab" style="margin-top:4px"><span>Circle size = number of sales</span></div></div>
+  </div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="sec" id="boroughs" aria-label="Boroughs">
+  <div class="sh rv"><div><h2 class="st"><span class="num">03</span>Boroughs</h2><p class="intro">Every borough ranked by median price, with year-on-year change in median price (from governed per-year medians) and sales volume (governed Sales YoY %). Click a row to focus the whole page on it.</p></div></div>
+  <div class="card rv" data-obj="boroughs">
+    <h3><span>Boroughs by median price</span><span class="tools"><em id="bNote"></em><button class="menu" type="button" aria-label="Borough table options" data-menu="boroughs">⋯</button></span></h3>
+    <div class="tblwrap"><table class="tbl" id="bTbl"><tbody><tr><td class="loading">Loading…</td></tr></tbody></table></div>
+    <p class="hint">Change in median price and sale count uses the type, outlier, price-band and borough filters (not the year filter). Where a year-on-year figure is not possible (under 5 sales in either year) the cell falls back to another period and says which; † marks a small sample (under 10 sales in a period).</p>
+  </div>
+</section>
+
+<section class="sec" id="streets" aria-label="Streets">
+  <div class="sh rv"><div><h2 class="st"><span class="num">04</span>Streets</h2><p class="intro">Search any street for its individual sales, or browse the priciest streets under the current filters.</p></div></div>
+  <div class="card rv" style="margin-bottom:18px">
+    <div class="search">
+      <input type="search" id="q" placeholder="Find a street, e.g. Cathles Road" autocomplete="off" aria-label="Search streets">
+      <div id="sugg" role="listbox"></div>
+    </div>
+    <p class="hint">Type at least 2 letters. Matches are ranked by sales under the current filters.</p>
+  </div>
+  <div class="card rv" id="resultBox" data-obj="streets">
+    <h3><span id="resTitle">Priciest streets</span><span class="tools"><em id="resNote"></em><button class="menu" type="button" aria-label="Street table options" data-menu="streets">⋯</button></span></h3>
+    <div class="tblwrap"><table class="tbl" id="tbl"><tbody><tr><td class="loading">Loading…</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="sec" id="bands" aria-label="Price bands">
+  <div class="sh rv"><div><h2 class="st"><span class="num">05</span>Price bands</h2><p class="intro">How sales split across the layer's two banded dimensions. Click a band to toggle it as a filter; click a bucket bar to select it, then apply.</p></div></div>
+  <div class="grid2">
+    <div class="card rv" data-obj="bands"><h3>Sales by price band <span class="tools"><em>click to filter</em><button class="menu" type="button" aria-label="Price band options" data-menu="bands">⋯</button></span></h3><div id="bandChart"></div></div>
+    <div class="card rv" data-obj="bucket"><h3>Sales by £250k price bucket <span class="tools"><em id="bucketState">Astrato chart</em><button class="menu" type="button" aria-label="Price bucket options" data-menu="bucket">⋯</button></span></h3><div class="chart-host" id="bucketHost"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="trends" aria-label="Trends and measures">
+  <div class="sh rv"><div><h2 class="st"><span class="num">06</span>Trends &amp; measures</h2><p class="intro">Monthly median price for the current selection and the layer's conditional measures.</p></div></div>
+  <div class="card rv" style="margin-bottom:18px" data-obj="trend">
+    <h3>Median price by month <span class="tools"><em id="trendNote">Astrato chart</em><button class="menu" type="button" aria-label="Trend options" data-menu="trend">⋯</button></span></h3>
+    <div class="chart-host" id="trendHost"></div>
+  </div>
+  <div class="card rv" data-obj="cond">
+    <h3>Conditional measures <span class="tools"><em id="condScope"></em><button class="menu" type="button" aria-label="Measure options" data-menu="cond">⋯</button></span></h3>
+    <div class="cond" id="cond"></div>
+    <p class="hint">Each figure is a stored conditional measure: it counts only sales meeting the condition shown, within the current filters.</p>
+  </div>
+</section>
+
+<footer>Contains HM Land Registry data © Crown copyright and database right 2026, licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Locations are postcode centroids (postcodes.io), not property positions. Outliers (5,235 sales): under £1,000 or more than 5 robust deviations (median/MAD of log price) from the borough median; above £100m; additional-price-paid (category B) sales of £5m+; or bulk sales (3+ at the same price, day and street) of £1m+. They are excluded from statistics unless the toggle is on. Figures are queried live from the Astrato semantic layer "London House Prices (Price Paid)". Unofficial data preview, not endorsed by HM Land Registry. HM Land Registry logo from GOV.UK. Basemap © OpenStreetMap contributors.</footer>
+</div>
+</main>
+<div class="fault" id="fault" hidden><h2>This app could not start</h2><pre id="fault-text"></pre></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

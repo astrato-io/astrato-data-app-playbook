@@ -1,7 +1,7 @@
 # Using the Astrato Data App Playbook as an agent
 
 This repo is reference material for building Astrato Data Apps: hand-written apps over a governed
-semantic layer. Nothing here is a template to fork wholesale. Use the 15 reference examples to see
+semantic layer. Nothing here is a template to fork wholesale. Use the 31 reference examples to see
 what a finished app looks like in a domain close to yours, then copy specific techniques.
 
 The user's prompt usually looks like this:

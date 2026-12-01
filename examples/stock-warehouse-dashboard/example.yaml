@@ -1,0 +1,65 @@
+slug: stock-warehouse-dashboard
+title: Stock Warehouse Team Dashboard
+company: Pick Rush (fictional distribution centre)
+layer: warehouse-picking
+summary: >-
+  A distribution-centre pick team and its supervisor read the same pick rate and accuracy from one
+  semantic layer. A picker sees only themselves: today's pace against their own personal best,
+  tomorrow's tough aisles and the shortest route through them, and private badges that are fair
+  across cold and heavy zones. The supervisor sees team pace by shift, an aisle watchlist with
+  blocked flags, shift-swap approvals, and tomorrow's cover under a +10/20/30% volume scenario with
+  recommended actions. Coaching, not a leaderboard: nobody is ranked.
+industry: retail
+function: operations
+persona: Warehouse picker (also Shift supervisor)
+archetype: command-centre
+look: >-
+  light; warm paper background with a slow WebGL shader of diagonal conveyor stripes behind the
+  cards (paused under reduced motion); rush orange (#F25C1F) with ink (#12202F), teal and amber;
+  Barlow and Barlow Condensed; a Picker / Supervisor switch and "Export to Excel" in the header, a
+  coach panel with a one-line headline on every tab, KPI cards with a week-on-week change and a
+  native mini chart, white cards with native bar and line charts
+tabs:
+  - Today (picker) — how is my pace this week against my own personal best, where in the shift does it dip, and which mistakes should I watch?
+  - Tomorrow (picker) — which aisles will be tough tomorrow and why, and what is my shortest route through them?
+  - My wins (picker) — which of six zone-fair badges have I earned, and how close am I to the rest?
+  - Floor (supervisor) — how is team pace and accuracy moving by shift, which aisles are hardest this week, and which shift swaps are waiting?
+  - Plan (supervisor) — at +10, +20 or +30% volume tomorrow, how many pickers short are we by shift and zone, how many lines miss the cut-off, and what should we do?
+patterns:
+  - kpi-sparkline-comparison
+  - role-switcher
+  - xlsx-export
+charts: [kpi, sparkline, bar, line, table]
+interactions: [role-switcher, tabs, chips, picker-switch, approve-decline, scenario-picker]
+workflows: [shift-swap-approval, blocked-aisle-flag, staffing-actions]
+writeback: false
+exports: [xlsx]
+start_here:
+  - project/src/app.ts — shell, the Picker / Supervisor switch, the tab per role, the per-tab Excel export, and the "Viewing as" demo switch
+  - project/src/me.ts — the picker's three tabs: the coach headline, KPI cards, tomorrow's forecast and route, and the six badges
+  - project/src/floor.ts — the supervisor's Floor and Plan tabs, with the mocked approvals and actions
+  - project/src/layer.ts — field lookup by name per view and the one engine query helper every tab uses
+capabilities:
+  - role-switcher — project/src/app.ts:54
+  - what-if — project/src/floor.ts:156
+  - simulated-workflow — project/src/floor.ts:124
+  - excel-export — project/src/app.ts:64
+stealable:
+  - "One governed definition for both audiences: Pick Rate, Accuracy and a zone-fair Pace Vs Standard (standard minutes earned over minutes taken) are layer measures, so the picker's page and the supervisor's read the same numbers — layers/warehouse-picking/layer.json"
+  - "A personal page, not a leaderboard: every picker query carries a Picker filter, the coach headline compares the picker only with their own best, and the copy says nobody is ranked — project/src/me.ts:26"
+  - "Zone-fair badges worked out from governed queries: a day within 5% of personal best, five 99%-accurate shifts, three rising weeks, Chilled and Frozen at standard, a level hourly pace, ten big days — project/src/me.ts:217"
+  - "Volume what-if on precomputed scenario rows: the Plan tab filters the Roster and Forecast views by Scenario and compares with Baseline, so the scenario is governed data, not browser arithmetic — project/src/floor.ts:156"
+  - "KPI card = number + native mini chart + week-on-week change — project/src/ui.ts:136"
+  - "Field lookup by name per view, so views that share column names (Zone, Aisle, Scenario) resolve to the right field — project/src/layer.ts:40"
+  - "A slow, cheap WebGL background that stops under prefers-reduced-motion — project/src/shader.ts:1"
+caveats:
+  - "Shift-swap approvals, blocked-aisle flags and the recommended staffing actions are mocked: they live in module memory for the session (src/floor.ts:23) and nothing is written back. The screen says so."
+  - "The \"Viewing as\" picker switch is a demo convenience; in a real build a picker would only ever see themselves, enforced by row-level security on the layer, not by the app."
+  - "Dates are fixed in the app (TODAY 2026-10-16, TOMORROW 2026-10-17, src/ui.ts:7) to match the sample data, and the watchlist reads a fixed week (src/floor.ts:69). Point them at your own dates."
+  - "No stored business questions: the layer has none, and every object and query reads layer measures over the five flat views. The layer has no joins and no stored dimensions; each view is queried on its own."
+  - "Work Date and Week are text columns, sorted as text."
+  - "Most figures are read with app queries and drawn as HTML (coach headlines, badges, watchlist, swap queue, cover grid); the charts and KPI mini charts are native objects."
+  - "Ported for this repo from the private @astrato packages (visualizations 0.6) it was first built on to the public @astrato-io packages (visualizations 0.8, app-runtime 0.8): only the package names changed, and `npm run build` (tsc and vite build) passes. It has not been run against a layer since the port."
+  - "layer.json and layer.ossie.yaml were written from a field-by-field read of the published layer over MCP and the measure definitions the layer was authored from, not from the server's own export. Measure formats are not included."
+  - "No smoke test or compile check is shipped. Everyone in the data is invented."
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource and database are placeholders too.

@@ -1,0 +1,419 @@
+{
+  "fileVersion": 3,
+  "name": "UK Legal Market (synthetic)",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "numberInt": "#,##0",
+      "time": "hh:mm:ss"
+    },
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Market": {
+      "fields": {
+        "Days To Fill Sum": {
+          "dataType": "float",
+          "source": "DAYS_TO_FILL_SUM"
+        },
+        "Fees Gbp": {
+          "dataType": "float",
+          "source": "FEES_GBP"
+        },
+        "Firm": {
+          "dataType": "string",
+          "source": "FIRM"
+        },
+        "Firm Type": {
+          "dataType": "string",
+          "source": "FIRM_TYPE"
+        },
+        "Headcount": {
+          "dataType": "float",
+          "source": "HEADCOUNT"
+        },
+        "Hq Region": {
+          "dataType": "string",
+          "source": "HQ_REGION"
+        },
+        "Joiners": {
+          "dataType": "float",
+          "source": "JOINERS"
+        },
+        "Leavers": {
+          "dataType": "float",
+          "source": "LEAVERS"
+        },
+        "Month Label": {
+          "dataType": "string",
+          "source": "MONTH_LABEL"
+        },
+        "Month Start": {
+          "dataType": "date",
+          "source": "MONTH_START"
+        },
+        "Open Roles": {
+          "dataType": "float",
+          "source": "OPEN_ROLES"
+        },
+        "Placements": {
+          "dataType": "float",
+          "source": "PLACEMENTS"
+        },
+        "Pqe Band": {
+          "dataType": "string",
+          "source": "PQE_BAND"
+        },
+        "Practice Area": {
+          "dataType": "string",
+          "source": "PRACTICE_AREA"
+        }
+      },
+      "source": {
+        "objectType": "BASE TABLE",
+        "schema": "YOUR_SCHEMA",
+        "table": "LAWYER_MARKET",
+        "type": "table"
+      }
+    }
+  },
+  "joins": [],
+  "dimensions": {},
+  "measures": {
+    "Average Fee": {
+      "expression": "{m1} / {m2}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "reference": {
+          "measure": "Fees"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Placements"
+        }
+      },
+      "resultType": "float"
+    },
+    "Churn Index": {
+      "expression": "({m1} + {m2}) / {m3}",
+      "format": {
+        "pattern": "0.00%"
+      },
+      "m1": {
+        "reference": {
+          "measure": "Joiners"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Leavers"
+        }
+      },
+      "m3": {
+        "reference": {
+          "measure": "Headcount Months"
+        }
+      },
+      "resultType": "float"
+    },
+    "Days To Fill": {
+      "expression": "{m1} / {m2}",
+      "format": {
+        "pattern": "0.0"
+      },
+      "m1": {
+        "reference": {
+          "measure": "Days To Fill Total"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Placements"
+        }
+      },
+      "resultType": "float"
+    },
+    "Days To Fill Total": {
+      "expression": "{m1}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "field": "Days To Fill Sum",
+              "view": "Market"
+            }
+          }
+        ]
+      },
+      "resultType": "float"
+    },
+    "Fees": {
+      "expression": "{m1}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "field": "Fees Gbp",
+              "view": "Market"
+            }
+          }
+        ]
+      },
+      "resultType": "float"
+    },
+    "Headcount Months": {
+      "expression": "{m1}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "field": "Headcount",
+              "view": "Market"
+            }
+          }
+        ]
+      },
+      "resultType": "float"
+    },
+    "Joiners": {
+      "expression": "{m1}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "field": "Joiners",
+              "view": "Market"
+            }
+          }
+        ]
+      },
+      "resultType": "float"
+    },
+    "Lawyers Tracked": {
+      "expression": "{m1} / {m2}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "reference": {
+          "measure": "Headcount Months"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Months In Scope"
+        }
+      },
+      "resultType": "float"
+    },
+    "Leavers": {
+      "expression": "{m1}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "field": "Leavers",
+              "view": "Market"
+            }
+          }
+        ]
+      },
+      "resultType": "float"
+    },
+    "Monthly Attrition %": {
+      "expression": "{m1} / {m2}",
+      "format": {
+        "pattern": "0.00%"
+      },
+      "m1": {
+        "reference": {
+          "measure": "Leavers"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Headcount Months"
+        }
+      },
+      "resultType": "float"
+    },
+    "Months In Scope": {
+      "expression": "{m1}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "aggregate": "COUNT",
+        "arguments": [
+          {
+            "reference": {
+              "field": "Month Label",
+              "view": "Market"
+            }
+          }
+        ],
+        "distinct": true
+      },
+      "resultType": "int"
+    },
+    "Net Moves": {
+      "expression": "{m1} - {m2}",
+      "format": {
+        "pattern": "#,##0;-#,##0"
+      },
+      "m1": {
+        "reference": {
+          "measure": "Joiners"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Leavers"
+        }
+      },
+      "resultType": "float"
+    },
+    "Open Role Months": {
+      "expression": "{m1}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "field": "Open Roles",
+              "view": "Market"
+            }
+          }
+        ]
+      },
+      "resultType": "float"
+    },
+    "Open Roles": {
+      "expression": "{m1} / {m2}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "reference": {
+          "measure": "Open Role Months"
+        }
+      },
+      "m2": {
+        "reference": {
+          "measure": "Months In Scope"
+        }
+      },
+      "resultType": "float"
+    },
+    "Placements": {
+      "expression": "{m1}",
+      "format": {
+        "pattern": "#,##0"
+      },
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "field": "Placements",
+              "view": "Market"
+            }
+          }
+        ]
+      },
+      "resultType": "float"
+    }
+  },
+  "udfs": {},
+  "businessQuestions": {},
+  "layout": {
+    "views": {
+      "Market": {
+        "column": 0,
+        "row": 0
+      }
+    }
+  }
+}

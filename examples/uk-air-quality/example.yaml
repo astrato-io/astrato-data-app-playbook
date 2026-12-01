@@ -1,0 +1,53 @@
+slug: uk-air-quality
+title: UK Air Quality by Town
+company: None (public DEFRA UK-AIR AURN data)
+layer: uk-air-quality-aurn
+summary: >-
+  Daily air quality at the 199 DEFRA AURN monitoring sites, 2019–2025, for a council air-quality
+  officer or a curious resident asking how clean the air is where they live, whether it is getting
+  better, and which sites break WHO guidelines. One scrolling page: a network headline with a
+  pollutant switch, KPIs with governed year-on-year changes, a monthly DAQI strip, a site map with
+  a year slider, rankings and a site detail.
+industry: public-sector
+function: operations
+persona: Local authority air-quality officer
+archetype: explorer
+look: >-
+  light editorial page on warm paper; Source Serif 4 headings and Inter body, glassy cards, a hero
+  with the network's typical DAQI on the 1–10 scale, a sticky section nav with the year and the
+  applied filters; sites coloured by DAQI colours or by multiples of the WHO annual guideline;
+  every card has a … menu (Show as table, Export data as CSV)
+tabs:
+  - Overview — how clean is the air this year, network-wide or at one site, and is it better than last year? (pollutant switch, KPIs with year-on-year change, monthly DAQI strip)
+  - Map — where are the dirtiest sites, and how did the picture change year by year? (site map, year slider with play, region and site-type filters, sites by band, site-days by band)
+  - Rankings — which sites are cleanest, most polluted, most improved and most worsened year on year?
+  - Site detail — how has one site's NO2, PM2.5, PM10 and ozone moved month by month against the WHO line and the all-site average?
+patterns: [selection-bar]
+charts: [bar, table]
+interactions: [click-to-filter, selection-bar, sliders, deep-link]
+workflows: []
+writeback: false
+exports: [csv]
+objects: 2  # a mounted bar (site-days by WHO band, on the stored bucketed dimension) and a mounted table (the selected site by year); KPIs, strip, map, rankings and the site series are HTML/SVG and Leaflet from governed queries
+start_here:
+  - project/src/app.ts — the page, the year as a selection, governed YoY with the 2019 fallback, map and rankings, deep links, the card menus
+  - project/src/config.ts — the metric switch as data: each pollutant's mean, YoY and MoM measures, WHO guidelines and band dimension
+  - project/src/fields.ts — parsing the layer's fields entry by entry, with a placeholder schema for SQL-view columns
+capabilities:
+  - map — project/src/map.ts:31
+stealable:
+  - "Governed year-on-year needs the previous year in scope: the YoY queries drop the Year filter and read the chosen year's row off the time axis — project/src/app.ts:276"
+  - "No prior year for the first year: the KPI falls back to the governed month-on-month measure (December vs November) and says so in its label — project/src/app.ts:289"
+  - "One metric switch drives every query: each pollutant is a record of its mean, YoY and MoM measures, WHO guideline and band dimension — project/src/config.ts:35"
+  - "Deep links (?metric=no2&year=2019&site=MY1) restore the pollutant, the year and a site selection — project/src/app.ts:624"
+  - "Year slider with play, stepping the year selection and redrawing the map — project/src/app.ts:564"
+  - "Parse the layer's fields entry by entry and give SQL-view columns a placeholder schema, so one refused field does not lose them all — project/src/fields.ts:64"
+caveats:
+  - "Public data: DEFRA UK-AIR AURN hourly files aggregated to 410,213 site-days, 2019–2025. Not live. Recent months can be provisional rather than ratified."
+  - "The DAQI is derived from daily data without SO2, so it can understate the official index; calendar-day PM means are used rather than running 24-hour means."
+  - "Annual site means are means of daily values (a site needs 183+ valid days to be ranked)."
+  - "Only two native Astrato objects; most of the page is HTML and SVG drawn from governed queries, and the map is Leaflet on OpenStreetMap tiles."
+  - "Region text keeps the source's &amp;; the app unescapes it for display only."
+  - "Runs on @astrato-io/visualizations 0.8, app-runtime 0.8 and sdk 0.7 with Vite and TypeScript. Image export is disabled in the card menu; CSV export works."
+  - "The layer files were written from MCP read tools, not the engine's V3 export: they carry names, descriptions, formats and stored questions, not the measure formulas or the view's SQL (see the layer README)."
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

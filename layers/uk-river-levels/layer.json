@@ -1,0 +1,1942 @@
+{
+  "$comment": "Reconstructed from the Astrato MCP read tools (views, fields, joins, names, descriptions, formats and stored questions). The full V3 snapshot and the Ossie export are returned only as MCP resource links, which the exporting client could not read, so formulas are given only where the build script states them (definition) and SQL view bodies are not included. See README.md.",
+  "fileVersion": 3,
+  "name": "UK River Levels and Flood Warnings",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Flood Areas": {
+      "description": "One row per flood warning or alert area, with its centroid.",
+      "fields": {
+        "Lat": {
+          "source": "LAT",
+          "dataType": "float"
+        },
+        "Lon": {
+          "source": "LON",
+          "dataType": "float"
+        },
+        "Label": {
+          "source": "LABEL",
+          "dataType": "string"
+        },
+        "County": {
+          "source": "COUNTY",
+          "dataType": "string"
+        },
+        "Ea Area": {
+          "source": "EA_AREA",
+          "dataType": "string"
+        },
+        "Description": {
+          "source": "DESCRIPTION",
+          "dataType": "string"
+        },
+        "River Or Sea": {
+          "source": "RIVER_OR_SEA",
+          "dataType": "string"
+        },
+        "Flood Area ID": {
+          "source": "FLOOD_AREA_ID",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "FLOOD_AREAS",
+        "schema": "YOUR_SCHEMA"
+      }
+    },
+    "Flood Warnings": {
+      "description": "One row per flood warning or alert listed at download time. Severity 1 severe warning, 2 warning, 3 alert, 4 no longer in force.",
+      "fields": {
+        "County": {
+          "source": "COUNTY",
+          "dataType": "string"
+        },
+        "Ea Area": {
+          "source": "EA_AREA",
+          "dataType": "string"
+        },
+        "Message": {
+          "source": "MESSAGE",
+          "dataType": "string"
+        },
+        "Is Tidal": {
+          "source": "IS_TIDAL",
+          "dataType": "string"
+        },
+        "Severity": {
+          "source": "SEVERITY",
+          "dataType": "string"
+        },
+        "Description": {
+          "source": "DESCRIPTION",
+          "dataType": "string"
+        },
+        "Time Raised": {
+          "source": "TIME_RAISED",
+          "dataType": "string"
+        },
+        "River Or Sea": {
+          "source": "RIVER_OR_SEA",
+          "dataType": "string"
+        },
+        "Flood Area ID": {
+          "source": "FLOOD_AREA_ID",
+          "dataType": "string"
+        },
+        "Severity Level": {
+          "source": "SEVERITY_LEVEL",
+          "dataType": "int"
+        },
+        "Time Message Changed": {
+          "source": "TIME_MESSAGE_CHANGED",
+          "dataType": "string"
+        },
+        "Time Severity Changed": {
+          "source": "TIME_SEVERITY_CHANGED",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "FLOOD_WARNINGS",
+        "schema": "YOUR_SCHEMA"
+      }
+    },
+    "Readings": {
+      "description": "One row per station measure per UTC hour: the hourly mean of the 15-minute level readings, last 7 complete UTC days.",
+      "fields": {
+        "Unit": {
+          "source": "UNIT",
+          "dataType": "string"
+        },
+        "Level": {
+          "source": "LEVEL",
+          "dataType": "float"
+        },
+        "Measure": {
+          "source": "MEASURE",
+          "dataType": "string"
+        },
+        "Hour Utc": {
+          "source": "HOUR_UTC",
+          "dataType": "string"
+        },
+        "Qualifier": {
+          "source": "QUALIFIER",
+          "dataType": "string"
+        },
+        "N Readings": {
+          "source": "N_READINGS",
+          "dataType": "int"
+        },
+        "Station ID": {
+          "source": "STATION_ID",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "READINGS",
+        "schema": "YOUR_SCHEMA"
+      }
+    },
+    "Station Days": {
+      "description": "One row per station per UTC day for the station's preferred level measure (Stage, then Downstream Stage, Tidal Level, Groundwater; metres only). Daily mean is null on days with fewer than 12 hourly readings. Day-over-day change is the daily mean minus the previous calendar day's daily mean (null when either is missing). Range position is (daily mean - typical low) / (typical high - typical low), only for Stage and Downstream Stage measures with a published typical range.",
+      "fields": {
+        "Unit": {
+          "source": "UNIT",
+          "dataType": "string"
+        },
+        "Measure": {
+          "source": "MEASURE",
+          "dataType": "string"
+        },
+        "Qualifier": {
+          "source": "QUALIFIER",
+          "dataType": "string"
+        },
+        "Station ID": {
+          "source": "STATION_ID",
+          "dataType": "string"
+        },
+        "Reading Day": {
+          "source": "READING_DAY",
+          "dataType": "date"
+        },
+        "Hours Reported": {
+          "source": "HOURS_REPORTED",
+          "dataType": "int"
+        },
+        "Range Position": {
+          "source": "RANGE_POSITION",
+          "dataType": "float"
+        },
+        "Level Band Sort": {
+          "source": "LEVEL_BAND_ORDER",
+          "dataType": "int"
+        },
+        "Daily Mean Level": {
+          "source": "DAILY_MEAN",
+          "dataType": "float"
+        },
+        "Level Band Label": {
+          "source": "LEVEL_BAND",
+          "dataType": "string"
+        },
+        "Station Day Count": {
+          "source": "STATION_DAY_COUNT",
+          "dataType": "int"
+        },
+        "Day over Day Change": {
+          "source": "DOD_CHANGE",
+          "dataType": "float"
+        },
+        "Prior Day Mean Level": {
+          "source": "PRIOR_DAY_MEAN",
+          "dataType": "float"
+        },
+        "Day over Day Change Pct": {
+          "source": "DOD_CHANGE_PCT",
+          "dataType": "float"
+        },
+        "Day over Day Trend Sort": {
+          "source": "DOD_TREND_ORDER",
+          "dataType": "int"
+        },
+        "Day over Day Trend Label": {
+          "source": "DOD_TREND",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "sql",
+        "sql": "-- SQL view body not exported; see schema/ddl.sql for its columns and the tables it reads"
+      }
+    },
+    "Stations": {
+      "description": "One row per Environment Agency river level station: location, river, catchment and the typical (stage-scale) range.",
+      "fields": {
+        "Lat": {
+          "source": "LAT",
+          "dataType": "float"
+        },
+        "Lon": {
+          "source": "LON",
+          "dataType": "float"
+        },
+        "Town": {
+          "source": "TOWN",
+          "dataType": "string"
+        },
+        "Label": {
+          "source": "LABEL",
+          "dataType": "string"
+        },
+        "River": {
+          "source": "RIVER",
+          "dataType": "string"
+        },
+        "Status": {
+          "source": "STATUS",
+          "dataType": "string"
+        },
+        "Catchment": {
+          "source": "CATCHMENT",
+          "dataType": "string"
+        },
+        "Station ID": {
+          "source": "STATION_ID",
+          "dataType": "string"
+        },
+        "Date Opened": {
+          "source": "DATE_OPENED",
+          "dataType": "string"
+        },
+        "Typical Low": {
+          "source": "TYPICAL_LOW",
+          "dataType": "float"
+        },
+        "Typical High": {
+          "source": "TYPICAL_HIGH",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "STATIONS",
+        "schema": "YOUR_SCHEMA"
+      }
+    }
+  },
+  "joins": [
+    {
+      "views": [
+        "Flood Warnings",
+        "Flood Areas"
+      ],
+      "cardinality": "many-to-one",
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Flood Warnings",
+                "field": "Flood Area ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Flood Areas",
+                "field": "Flood Area ID"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "views": [
+        "Readings",
+        "Stations"
+      ],
+      "cardinality": "many-to-one",
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Readings",
+                "field": "Station ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Stations",
+                "field": "Station ID"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "views": [
+        "Station Days",
+        "Stations"
+      ],
+      "cardinality": "many-to-one",
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Station Days",
+                "field": "Station ID"
+              }
+            },
+            {
+              "reference": {
+                "view": "Stations",
+                "field": "Station ID"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dimensions": {
+    "Catchment": {
+      "description": "Catchment the station belongs to.",
+      "views": [
+        "Stations"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Stations",
+          "field": "Catchment"
+        },
+        "description": "Catchment the station belongs to."
+      }
+    },
+    "Day over Day Trend": {
+      "description": "Bucketed day-over-day change in daily mean level: falling > 10 cm, steady within 10 cm, rising 10-50 cm, rising > 50 cm; No data for day pair when either day has under 12 hourly readings.",
+      "views": [
+        "Station Days"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Station Days",
+          "field": "Day over Day Trend Label"
+        },
+        "description": "Bucketed day-over-day change in daily mean level: falling > 10 cm, steady within 10 cm, rising 10-50 cm, rising > 50 cm; No data for day pair when either day has under 12 hourly readings."
+      }
+    },
+    "Day over Day Trend Order": {
+      "description": "Sort key for Day over Day Trend: 0 falling ... 3 rising > 50 cm, 9 no data.",
+      "views": [
+        "Station Days"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Station Days",
+          "field": "Day over Day Trend Sort"
+        },
+        "description": "Sort key for Day over Day Trend: 0 falling ... 3 rising > 50 cm, 9 no data.",
+        "format": {
+          "mode": "custom",
+          "pattern": "0"
+        }
+      }
+    },
+    "Flood Area County": {
+      "description": "County or counties a flood warning/alert area covers.",
+      "views": [
+        "Flood Areas"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Flood Areas",
+          "field": "County"
+        },
+        "description": "County or counties a flood warning/alert area covers."
+      }
+    },
+    "Level Band": {
+      "description": "Bucketed daily mean level against the typical range: below typical low (position < 0), lower (0-0.33), mid (0.33-0.66), upper (0.66-1) range, above typical high (> 1); No typical range where the station has none or is not a stage measure.",
+      "views": [
+        "Station Days"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Station Days",
+          "field": "Level Band Label"
+        },
+        "description": "Bucketed daily mean level against the typical range: below typical low (position < 0), lower (0-0.33), mid (0.33-0.66), upper (0.66-1) range, above typical high (> 1); No typical range where the station has none or is not a stage measure."
+      }
+    },
+    "Level Band Order": {
+      "description": "Sort key for Level Band: 0 below typical low ... 4 above typical high, 9 no typical range.",
+      "views": [
+        "Station Days"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Station Days",
+          "field": "Level Band Sort"
+        },
+        "description": "Sort key for Level Band: 0 below typical low ... 4 above typical high, 9 no typical range.",
+        "format": {
+          "mode": "custom",
+          "pattern": "0"
+        }
+      }
+    },
+    "Level Type": {
+      "description": "The station's preferred level measure: Stage, Downstream Stage, Tidal Level or Groundwater.",
+      "views": [
+        "Station Days"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Station Days",
+          "field": "Qualifier"
+        },
+        "description": "The station's preferred level measure: Stage, Downstream Stage, Tidal Level or Groundwater."
+      }
+    },
+    "Range Position Bucket": {
+      "description": "Range position (0 = typical low, 1 = typical high) in five equal engine buckets, with outer buckets below 0 and above 1.",
+      "views": [
+        "Station Days"
+      ],
+      "definition": {
+        "kind": "bucket",
+        "field": {
+          "view": "Station Days",
+          "field": "Range Position"
+        },
+        "buckets": 5,
+        "minValue": 0,
+        "maxValue": 1,
+        "includeOuterBuckets": true,
+        "description": "Range position (0 = typical low, 1 = typical high) in five equal engine buckets, with outer buckets below 0 and above 1."
+      }
+    },
+    "Reading Day": {
+      "description": "UTC calendar day of the readings (7 complete days).",
+      "views": [
+        "Station Days"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Station Days",
+          "field": "Reading Day"
+        },
+        "description": "UTC calendar day of the readings (7 complete days).",
+        "format": {
+          "mode": "custom",
+          "pattern": "yyyy-mm-dd"
+        }
+      }
+    },
+    "Reading Day Axis": {
+      "description": "Time axis on the latest UTC day in the data (period today, anchored at the latest date because the snapshot does not run to the clock). The governed day-over-day measures compare that day with the previous day.",
+      "views": [
+        "Station Days"
+      ],
+      "definition": {
+        "kind": "periodAxis",
+        "field": {
+          "view": "Station Days",
+          "field": "Reading Day"
+        },
+        "period": "today",
+        "level": "day",
+        "periodEnd": "latest",
+        "description": "Time axis on the latest UTC day in the data (period today, anchored at the latest date because the snapshot does not run to the clock). The governed day-over-day measures compare that day with the previous day."
+      }
+    },
+    "River": {
+      "description": "River the station is on (blank for some tidal and groundwater sites).",
+      "views": [
+        "Stations"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Stations",
+          "field": "River"
+        },
+        "description": "River the station is on (blank for some tidal and groundwater sites)."
+      }
+    },
+    "River and Station": {
+      "description": "Drill from catchment to river to station.",
+      "views": [
+        "Stations"
+      ],
+      "definition": {
+        "kind": "drillthrough",
+        "levels": [
+          {
+            "dimension": "Catchment"
+          },
+          {
+            "dimension": "River"
+          },
+          {
+            "dimension": "Station"
+          }
+        ],
+        "description": "Drill from catchment to river to station."
+      }
+    },
+    "Station": {
+      "description": "Station name as published by the Environment Agency.",
+      "views": [
+        "Stations"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Stations",
+          "field": "Label"
+        },
+        "description": "Station name as published by the Environment Agency."
+      }
+    },
+    "Station ID": {
+      "description": "Environment Agency station reference.",
+      "views": [
+        "Stations"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Stations",
+          "field": "Station ID"
+        },
+        "description": "Environment Agency station reference."
+      }
+    },
+    "Town": {
+      "description": "Nearest town.",
+      "views": [
+        "Stations"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Stations",
+          "field": "Town"
+        },
+        "description": "Nearest town."
+      }
+    },
+    "Warning Severity": {
+      "description": "Severe flood warning, flood warning, flood alert, or warning no longer in force.",
+      "views": [
+        "Flood Warnings"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Flood Warnings",
+          "field": "Severity"
+        },
+        "description": "Severe flood warning, flood warning, flood alert, or warning no longer in force."
+      }
+    }
+  },
+  "measures": {
+    "Avg Daily Mean Level": {
+      "description": "Average of station daily mean levels. Mixes datums (mASD, mAOD): read it per station or for one level type.",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "0.000\" m\""
+      },
+      "definition": {
+        "description": "Average of station daily mean levels. Mixes datums (mASD, mAOD): read it per station or for one level type.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Daily Mean Level"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.000\" m\""
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Avg Day over Day Change": {
+      "description": "Mean across stations of (daily mean - previous day's daily mean).",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "+0.000\" m\";-0.000\" m\";0.000\" m\""
+      },
+      "definition": {
+        "description": "Mean across stations of (daily mean - previous day's daily mean).",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Day over Day Change"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+0.000\" m\";-0.000\" m\";0.000\" m\""
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Avg Hourly Level": {
+      "description": "Average of hourly mean levels (Readings). Use for one station measure at a time.",
+      "views": [
+        "Readings"
+      ],
+      "format": {
+        "pattern": "0.000\" m\""
+      },
+      "definition": {
+        "description": "Average of hourly mean levels (Readings). Use for one station measure at a time.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Readings",
+              "field": "Level"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "0.000\" m\""
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Flood Areas": {
+      "description": "Distinct flood warning/alert areas.",
+      "views": [
+        "Flood Areas"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Distinct flood warning/alert areas.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Flood Areas",
+              "field": "Flood Area ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "Flood warnings"
+        ]
+      }
+    },
+    "Hourly Readings": {
+      "description": "Number of station-measure-hours with a level.",
+      "views": [
+        "Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Number of station-measure-hours with a level.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Readings",
+              "field": "Level"
+            },
+            "aggregation": "COUNT"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Mean Level vs Previous Day": {
+      "description": "Governed period comparison on the Reading Day Axis: Avg Daily Mean Level on each day minus the same measure on the previous day (baseline grain day, offset -1).",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "+0.000\" m\";-0.000\" m\";0.000\" m\""
+      },
+      "definition": {
+        "description": "Governed period comparison on the Reading Day Axis: Avg Daily Mean Level on the latest day minus the same measure on the previous day (baseline grain day, offset -1). Station mix can differ slightly between the two days.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Daily Mean Level"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+0.000\" m\";-0.000\" m\";0.000\" m\""
+        },
+        "categories": [
+          "River levels"
+        ],
+        "periodComparison": {
+          "type": "diff",
+          "timeAxis": "Reading Day Axis",
+          "baseline": {
+            "grain": "day",
+            "offset": -1
+          }
+        }
+      }
+    },
+    "Mean Level vs Previous Day %": {
+      "description": "Governed period comparison on the Reading Day Axis: % growth of Avg Daily Mean Level vs the previous day.",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      },
+      "definition": {
+        "description": "Governed period comparison on the Reading Day Axis: % growth of Avg Daily Mean Level on the latest day vs the previous day.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Daily Mean Level"
+            },
+            "aggregation": "AVG"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+0.0%;-0.0%;0.0%"
+        },
+        "categories": [
+          "River levels"
+        ],
+        "periodComparison": {
+          "type": "growth",
+          "timeAxis": "Reading Day Axis",
+          "baseline": {
+            "grain": "day",
+            "offset": -1
+          }
+        }
+      }
+    },
+    "Median Day over Day Change": {
+      "description": "Median across stations of (daily mean - previous day's daily mean).",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "+0.000\" m\";-0.000\" m\";0.000\" m\""
+      },
+      "definition": {
+        "description": "Median across stations of (daily mean - previous day's daily mean).",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Day over Day Change"
+            },
+            "aggregation": "MEDIAN"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+0.000\" m\";-0.000\" m\";0.000\" m\""
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Median Day over Day Change Pct": {
+      "description": "Median station % change vs the previous day, only where the previous day mean is at least 0.1 m.",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      },
+      "definition": {
+        "description": "Median station % change vs the previous day, only where the previous day mean is at least 0.1 m.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Day over Day Change Pct"
+            },
+            "aggregation": "MEDIAN"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+0.0%;-0.0%;0.0%"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Raw Readings": {
+      "description": "Number of 15-minute readings averaged into the hourly means.",
+      "views": [
+        "Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Number of 15-minute readings averaged into the hourly means.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Readings",
+              "field": "N Readings"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Share Falling": {
+      "description": "Stations falling more than 10 cm / stations with a day pair.",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "0%"
+      },
+      "definition": {
+        "description": "Stations falling more than 10 cm / stations with a day pair.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Day over Day Change"
+                  },
+                  "operator": "less_than",
+                  "value": -0.1
+                }
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Day over Day Change"
+                  },
+                  "operator": "is_set"
+                }
+              ]
+            }
+          }
+        ],
+        "expression": "a / b",
+        "format": {
+          "mode": "custom",
+          "pattern": "0%"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Share Rising": {
+      "description": "Stations rising more than 10 cm / stations with a day pair.",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "0%"
+      },
+      "definition": {
+        "description": "Stations rising more than 10 cm / stations with a day pair.",
+        "inputs": [
+          {
+            "id": "a",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Day over Day Change"
+                  },
+                  "operator": "greater_than",
+                  "value": 0.1
+                }
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Day over Day Change"
+                  },
+                  "operator": "is_set"
+                }
+              ]
+            }
+          }
+        ],
+        "expression": "a / b",
+        "format": {
+          "mode": "custom",
+          "pattern": "0%"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Stations": {
+      "description": "Distinct level stations in the station list.",
+      "views": [
+        "Stations"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Distinct level stations in the station list.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Stations",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Stations Above Typical High": {
+      "description": "Conditional: distinct stations whose daily mean is above the typical high (range position > 1).",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Conditional: distinct stations whose daily mean is above the typical high (range position > 1).",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Range Position"
+                  },
+                  "operator": "greater_than",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Stations Below Typical Low": {
+      "description": "Conditional: distinct stations whose daily mean is below the typical low (range position < 0).",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Conditional: distinct stations whose daily mean is below the typical low (range position < 0).",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Range Position"
+                  },
+                  "operator": "less_than",
+                  "value": 0
+                }
+              ]
+            }
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Stations Falling Over 10 cm": {
+      "description": "Conditional: distinct stations whose daily mean fell more than 10 cm (0.1 m) on the previous day.",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Conditional: distinct stations whose daily mean fell more than 10 cm (0.1 m) on the previous day.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Day over Day Change"
+                  },
+                  "operator": "less_than",
+                  "value": -0.1
+                }
+              ]
+            }
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Stations Reporting": {
+      "description": "Distinct stations with a valid daily mean (12+ hourly readings) on the days in view.",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Distinct stations with a valid daily mean (12+ hourly readings) on the days in view.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Daily Mean Level"
+                  },
+                  "operator": "is_set"
+                }
+              ]
+            }
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Stations Reporting vs Previous Day": {
+      "description": "Governed period comparison: change in the number of station-days with readings vs the previous day.",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "+#,##0;-#,##0;0"
+      },
+      "definition": {
+        "description": "Governed period comparison: stations with readings on the latest day minus the previous day.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station Day Count"
+            },
+            "aggregation": "SUM"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "+#,##0;-#,##0;0"
+        },
+        "categories": [
+          "River levels"
+        ],
+        "periodComparison": {
+          "type": "diff",
+          "timeAxis": "Reading Day Axis",
+          "baseline": {
+            "grain": "day",
+            "offset": -1
+          }
+        }
+      }
+    },
+    "Stations Rising Over 10 cm": {
+      "description": "Conditional: distinct stations whose daily mean rose more than 10 cm (0.1 m) on the previous day.",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Conditional: distinct stations whose daily mean rose more than 10 cm (0.1 m) on the previous day.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Day over Day Change"
+                  },
+                  "operator": "greater_than",
+                  "value": 0.1
+                }
+              ]
+            }
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Stations With Day Pair": {
+      "description": "Conditional: distinct stations where both the day and the previous day have a valid daily mean (Day over Day Change is set).",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Conditional: distinct stations where both the day and the previous day have a valid daily mean (Day over Day Change is set).",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Day over Day Change"
+                  },
+                  "operator": "is_set"
+                }
+              ]
+            }
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Stations With Typical Range": {
+      "description": "Conditional: distinct stations with a range position (stage measure and published typical range).",
+      "views": [
+        "Station Days"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Conditional: distinct stations with a range position (stage measure and published typical range).",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Station Days",
+              "field": "Station ID"
+            },
+            "aggregation": "COUNT",
+            "distinct": true,
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Station Days",
+                    "field": "Range Position"
+                  },
+                  "operator": "is_set"
+                }
+              ]
+            }
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "River levels"
+        ]
+      }
+    },
+    "Warnings in Force": {
+      "description": "Conditional: warnings and alerts with severity level 1-3 (severity 4 = no longer in force).",
+      "views": [
+        "Flood Warnings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Conditional: warnings and alerts with severity level 1-3 (severity 4 = no longer in force).",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Flood Warnings",
+              "field": "Flood Area ID"
+            },
+            "aggregation": "COUNT",
+            "filter": {
+              "conditions": [
+                {
+                  "id": "c",
+                  "field": {
+                    "view": "Flood Warnings",
+                    "field": "Severity Level"
+                  },
+                  "operator": "less_than",
+                  "value": 4
+                }
+              ]
+            }
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "Flood warnings"
+        ]
+      }
+    },
+    "Warnings Listed": {
+      "description": "Flood warnings and alerts listed at download time, including those no longer in force.",
+      "views": [
+        "Flood Warnings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      },
+      "definition": {
+        "description": "Flood warnings and alerts listed at download time, including those no longer in force.",
+        "inputs": [
+          {
+            "id": "x",
+            "kind": "aggregate",
+            "field": {
+              "view": "Flood Warnings",
+              "field": "Flood Area ID"
+            },
+            "aggregation": "COUNT"
+          }
+        ],
+        "format": {
+          "mode": "custom",
+          "pattern": "#,##0"
+        },
+        "categories": [
+          "Flood warnings"
+        ]
+      }
+    }
+  },
+  "businessQuestions": {
+    "How are river levels moving today?": {
+      "question": "How are river levels moving today?",
+      "description": "Headline figures for the stations and day in view: stations reporting, median day-over-day change, rising and falling counts and shares, stations above typical high and below typical low.",
+      "categories": [
+        "Tideline app"
+      ],
+      "dimensions": [],
+      "measures": [
+        {
+          "key": "k0",
+          "reference": {
+            "measure": "Stations Reporting"
+          }
+        },
+        {
+          "key": "k1",
+          "reference": {
+            "measure": "Median Day over Day Change"
+          }
+        },
+        {
+          "key": "k2",
+          "reference": {
+            "measure": "Median Day over Day Change Pct"
+          }
+        },
+        {
+          "key": "k3",
+          "reference": {
+            "measure": "Stations With Day Pair"
+          }
+        },
+        {
+          "key": "k4",
+          "reference": {
+            "measure": "Stations Rising Over 10 cm"
+          }
+        },
+        {
+          "key": "k5",
+          "reference": {
+            "measure": "Stations Falling Over 10 cm"
+          }
+        },
+        {
+          "key": "k6",
+          "reference": {
+            "measure": "Share Rising"
+          }
+        },
+        {
+          "key": "k7",
+          "reference": {
+            "measure": "Share Falling"
+          }
+        },
+        {
+          "key": "k8",
+          "reference": {
+            "measure": "Stations Above Typical High"
+          }
+        },
+        {
+          "key": "k9",
+          "reference": {
+            "measure": "Stations Below Typical Low"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "kpi"
+        }
+      ]
+    },
+    "How did the average level change day over day?": {
+      "question": "How did the average level change day over day?",
+      "description": "Governed comparison on the Reading Day Axis: average daily mean level on the latest day, the change and % change vs the previous day, and the change in stations reporting.",
+      "categories": [
+        "Tideline app"
+      ],
+      "dimensions": [],
+      "measures": [
+        {
+          "key": "dod",
+          "reference": {
+            "measure": "Mean Level vs Previous Day"
+          }
+        },
+        {
+          "key": "dodp",
+          "reference": {
+            "measure": "Mean Level vs Previous Day %"
+          }
+        },
+        {
+          "key": "dn",
+          "reference": {
+            "measure": "Stations Reporting vs Previous Day"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "kpi"
+        }
+      ]
+    },
+    "What was the average level each day?": {
+      "question": "What was the average level each day?",
+      "description": "Average station daily mean level and stations reporting for each UTC day, oldest first.",
+      "categories": [
+        "Tideline app"
+      ],
+      "dimensions": [
+        {
+          "key": "day",
+          "reference": {
+            "dimension": "Reading Day"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "lvl",
+          "reference": {
+            "measure": "Avg Daily Mean Level"
+          }
+        },
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Stations Reporting"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "reference": {
+            "dimension": "day"
+          },
+          "direction": "ascending"
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "line"
+        }
+      ]
+    },
+    "How many stations are in each level band?": {
+      "question": "How many stations are in each level band?",
+      "description": "Stations by Level Band (daily mean vs typical range), in band order.",
+      "categories": [
+        "Tideline app"
+      ],
+      "dimensions": [
+        {
+          "key": "ord",
+          "reference": {
+            "dimension": "Level Band Order"
+          }
+        },
+        {
+          "key": "band",
+          "reference": {
+            "dimension": "Level Band"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Stations Reporting"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "reference": {
+            "dimension": "ord"
+          },
+          "direction": "ascending"
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "How many stations rose or fell day over day?": {
+      "question": "How many stations rose or fell day over day?",
+      "description": "Stations by Day over Day Trend bucket, in trend order.",
+      "categories": [
+        "Tideline app"
+      ],
+      "dimensions": [
+        {
+          "key": "ord",
+          "reference": {
+            "dimension": "Day over Day Trend Order"
+          }
+        },
+        {
+          "key": "trend",
+          "reference": {
+            "dimension": "Day over Day Trend"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Stations Reporting"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "reference": {
+            "dimension": "ord"
+          },
+          "direction": "ascending"
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "Which stations moved most day over day?": {
+      "question": "Which stations moved most day over day?",
+      "description": "Station day-over-day change in daily mean level, largest rise first.",
+      "categories": [
+        "Tideline app"
+      ],
+      "dimensions": [
+        {
+          "key": "st",
+          "reference": {
+            "dimension": "Station"
+          }
+        },
+        {
+          "key": "id",
+          "reference": {
+            "dimension": "Station ID"
+          }
+        },
+        {
+          "key": "river",
+          "reference": {
+            "dimension": "River"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "dod",
+          "reference": {
+            "measure": "Avg Day over Day Change"
+          }
+        },
+        {
+          "key": "pct",
+          "reference": {
+            "measure": "Median Day over Day Change Pct"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "reference": {
+            "measure": "dod"
+          },
+          "direction": "descending"
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    },
+    "Which rivers are rising?": {
+      "question": "Which rivers are rising?",
+      "description": "Median station day-over-day change per river, highest first.",
+      "categories": [
+        "Tideline app"
+      ],
+      "dimensions": [
+        {
+          "key": "river",
+          "reference": {
+            "dimension": "River"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "dod",
+          "reference": {
+            "measure": "Median Day over Day Change"
+          }
+        },
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Stations With Day Pair"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "reference": {
+            "measure": "dod"
+          },
+          "direction": "descending"
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "Which flood warnings are listed?": {
+      "question": "Which flood warnings are listed?",
+      "description": "Flood warnings and alerts by severity, with how many are still in force.",
+      "categories": [
+        "Tideline app"
+      ],
+      "dimensions": [
+        {
+          "key": "sev",
+          "reference": {
+            "dimension": "Warning Severity"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Warnings Listed"
+          }
+        },
+        {
+          "key": "live",
+          "reference": {
+            "measure": "Warnings in Force"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "reference": {
+            "measure": "n"
+          },
+          "direction": "descending"
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    }
+  }
+}

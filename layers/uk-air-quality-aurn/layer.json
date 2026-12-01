@@ -1,0 +1,1016 @@
+{
+  "$comment": "Reconstructed from the Astrato MCP read tools (views, fields, joins, names, descriptions, formats and stored questions). The full V3 snapshot and the Ossie export are returned only as MCP resource links, which the exporting client could not read, so formulas are given only where the build script states them (definition) and SQL view bodies are not included. See README.md.",
+  "fileVersion": 3,
+  "name": "UK Air Quality (AURN)",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Daily Readings": {
+      "description": "One row per site per day, 2019-2025: daily mean NO2, PM2.5, PM10, O3 (ug/m3), NO2 hourly max, O3 max 8h mean, derived DAQI index and band. Blanks are missing data. A SQL view over the DAILY table, plus year and month of the reading and four WHO band labels.",
+      "fields": {
+        "Year": {
+          "source": "Year",
+          "dataType": "int"
+        },
+        "Month": {
+          "source": "Month",
+          "dataType": "int"
+        },
+        "DAQI Band": {
+          "source": "DAQI Band",
+          "dataType": "string"
+        },
+        "Site Code": {
+          "source": "Site Code",
+          "dataType": "string"
+        },
+        "DAQI Index": {
+          "source": "DAQI Index",
+          "dataType": "int"
+        },
+        "O3 WHO Band": {
+          "source": "O3 WHO Band",
+          "dataType": "string"
+        },
+        "NO2 WHO Band": {
+          "source": "NO2 WHO Band",
+          "dataType": "string"
+        },
+        "Reading Date": {
+          "source": "Reading Date",
+          "dataType": "date"
+        },
+        "O3 Daily Mean": {
+          "source": "O3 Daily Mean",
+          "dataType": "float"
+        },
+        "PM10 WHO Band": {
+          "source": "PM10 WHO Band",
+          "dataType": "string"
+        },
+        "NO2 Daily Mean": {
+          "source": "NO2 Daily Mean",
+          "dataType": "float"
+        },
+        "NO2 Max Hourly": {
+          "source": "NO2 Max Hourly",
+          "dataType": "float"
+        },
+        "O3 Max 8h Mean": {
+          "source": "O3 Max 8h Mean",
+          "dataType": "float"
+        },
+        "PM2.5 WHO Band": {
+          "source": "PM2.5 WHO Band",
+          "dataType": "string"
+        },
+        "PM10 Daily Mean": {
+          "source": "PM10 Daily Mean",
+          "dataType": "float"
+        },
+        "PM2.5 Daily Mean": {
+          "source": "PM2.5 Daily Mean",
+          "dataType": "float"
+        }
+      },
+      "source": {
+        "type": "sql",
+        "sql": "-- SQL view body not exported; see schema/ddl.sql for its columns and the tables it reads"
+      }
+    },
+    "Sites": {
+      "description": "One row per Defra AURN monitoring site (UK-AIR): name, environment type, government region and location.",
+      "fields": {
+        "Region": {
+          "source": "REGION",
+          "dataType": "string"
+        },
+        "Latitude": {
+          "source": "LATITUDE",
+          "dataType": "float"
+        },
+        "Longitude": {
+          "source": "LONGITUDE",
+          "dataType": "float"
+        },
+        "Site Code": {
+          "source": "SITE_CODE",
+          "dataType": "string"
+        },
+        "Site Name": {
+          "source": "SITE_NAME",
+          "dataType": "string"
+        },
+        "UK-AIR ID": {
+          "source": "UKA_ID",
+          "dataType": "string"
+        },
+        "Environment Type": {
+          "source": "ENVIRONMENT_TYPE",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "SITES",
+        "schema": "YOUR_SCHEMA"
+      }
+    }
+  },
+  "joins": [
+    {
+      "views": [
+        "Daily Readings",
+        "Sites"
+      ],
+      "cardinality": "many-to-one",
+      "conditions": [
+        {
+          "operator": "equals",
+          "arguments": [
+            {
+              "reference": {
+                "view": "Daily Readings",
+                "field": "Site Code"
+              }
+            },
+            {
+              "reference": {
+                "view": "Sites",
+                "field": "Site Code"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dimensions": {
+    "DAQI Band": {
+      "description": "Derived DAQI band for the day: Low (1-3), Moderate (4-6), High (7-9), Very High (10).",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "DAQI Index Bucket": {
+      "description": "Daily DAQI index bucketed into its ten points (1-10).",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "Month": {
+      "description": "Calendar month number of the reading (1-12).",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "NO2 Band vs WHO": {
+      "description": "BUCKETED: NO2 24-hour mean banded against the WHO 2021 guideline (25 ug/m3) into ordered labels: 1 Within guideline (<=25), 2 Up to 1.5x, 3 1.5-2x, 4 2-3x, 5 Over 3x (>75). The leading number sorts them; null where no valid reading.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "NO2 Concentration Bucket": {
+      "description": "BUCKETED: NO2 24-hour mean in five equal buckets one WHO guideline (25 ug/m3) wide from 0 to 125, plus an outer bucket above. Each row reads as the value its bucket starts at.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "O3 Band vs WHO": {
+      "description": "BUCKETED: Ozone maximum 8-hour mean banded against the WHO 2021 guideline (100 ug/m3) into ordered labels: 1 Within guideline (<=100), 2 Up to 1.5x, 3 1.5-2x, 4 2-3x, 5 Over 3x (>300). The leading number sorts them; null where no valid reading.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "O3 Concentration Bucket": {
+      "description": "BUCKETED: Ozone maximum 8-hour mean in five equal buckets one WHO guideline (100 ug/m3) wide from 0 to 500, plus an outer bucket above. Each row reads as the value its bucket starts at.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "PM10 Band vs WHO": {
+      "description": "BUCKETED: PM10 24-hour mean banded against the WHO 2021 guideline (45 ug/m3) into ordered labels: 1 Within guideline (<=45), 2 Up to 1.5x, 3 1.5-2x, 4 2-3x, 5 Over 3x (>135). The leading number sorts them; null where no valid reading.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "PM10 Concentration Bucket": {
+      "description": "BUCKETED: PM10 24-hour mean in five equal buckets one WHO guideline (45 ug/m3) wide from 0 to 225, plus an outer bucket above. Each row reads as the value its bucket starts at.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "PM2.5 Band vs WHO": {
+      "description": "BUCKETED: PM2.5 24-hour mean banded against the WHO 2021 guideline (15 ug/m3) into ordered labels: 1 Within guideline (<=15), 2 Up to 1.5x, 3 1.5-2x, 4 2-3x, 5 Over 3x (>45). The leading number sorts them; null where no valid reading.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "PM2.5 Concentration Bucket": {
+      "description": "BUCKETED: PM2.5 24-hour mean in five equal buckets one WHO guideline (15 ug/m3) wide from 0 to 75, plus an outer bucket above. Each row reads as the value its bucket starts at.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "Reading Month Axis": {
+      "description": "Time axis over the reading date by calendar month, Jan 2019 - Dec 2025 (anchored at the last date in the data). Month-on-month measures compare each month with the one before.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "Reading Year Axis": {
+      "description": "Time axis over the reading date: calendar years 2019-2025 (anchored at 2025-12-31, the last date in the data). Year-on-year measures compare each year with the one before.",
+      "views": [
+        "Daily Readings"
+      ]
+    },
+    "Region": {
+      "description": "UK-AIR government region of the site (source text keeps HTML entities, e.g. &amp;).",
+      "views": [
+        "Sites"
+      ]
+    },
+    "Site": {
+      "description": "AURN monitoring site name.",
+      "views": [
+        "Sites"
+      ]
+    },
+    "Site Code": {
+      "description": "UK-AIR short site code (e.g. MY1).",
+      "views": [
+        "Sites"
+      ]
+    },
+    "Site Type": {
+      "description": "Site environment type: Urban Traffic, Urban Background, Rural Background, etc.",
+      "views": [
+        "Sites"
+      ]
+    },
+    "Year": {
+      "description": "Calendar year of the reading, 2019-2025.",
+      "views": [
+        "Daily Readings"
+      ]
+    }
+  },
+  "measures": {
+    "DAQI Mean MoM %": {
+      "description": "MONTH-ON-MONTH (not year-on-year): % change of the mean daily DAQI against the previous calendar month, on the Reading Month Axis time axis. Used where a monthly view is shown.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "DAQI Mean YoY %": {
+      "description": "YEAR-ON-YEAR: % change of the mean daily DAQI against the same measure one calendar year earlier, on the Reading Year Axis time axis. Negative is an improvement.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "Days at DAQI High or Worse": {
+      "description": "CONDITIONAL: site-days counted only where the derived DAQI index is 7 or more (High or Very High).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Days at DAQI High or Worse YoY %": {
+      "description": "YEAR-ON-YEAR: % change in site-days at DAQI 7+ against one calendar year earlier, on the time axis.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "Days at DAQI Moderate or Worse": {
+      "description": "CONDITIONAL: site-days counted only where the derived DAQI index is 4 or more.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Mean DAQI": {
+      "description": "Mean of the derived daily DAQI index (1-10) across site-days.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "0.00"
+      }
+    },
+    "Monitoring Sites": {
+      "description": "Distinct monitoring sites reporting.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "NO2 Days Above WHO 24h": {
+      "description": "CONDITIONAL: site-days counted only where the NO2 daily mean is above the WHO 2021 24-hour guideline (25 ug/m3).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "NO2 Mean": {
+      "description": "Nitrogen dioxide: mean of valid daily means, ug/m3 (a mean across site-days, not population weighted).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0.0"
+      }
+    },
+    "NO2 Mean MoM %": {
+      "description": "MONTH-ON-MONTH (not year-on-year): % change of the mean daily NO2 against the previous calendar month, on the Reading Month Axis time axis. Used where a monthly view is shown.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "NO2 Mean YoY %": {
+      "description": "YEAR-ON-YEAR: % change of the mean daily NO2 against the same measure one calendar year earlier, on the Reading Year Axis time axis. Negative is an improvement.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "NO2 Share of Days Above WHO 24h": {
+      "description": "CONDITIONAL share: site-days with NO2 daily mean above 25 ug/m3 divided by site-days with a valid NO2 reading.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "O3 Days Above WHO 8h": {
+      "description": "CONDITIONAL: site-days counted only where the ozone maximum 8-hour mean is above the WHO 2021 guideline (100 ug/m3).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "O3 Mean": {
+      "description": "Ozone: mean of valid daily means, ug/m3 (a mean across site-days, not population weighted).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0.0"
+      }
+    },
+    "O3 Mean MoM %": {
+      "description": "MONTH-ON-MONTH (not year-on-year): % change of the mean daily O3 against the previous calendar month, on the Reading Month Axis time axis. Used where a monthly view is shown.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "O3 Mean YoY %": {
+      "description": "YEAR-ON-YEAR: % change of the mean daily O3 against the same measure one calendar year earlier, on the Reading Year Axis time axis. Negative is an improvement.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "PM10 Days Above WHO 24h": {
+      "description": "CONDITIONAL: site-days counted only where the PM10 daily mean is above the WHO 2021 24-hour guideline (45 ug/m3).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "PM10 Mean": {
+      "description": "Particulate matter (PM10): mean of valid daily means, ug/m3 (a mean across site-days, not population weighted).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0.0"
+      }
+    },
+    "PM10 Mean MoM %": {
+      "description": "MONTH-ON-MONTH (not year-on-year): % change of the mean daily PM10 against the previous calendar month, on the Reading Month Axis time axis. Used where a monthly view is shown.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "PM10 Mean YoY %": {
+      "description": "YEAR-ON-YEAR: % change of the mean daily PM10 against the same measure one calendar year earlier, on the Reading Year Axis time axis. Negative is an improvement.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "PM10 Share of Days Above WHO 24h": {
+      "description": "CONDITIONAL share: site-days with PM10 daily mean above 45 ug/m3 divided by site-days with a valid PM10 reading.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "PM2.5 Days Above WHO 24h": {
+      "description": "CONDITIONAL: site-days counted only where the PM2.5 daily mean is above the WHO 2021 24-hour guideline (15 ug/m3).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "PM2.5 Mean": {
+      "description": "Fine particulate matter (PM2.5): mean of valid daily means, ug/m3 (a mean across site-days, not population weighted).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0.0"
+      }
+    },
+    "PM2.5 Mean MoM %": {
+      "description": "MONTH-ON-MONTH (not year-on-year): % change of the mean daily PM2.5 against the previous calendar month, on the Reading Month Axis time axis. Used where a monthly view is shown.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "PM2.5 Mean YoY %": {
+      "description": "YEAR-ON-YEAR: % change of the mean daily PM2.5 against the same measure one calendar year earlier, on the Reading Year Axis time axis. Negative is an improvement.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "+0.0%;-0.0%;0.0%"
+      }
+    },
+    "PM2.5 Share of Days Above WHO 24h": {
+      "description": "CONDITIONAL share: site-days with PM2.5 daily mean above 15 ug/m3 divided by site-days with a valid PM2.5 reading.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Share of Days Moderate or Worse": {
+      "description": "CONDITIONAL share: site-days with DAQI 4+ divided by site-days with a DAQI index.",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Site-Days": {
+      "description": "Number of site-day readings (rows).",
+      "views": [
+        "Daily Readings"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    }
+  },
+  "businessQuestions": {
+    "How did NO2 and PM2.5 change month on month?": {
+      "question": "How did NO2 and PM2.5 change month on month?",
+      "description": "Monthly mean NO2, PM2.5 and DAQI with % change against the previous month (month-on-month, not year-on-year).",
+      "categories": [
+        "UK air quality app"
+      ],
+      "dimensions": [
+        {
+          "key": "ax",
+          "reference": {
+            "dimension": "Reading Month Axis"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "no2",
+          "reference": {
+            "measure": "NO2 Mean MoM %"
+          }
+        },
+        {
+          "key": "pm25",
+          "reference": {
+            "measure": "PM2.5 Mean MoM %"
+          }
+        },
+        {
+          "key": "daqi",
+          "reference": {
+            "measure": "DAQI Mean MoM %"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "line"
+        }
+      ]
+    },
+    "How did each pollutant change year on year?": {
+      "question": "How did each pollutant change year on year?",
+      "description": "Annual mean of each pollutant and the DAQI with its % change against the previous calendar year (governed YoY measures on the Reading Year Axis).",
+      "categories": [
+        "UK air quality app"
+      ],
+      "dimensions": [
+        {
+          "key": "ax",
+          "reference": {
+            "dimension": "Reading Year Axis"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "no2",
+          "reference": {
+            "measure": "NO2 Mean YoY %"
+          }
+        },
+        {
+          "key": "pm25",
+          "reference": {
+            "measure": "PM2.5 Mean YoY %"
+          }
+        },
+        {
+          "key": "pm10",
+          "reference": {
+            "measure": "PM10 Mean YoY %"
+          }
+        },
+        {
+          "key": "o3",
+          "reference": {
+            "measure": "O3 Mean YoY %"
+          }
+        },
+        {
+          "key": "daqi",
+          "reference": {
+            "measure": "DAQI Mean YoY %"
+          }
+        },
+        {
+          "key": "high",
+          "reference": {
+            "measure": "Days at DAQI High or Worse YoY %"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    },
+    "How does air quality compare by region?": {
+      "question": "How does air quality compare by region?",
+      "description": "Monitoring sites, mean DAQI, NO2 and PM2.5, and site-days at DAQI High or worse by UK-AIR region.",
+      "categories": [
+        "UK air quality app"
+      ],
+      "dimensions": [
+        {
+          "key": "region",
+          "reference": {
+            "dimension": "Region"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "sites",
+          "reference": {
+            "measure": "Monitoring Sites"
+          }
+        },
+        {
+          "key": "daqi",
+          "reference": {
+            "measure": "Mean DAQI"
+          }
+        },
+        {
+          "key": "no2",
+          "reference": {
+            "measure": "NO2 Mean"
+          }
+        },
+        {
+          "key": "pm25",
+          "reference": {
+            "measure": "PM2.5 Mean"
+          }
+        },
+        {
+          "key": "high",
+          "reference": {
+            "measure": "Days at DAQI High or Worse"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "daqi"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "How does the network DAQI vary by month?": {
+      "question": "How does the network DAQI vary by month?",
+      "description": "Mean daily DAQI for every year and month: the monthly strip.",
+      "categories": [
+        "UK air quality app"
+      ],
+      "dimensions": [
+        {
+          "key": "year",
+          "reference": {
+            "dimension": "Year"
+          }
+        },
+        {
+          "key": "month",
+          "reference": {
+            "dimension": "Month"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "daqi",
+          "reference": {
+            "measure": "Mean DAQI"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "year"
+          }
+        },
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "month"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "heatmap"
+        }
+      ]
+    },
+    "How many days fall in each NO2 band against the WHO guideline?": {
+      "question": "How many days fall in each NO2 band against the WHO guideline?",
+      "description": "Site-days by NO2 daily mean band relative to the WHO 24-hour guideline (25 ug/m3), in band order.",
+      "categories": [
+        "UK air quality app"
+      ],
+      "dimensions": [
+        {
+          "key": "band",
+          "reference": {
+            "dimension": "NO2 Band vs WHO"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "days",
+          "reference": {
+            "measure": "Site-Days"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "band"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "How many days fall in each PM2.5 band against the WHO guideline?": {
+      "question": "How many days fall in each PM2.5 band against the WHO guideline?",
+      "description": "Site-days by PM2.5 daily mean band relative to the WHO 24-hour guideline (15 ug/m3), in band order.",
+      "categories": [
+        "UK air quality app"
+      ],
+      "dimensions": [
+        {
+          "key": "band",
+          "reference": {
+            "dimension": "PM2.5 Band vs WHO"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "days",
+          "reference": {
+            "measure": "Site-Days"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "band"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "What are the network headline air-quality figures each year?": {
+      "question": "What are the network headline air-quality figures each year?",
+      "description": "Sites reporting, mean DAQI, mean NO2/PM2.5/PM10/O3, share of days at Moderate DAQI or worse, and site-days at DAQI High or worse, per year. The KPI row.",
+      "categories": [
+        "UK air quality app"
+      ],
+      "dimensions": [
+        {
+          "key": "year",
+          "reference": {
+            "dimension": "Year"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "sites",
+          "reference": {
+            "measure": "Monitoring Sites"
+          }
+        },
+        {
+          "key": "daqi",
+          "reference": {
+            "measure": "Mean DAQI"
+          }
+        },
+        {
+          "key": "no2",
+          "reference": {
+            "measure": "NO2 Mean"
+          }
+        },
+        {
+          "key": "pm25",
+          "reference": {
+            "measure": "PM2.5 Mean"
+          }
+        },
+        {
+          "key": "pm10",
+          "reference": {
+            "measure": "PM10 Mean"
+          }
+        },
+        {
+          "key": "o3",
+          "reference": {
+            "measure": "O3 Mean"
+          }
+        },
+        {
+          "key": "mod",
+          "reference": {
+            "measure": "Share of Days Moderate or Worse"
+          }
+        },
+        {
+          "key": "high",
+          "reference": {
+            "measure": "Days at DAQI High or Worse"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "year"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "kpi"
+        }
+      ]
+    },
+    "Which sites are cleanest and most polluted?": {
+      "question": "Which sites are cleanest and most polluted?",
+      "description": "Per monitoring site: mean NO2, PM2.5, PM10, O3 and DAQI with site-days above WHO 24h guidelines.",
+      "categories": [
+        "UK air quality app"
+      ],
+      "dimensions": [
+        {
+          "key": "site",
+          "reference": {
+            "dimension": "Site"
+          }
+        },
+        {
+          "key": "code",
+          "reference": {
+            "dimension": "Site Code"
+          }
+        },
+        {
+          "key": "type",
+          "reference": {
+            "dimension": "Site Type"
+          }
+        },
+        {
+          "key": "region",
+          "reference": {
+            "dimension": "Region"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "no2",
+          "reference": {
+            "measure": "NO2 Mean"
+          }
+        },
+        {
+          "key": "pm25",
+          "reference": {
+            "measure": "PM2.5 Mean"
+          }
+        },
+        {
+          "key": "pm10",
+          "reference": {
+            "measure": "PM10 Mean"
+          }
+        },
+        {
+          "key": "o3",
+          "reference": {
+            "measure": "O3 Mean"
+          }
+        },
+        {
+          "key": "daqi",
+          "reference": {
+            "measure": "Mean DAQI"
+          }
+        },
+        {
+          "key": "no2x",
+          "reference": {
+            "measure": "NO2 Days Above WHO 24h"
+          }
+        }
+      ],
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "no2"
+          }
+        }
+      ],
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    }
+  }
+}

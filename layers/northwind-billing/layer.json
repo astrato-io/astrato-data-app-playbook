@@ -1,0 +1,650 @@
+{
+  "$comment": "Reconstructed from the Astrato MCP read tools and the CLI (views, fields, source columns, types, dimension and measure names, formats). Measure formulas are not included: the full V3 snapshot is returned only as an MCP resource link, which the exporting client could not read, and no build script states them. Descriptions are from the app's own notes. Renamed for this repository: the original layer named the fees field and measure after a payment provider; here they are Processing Fees. See README.md.",
+  "fileVersion": 3,
+  "name": "Northwind Billing (SaaS subscriptions)",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    }
+  },
+  "views": {
+    "Subscriptions": {
+      "description": "One row per customer per month (Nov 2023 to Oct 2026): plan, seats, MRR and its movement (new, expansion, contraction, churned), trial flags, invoiced, collected and refunded amounts, failed and recovered payments, disputes and processing fees, plus the customer's segment, region, country, channel, industry and signup cohort.",
+      "fields": {
+        "Mrr": {
+          "source": "mrr",
+          "dataType": "float"
+        },
+        "Plan": {
+          "source": "plan",
+          "dataType": "string"
+        },
+        "Seats": {
+          "source": "seats",
+          "dataType": "int"
+        },
+        "Region": {
+          "source": "region",
+          "dataType": "string"
+        },
+        "Status": {
+          "source": "status",
+          "dataType": "string"
+        },
+        "Channel": {
+          "source": "channel",
+          "dataType": "string"
+        },
+        "Country": {
+          "source": "country",
+          "dataType": "string"
+        },
+        "New Mrr": {
+          "source": "new_mrr",
+          "dataType": "float"
+        },
+        "Segment": {
+          "source": "segment",
+          "dataType": "string"
+        },
+        "Disputed": {
+          "source": "disputed",
+          "dataType": "int"
+        },
+        "Industry": {
+          "source": "industry",
+          "dataType": "string"
+        },
+        "Movement": {
+          "source": "movement",
+          "dataType": "string"
+        },
+        "Active Flag": {
+          "source": "active_flag",
+          "dataType": "int"
+        },
+        "Churned Mrr": {
+          "source": "churned_mrr",
+          "dataType": "float"
+        },
+        "Customer ID": {
+          "source": "customer_id",
+          "dataType": "string"
+        },
+        "Month Label": {
+          "source": "month_label",
+          "dataType": "string"
+        },
+        "Month Start": {
+          "source": "month_start",
+          "dataType": "date"
+        },
+        "Signup Plan": {
+          "source": "signup_plan",
+          "dataType": "string"
+        },
+        "Processing Fees": {
+          "source": "processing_fees",
+          "dataType": "float"
+        },
+        "Churn Reason": {
+          "source": "churn_reason",
+          "dataType": "string"
+        },
+        "Churned Flag": {
+          "source": "churned_flag",
+          "dataType": "int"
+        },
+        "Signup Month": {
+          "source": "signup_month",
+          "dataType": "date"
+        },
+        "Customer Name": {
+          "source": "customer_name",
+          "dataType": "string"
+        },
+        "Expansion Mrr": {
+          "source": "expansion_mrr",
+          "dataType": "float"
+        },
+        "Tenure Months": {
+          "source": "tenure_months",
+          "dataType": "int"
+        },
+        "Trial Started": {
+          "source": "trial_started",
+          "dataType": "int"
+        },
+        "Payment Method": {
+          "source": "payment_method",
+          "dataType": "string"
+        },
+        "Contraction Mrr": {
+          "source": "contraction_mrr",
+          "dataType": "float"
+        },
+        "Failed Payments": {
+          "source": "failed_payments",
+          "dataType": "int"
+        },
+        "Invoiced Amount": {
+          "source": "invoiced_amount",
+          "dataType": "float"
+        },
+        "Refunded Amount": {
+          "source": "refunded_amount",
+          "dataType": "float"
+        },
+        "Subscription ID": {
+          "source": "subscription_id",
+          "dataType": "string"
+        },
+        "Trial Converted": {
+          "source": "trial_converted",
+          "dataType": "int"
+        },
+        "Billing Interval": {
+          "source": "billing_interval",
+          "dataType": "string"
+        },
+        "Collected Amount": {
+          "source": "collected_amount",
+          "dataType": "float"
+        },
+        "New Customer Flag": {
+          "source": "new_customer_flag",
+          "dataType": "int"
+        },
+        "Recovered Payments": {
+          "source": "recovered_payments",
+          "dataType": "int"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "subscription_months",
+        "schema": "your_schema"
+      }
+    },
+    "Price Proposals": {
+      "description": "One row per price-change proposal written by the Submit price proposal workflow, with its decision written by Decide price proposal. Empty until the app writes to it.",
+      "fields": {
+        "Plan": {
+          "source": "plan",
+          "dataType": "string"
+        },
+        "Status": {
+          "source": "status",
+          "dataType": "string"
+        },
+        "Mrr Today": {
+          "source": "mrr_today",
+          "dataType": "float"
+        },
+        "Decided At": {
+          "source": "decided_at",
+          "dataType": "timestamp"
+        },
+        "Decided By": {
+          "source": "decided_by",
+          "dataType": "string"
+        },
+        "Mrr Change": {
+          "source": "mrr_change",
+          "dataType": "float"
+        },
+        "Proposal ID": {
+          "source": "proposal_id",
+          "dataType": "string"
+        },
+        "Submitted At": {
+          "source": "submitted_at",
+          "dataType": "timestamp"
+        },
+        "Submitted By": {
+          "source": "submitted_by",
+          "dataType": "string"
+        },
+        "Projected Mrr": {
+          "source": "projected_mrr",
+          "dataType": "float"
+        },
+        "Extra Churn Pct": {
+          "source": "extra_churn_pct",
+          "dataType": "float"
+        },
+        "Price Change Pct": {
+          "source": "price_change_pct",
+          "dataType": "float"
+        },
+        "Accounts Affected": {
+          "source": "accounts_affected",
+          "dataType": "int"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "price_proposals",
+        "schema": "your_schema"
+      }
+    },
+    "Dunning Actions": {
+      "description": "One row per action taken on a failed payment (retry the charge, send the update-card email, offer 10% off), written by the Log dunning action workflow. Empty until the app writes to it.",
+      "fields": {
+        "Mrr": {
+          "source": "mrr",
+          "dataType": "float"
+        },
+        "Plan": {
+          "source": "plan",
+          "dataType": "string"
+        },
+        "Action": {
+          "source": "action",
+          "dataType": "string"
+        },
+        "Outcome": {
+          "source": "outcome",
+          "dataType": "string"
+        },
+        "Acted At": {
+          "source": "acted_at",
+          "dataType": "timestamp"
+        },
+        "Acted By": {
+          "source": "acted_by",
+          "dataType": "string"
+        },
+        "Action ID": {
+          "source": "action_id",
+          "dataType": "string"
+        },
+        "Customer ID": {
+          "source": "customer_id",
+          "dataType": "string"
+        },
+        "Billing Month": {
+          "source": "billing_month",
+          "dataType": "string"
+        },
+        "Customer Name": {
+          "source": "customer_name",
+          "dataType": "string"
+        }
+      },
+      "source": {
+        "type": "table",
+        "table": "dunning_actions",
+        "schema": "your_schema"
+      }
+    }
+  },
+  "joins": [],
+  "dimensions": {
+    "Month": {
+      "description": "Calendar month of the subscription row (Month Start).",
+      "views": [
+        "Subscriptions"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Subscriptions",
+          "field": "Month Start"
+        }
+      }
+    },
+    "Signup Cohort": {
+      "description": "Month the customer signed up (Signup Month).",
+      "views": [
+        "Subscriptions"
+      ],
+      "definition": {
+        "kind": "field",
+        "field": {
+          "view": "Subscriptions",
+          "field": "Signup Month"
+        }
+      }
+    }
+  },
+  "measures": {
+    "Active Customers": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "ARPA": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "ARR": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Churned Customers": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Churned MRR": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Collected": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Collection Rate": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Contraction MRR": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Disputes": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Expansion MRR": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Failed Payments": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Gross MRR Churn Rate": {
+      "description": "Churned plus contraction MRR as a share of opening MRR.",
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "0.00%"
+      }
+    },
+    "Invoiced": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Logged Actions": {
+      "views": [
+        "Dunning Actions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Logged MRR": {
+      "views": [
+        "Dunning Actions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Logo Churn Rate": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "0.00%"
+      }
+    },
+    "Lost to Churn": {
+      "description": "Churned MRR as a negative number, for the MRR bridge.",
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Lost to Contraction": {
+      "description": "Contraction MRR as a negative number, for the MRR bridge.",
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "MRR": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Net New MRR": {
+      "description": "New + expansion - contraction - churned MRR.",
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Net Revenue Collected": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Net Revenue Retention": {
+      "description": "Opening MRR plus expansion, less contraction and churn, over opening MRR.",
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "New Customers": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "New MRR": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Opening MRR": {
+      "description": "Derived as MRR - New MRR - Expansion MRR + Contraction MRR + Churned MRR, so the churn and retention rates work for any month and any filter.",
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Payment Failure Rate": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Processing Fees": {
+      "description": "Card and bank-debit processing fees on collected payments.",
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Proposals": {
+      "views": [
+        "Price Proposals"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Proposed MRR Change": {
+      "views": [
+        "Price Proposals"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Recovered Payments": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Recovery Rate": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Refunds": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "$#,##0"
+      }
+    },
+    "Total Seats": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Trial Conversion Rate": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Trials Converted": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Trials Started": {
+      "views": [
+        "Subscriptions"
+      ],
+      "format": {
+        "pattern": "#,##0"
+      }
+    }
+  },
+  "businessQuestions": {},
+  "dataActions": {
+    "Log dunning action": {
+      "description": "Records one action on a failed payment. Inserts into Dunning Actions with the signed-in user as acted_by.",
+      "arguments": [
+        "customerId",
+        "customerName",
+        "plan",
+        "billingMonth",
+        "mrr",
+        "action"
+      ]
+    },
+    "Submit price proposal": {
+      "description": "Submits a price-change scenario for approval. Inserts into Price Proposals with status Submitted and the signed-in user as submitted_by.",
+      "arguments": [
+        "plan",
+        "priceChangePct",
+        "extraChurnPct",
+        "accountsAffected",
+        "mrrToday",
+        "projectedMrr"
+      ]
+    },
+    "Decide price proposal": {
+      "description": "Approves or declines a submitted proposal. Refuses a proposal that is already decided; nothing is saved on a refusal.",
+      "arguments": [
+        "proposalId",
+        "decision"
+      ]
+    }
+  }
+}

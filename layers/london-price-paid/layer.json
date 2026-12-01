@@ -1,0 +1,1970 @@
+{
+  "fileVersion": 3,
+  "name": "London House Prices (Price Paid)",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    },
+    "calendar": {
+      "dayNames": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "monthNames": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December"
+      ],
+      "dayNamesAbbr": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "monthNamesAbbr": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "timezone": "Europe/London"
+  },
+  "views": {
+    "Sales": {
+      "description": "One row per registered residential sale in Greater London, 2023-2025 (HM Land Registry Price Paid Data), every source column under a business name plus derived fields (outlier flag and reason, year/month/quarter/half-year, title-case borough, \"street, borough\" label, label columns for codes, a price band label and Sale Count = 1). In the original layer this is a custom SQL view over the raw Price Paid table; here it reads a table holding the same columns (see schema/ddl.sql and README.md).",
+      "source": {
+        "type": "table",
+        "table": "PRICE_PAID_SALES",
+        "schema": "YOUR_SCHEMA",
+        "database": "YOUR_DATABASE"
+      },
+      "fields": {
+        "Town": {
+          "source": "Town",
+          "dataType": "string"
+        },
+        "Price": {
+          "source": "Price",
+          "dataType": "int"
+        },
+        "County": {
+          "source": "County",
+          "dataType": "string"
+        },
+        "Latitude": {
+          "source": "Latitude",
+          "dataType": "float"
+        },
+        "Locality": {
+          "source": "Locality",
+          "dataType": "string"
+        },
+        "Postcode": {
+          "source": "Postcode",
+          "dataType": "string"
+        },
+        "Longitude": {
+          "source": "Longitude",
+          "dataType": "float"
+        },
+        "Sale Date": {
+          "source": "Sale Date",
+          "dataType": "date"
+        },
+        "Sale Year": {
+          "source": "Sale Year",
+          "dataType": "int"
+        },
+        "Is Outlier": {
+          "source": "Is Outlier",
+          "dataType": "int"
+        },
+        "Sale Count": {
+          "source": "Sale Count",
+          "dataType": "int"
+        },
+        "Sale Month": {
+          "source": "Sale Month",
+          "dataType": "date"
+        },
+        "Street Name": {
+          "source": "Street Name",
+          "dataType": "string"
+        },
+        "Tenure Code": {
+          "source": "Tenure Code",
+          "dataType": "string"
+        },
+        "Borough Name": {
+          "source": "Borough Name",
+          "dataType": "string"
+        },
+        "Flat or Unit": {
+          "source": "Flat or Unit",
+          "dataType": "string"
+        },
+        "PPD Category": {
+          "source": "PPD Category",
+          "dataType": "string"
+        },
+        "Sale Quarter": {
+          "source": "Sale Quarter",
+          "dataType": "string"
+        },
+        "Tenure Label": {
+          "source": "Tenure Label",
+          "dataType": "string"
+        },
+        "Outlier Label": {
+          "source": "Outlier Label",
+          "dataType": "string"
+        },
+        "New Build Flag": {
+          "source": "New Build Flag",
+          "dataType": "string"
+        },
+        "Outlier Reason": {
+          "source": "Outlier Reason",
+          "dataType": "string"
+        },
+        "Sale Half-Year": {
+          "source": "Sale Half-Year",
+          "dataType": "string"
+        },
+        "Transaction ID": {
+          "source": "Transaction ID",
+          "dataType": "string"
+        },
+        "New Build Label": {
+          "source": "New Build Label",
+          "dataType": "string"
+        },
+        "Price Band Label": {
+          "source": "Price Band Label",
+          "dataType": "string"
+        },
+        "District Code Name": {
+          "source": "District Code Name",
+          "dataType": "string"
+        },
+        "Property Type Code": {
+          "source": "Property Type Code",
+          "dataType": "string"
+        },
+        "Street and Borough": {
+          "source": "Street and Borough",
+          "dataType": "string"
+        },
+        "Property Type Label": {
+          "source": "Property Type Label",
+          "dataType": "string"
+        },
+        "Sale Category Label": {
+          "source": "Sale Category Label",
+          "dataType": "string"
+        },
+        "House Number or Name": {
+          "source": "House Number or Name",
+          "dataType": "string"
+        }
+      }
+    }
+  },
+  "joins": [],
+  "dimensions": {
+    "Borough": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Borough Name"
+      },
+      "resultType": "string",
+      "description": "London borough (local authority district) of the property, title case."
+    },
+    "Location Drill": {
+      "kind": "drillthrough",
+      "levels": [
+        {
+          "reference": {
+            "dimension": "Borough"
+          }
+        },
+        {
+          "reference": {
+            "dimension": "Street"
+          }
+        },
+        {
+          "reference": {
+            "dimension": "Postcode"
+          }
+        }
+      ],
+      "description": "Drill from borough to street to postcode."
+    },
+    "New Build": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "New Build Label"
+      },
+      "resultType": "string",
+      "description": "New build (flag Y) or Established."
+    },
+    "Outlier Flag": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Outlier Label"
+      },
+      "resultType": "string",
+      "description": "Flagged outlier when: price under £1,000 or more than 5 robust deviations (median/MAD of log price) from the borough median; or above £100m; or PPD category B (additional price paid) at £5m+; or a bulk sale (3+ sales at the same price, day and street) at £1m+. Otherwise Normal sale."
+    },
+    "Outlier Reason": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Outlier Reason"
+      },
+      "resultType": "string",
+      "description": "Which outlier clause flagged the sale (first that applies); empty for normal sales."
+    },
+    "Postcode": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Postcode"
+      },
+      "resultType": "string",
+      "description": "Full postcode of the property."
+    },
+    "Price Band": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Price Band Label"
+      },
+      "resultType": "string",
+      "description": "Sale price banded into four labelled, ordered bands: 1. Under £250k, 2. £250k–£500k, 3. £500k–£1m, 4. £1m and over. The number prefix keeps them in order."
+    },
+    "Price Bucket (£250k steps)": {
+      "kind": "bucket",
+      "bucketing": {
+        "buckets": 8,
+        "bucketNo": false,
+        "maxValue": 2000000,
+        "minValue": 0,
+        "outerBuckets": true
+      },
+      "reference": {
+        "view": "Sales",
+        "field": "Price"
+      },
+      "resultType": "float",
+      "description": "Sale price in eight equal £250k buckets from £0 to £2m, plus outer buckets below £0 and for £2m and over. Each row reads as the value its bucket starts at."
+    },
+    "Property Type": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Property Type Label"
+      },
+      "resultType": "string",
+      "description": "Detached, Semi-detached, Terraced, Flat (incl. maisonette) or Other, from the D/S/T/F/O code."
+    },
+    "Sale Category": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Sale Category Label"
+      },
+      "resultType": "string",
+      "description": "Standard sale (PPD category A) or Additional (B: repossessions, buy-to-let, transfers to non-private individuals)."
+    },
+    "Sale Half-Year": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Sale Half-Year"
+      },
+      "resultType": "string",
+      "description": "Half-year of completion, e.g. 2025 H2."
+    },
+    "Sale Month": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Sale Month"
+      },
+      "resultType": "date",
+      "dateLevel": "month",
+      "format": {
+        "pattern": "mmm yyyy"
+      },
+      "description": "First day of the month of completion."
+    },
+    "Sale Period (2024)": {
+      "kind": "periodAxis",
+      "periodAxis": {
+        "level": "year",
+        "period": "currentYear",
+        "sources": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Date"
+            }
+          }
+        ],
+        "periodEnd": "fixed",
+        "periodEndDate": "2024-12-31"
+      },
+      "resultType": "date",
+      "description": "Time axis: calendar 2024, compared with 2023."
+    },
+    "Sale Period (latest quarter)": {
+      "kind": "periodAxis",
+      "periodAxis": {
+        "level": "quarter",
+        "period": "currentQuarter",
+        "sources": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Date"
+            }
+          }
+        ],
+        "periodEnd": "fixed",
+        "periodEndDate": "2025-12-31"
+      },
+      "resultType": "date",
+      "description": "Time axis: the latest quarter (2025 Q4), compared with the quarter before (2025 Q3)."
+    },
+    "Sale Period (latest year)": {
+      "kind": "periodAxis",
+      "periodAxis": {
+        "level": "year",
+        "period": "currentYear",
+        "sources": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Date"
+            }
+          }
+        ],
+        "periodEnd": "fixed",
+        "periodEndDate": "2025-12-31"
+      },
+      "resultType": "date",
+      "description": "Time axis: calendar 2025, the latest full year in the data, compared with 2024. Anchored at 2025-12-31 because the data ends there."
+    },
+    "Sale Quarter": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Sale Quarter"
+      },
+      "resultType": "string",
+      "description": "Calendar quarter of completion, e.g. 2025 Q4."
+    },
+    "Sale Year": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Sale Year"
+      },
+      "resultType": "int",
+      "format": {
+        "pattern": "0"
+      },
+      "description": "Calendar year of completion (2023-2025)."
+    },
+    "Street": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Street and Borough"
+      },
+      "resultType": "string",
+      "description": "Street and borough, e.g. 'Cathles Road, Wandsworth': street names repeat across boroughs, so the borough disambiguates."
+    },
+    "Tenure": {
+      "kind": "field",
+      "reference": {
+        "view": "Sales",
+        "field": "Tenure Label"
+      },
+      "resultType": "string",
+      "description": "Freehold or Leasehold."
+    }
+  },
+  "measures": {
+    "Average Price": {
+      "description": "Mean sale price. Conditional: only sales where Is Outlier = 0 (the mean is very sensitive to outliers).",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Price"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "£#,##0"
+      }
+    },
+    "Average Price QoQ %": {
+      "description": "Not year on year: mean sale price (outliers excluded) in 2025 Q4 against 2025 Q3.",
+      "categories": [
+        "Period comparison"
+      ],
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Price"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "0.0%"
+      },
+      "periodComparison": {
+        "type": "growth",
+        "reference": {
+          "dimension": "Sale Period (latest quarter)"
+        }
+      }
+    },
+    "Average Price YoY %": {
+      "description": "Year on year: mean sale price (outliers excluded) in 2025 against 2024, as % change. Governed on the time axis Sale Period (latest year). Median-based YoY cannot be stored: the engine has no period-comparison semantics for MEDIAN, so the app derives median change from per-year Median Price.",
+      "categories": [
+        "Period comparison"
+      ],
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "AVG",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Price"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "0.0%"
+      },
+      "periodComparison": {
+        "type": "growth",
+        "reference": {
+          "dimension": "Sale Period (latest year)"
+        }
+      }
+    },
+    "Flagged Outliers": {
+      "description": "Conditional: counts only sales where Is Outlier = 1 (price under £1,000 or more than 5 robust deviations (median/MAD of log price) from the borough median; or above £100m; or PPD category B (additional price paid) at £5m+; or a bulk sale (3+ sales at the same price, day and street) at £1m+).",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 1,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Freehold Sales": {
+      "description": "Conditional: counts only sales where Tenure Code = F (freehold) and Is Outlier = 0.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1} AND {f2}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Tenure Code"
+                }
+              },
+              {
+                "value": "F",
+                "dataType": "string"
+              }
+            ]
+          },
+          "f2": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Freehold Share": {
+      "description": "Conditional share: sales where Tenure Code = F (freehold), divided by all sales; both exclude flagged outliers.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1} AND {f2}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Tenure Code"
+                }
+              },
+              {
+                "value": "F",
+                "dataType": "string"
+              }
+            ]
+          },
+          "f2": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Freehold Share (all)": {
+      "description": "Conditional share: sales where Tenure Code = F (freehold), divided by all sales; flagged outliers included.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Tenure Code"
+                }
+              },
+              {
+                "value": "F",
+                "dataType": "string"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Median Price": {
+      "description": "Median sale price. Conditional: only sales where Is Outlier = 0.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "MEDIAN",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Price"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "£#,##0"
+      }
+    },
+    "Median Price (all)": {
+      "description": "Median sale price over every sale, flagged outliers included.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "MEDIAN",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Price"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "£#,##0"
+      }
+    },
+    "New-build Sales": {
+      "description": "Conditional: counts only sales where New Build Flag = Y and Is Outlier = 0.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1} AND {f2}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "New Build Flag"
+                }
+              },
+              {
+                "value": "Y",
+                "dataType": "string"
+              }
+            ]
+          },
+          "f2": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "New-build Sales (all)": {
+      "description": "Conditional: counts only sales where New Build Flag = Y, flagged outliers included.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "New Build Flag"
+                }
+              },
+              {
+                "value": "Y",
+                "dataType": "string"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "New-build Share": {
+      "description": "Conditional share: sales where New Build Flag = Y, divided by all sales; both exclude flagged outliers.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1} AND {f2}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "New Build Flag"
+                }
+              },
+              {
+                "value": "Y",
+                "dataType": "string"
+              }
+            ]
+          },
+          "f2": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Sales": {
+      "description": "Number of registered sales. Conditional: counts only sales where Is Outlier = 0 (flagged outliers excluded).",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Sales (all)": {
+      "description": "Number of registered sales, including flagged outliers.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Sales 2024 vs 2023 %": {
+      "description": "Number of sales (outliers excluded) in 2024 against 2023, as % change.",
+      "categories": [
+        "Period comparison"
+      ],
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "0.0%"
+      },
+      "periodComparison": {
+        "type": "growth",
+        "reference": {
+          "dimension": "Sale Period (2024)"
+        }
+      }
+    },
+    "Sales QoQ %": {
+      "description": "Not year on year: number of sales (outliers excluded) in 2025 Q4 against 2025 Q3, as % change.",
+      "categories": [
+        "Period comparison"
+      ],
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "0.0%"
+      },
+      "periodComparison": {
+        "type": "growth",
+        "reference": {
+          "dimension": "Sale Period (latest quarter)"
+        }
+      }
+    },
+    "Sales YoY %": {
+      "description": "Year on year: number of sales (outliers excluded) in 2025 against 2024, as % change.",
+      "categories": [
+        "Period comparison"
+      ],
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "0.0%"
+      },
+      "periodComparison": {
+        "type": "growth",
+        "reference": {
+          "dimension": "Sale Period (latest year)"
+        }
+      }
+    },
+    "Sales YoY % (all)": {
+      "description": "Year on year: number of sales in 2025 against 2024, flagged outliers included, as % change.",
+      "categories": [
+        "Period comparison"
+      ],
+      "resultType": "float",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "0.0%"
+      },
+      "periodComparison": {
+        "type": "growth",
+        "reference": {
+          "dimension": "Sale Period (latest year)"
+        }
+      }
+    },
+    "Sales £1m+": {
+      "description": "Conditional: counts only sales where Price >= £1,000,000 and Is Outlier = 0.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1} AND {f2}",
+          "f1": {
+            "operator": "greaterThanOrEqual",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Price"
+                }
+              },
+              {
+                "value": 1000000,
+                "dataType": "int"
+              }
+            ]
+          },
+          "f2": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "#,##0"
+      }
+    },
+    "Share £1m+": {
+      "description": "Conditional share: sales where Price >= £1,000,000, divided by all sales; both exclude flagged outliers.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1} AND {f2}",
+          "f1": {
+            "operator": "greaterThanOrEqual",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Price"
+                }
+              },
+              {
+                "value": 1000000,
+                "dataType": "int"
+              }
+            ]
+          },
+          "f2": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Share £1m+ (all)": {
+      "description": "Conditional share: sales where Price >= £1,000,000, divided by all sales; flagged outliers included.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "float",
+      "expression": "{m1} / {m2}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "greaterThanOrEqual",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Price"
+                }
+              },
+              {
+                "value": 1000000,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "m2": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Sale Count"
+            }
+          }
+        ]
+      },
+      "format": {
+        "pattern": "0.0%"
+      }
+    },
+    "Total Value": {
+      "description": "Sum of sale prices. Conditional: only sales where Is Outlier = 0.",
+      "categories": [
+        "Price Paid"
+      ],
+      "resultType": "int",
+      "expression": "{m1}",
+      "m1": {
+        "aggregate": "SUM",
+        "arguments": [
+          {
+            "reference": {
+              "view": "Sales",
+              "field": "Price"
+            }
+          }
+        ],
+        "filter": {
+          "expression": "{f1}",
+          "f1": {
+            "operator": "equals",
+            "arguments": [
+              {
+                "reference": {
+                  "view": "Sales",
+                  "field": "Is Outlier"
+                }
+              },
+              {
+                "value": 0,
+                "dataType": "int"
+              }
+            ]
+          }
+        }
+      },
+      "format": {
+        "pattern": "£#,##0"
+      }
+    }
+  },
+  "udfs": {},
+  "businessQuestions": {
+    "How are sale prices distributed in £250k buckets?": {
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "d_bk"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Sales"
+          }
+        }
+      ],
+      "question": "How are sale prices distributed in £250k buckets?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_bk",
+          "reference": {
+            "dimension": "Price Bucket (£250k steps)"
+          }
+        }
+      ],
+      "description": "Sales per £250k price bucket from £0 to £2m and over, lowest first.",
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "How common are £1m+, new-build and freehold sales by borough?": {
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "s1m"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "s1m",
+          "reference": {
+            "measure": "Share £1m+"
+          }
+        },
+        {
+          "key": "nb",
+          "reference": {
+            "measure": "New-build Sales"
+          }
+        },
+        {
+          "key": "fh",
+          "reference": {
+            "measure": "Freehold Share"
+          }
+        }
+      ],
+      "question": "How common are £1m+, new-build and freehold sales by borough?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_b",
+          "reference": {
+            "dimension": "Borough"
+          }
+        }
+      ],
+      "description": "Conditional measures per borough: share of sales at £1m or more, new-build sales and freehold share, outliers excluded.",
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    },
+    "How did median price and sales volume change year on year?": {
+      "measures": [
+        {
+          "key": "avg",
+          "reference": {
+            "measure": "Average Price"
+          }
+        },
+        {
+          "key": "avgyoy",
+          "reference": {
+            "measure": "Average Price YoY %"
+          }
+        },
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Sales"
+          }
+        },
+        {
+          "key": "nyoy",
+          "reference": {
+            "measure": "Sales YoY %"
+          }
+        }
+      ],
+      "question": "How did median price and sales volume change year on year?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_axis",
+          "reference": {
+            "dimension": "Sale Period (latest year)"
+          }
+        }
+      ],
+      "description": "Governed year on year, 2025 against 2024 (time axis Sale Period (latest year)), outliers excluded: sales volume and average price change. Median price is not on this question: its year-on-year change is derived in the app from per-year medians because the engine cannot compare MEDIAN across periods.",
+      "preferredCharts": [
+        {
+          "type": "kpi"
+        }
+      ]
+    },
+    "How did the latest quarter compare with the one before?": {
+      "measures": [
+        {
+          "key": "avg",
+          "reference": {
+            "measure": "Average Price"
+          }
+        },
+        {
+          "key": "avgqoq",
+          "reference": {
+            "measure": "Average Price QoQ %"
+          }
+        },
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Sales"
+          }
+        },
+        {
+          "key": "nqoq",
+          "reference": {
+            "measure": "Sales QoQ %"
+          }
+        }
+      ],
+      "question": "How did the latest quarter compare with the one before?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_q",
+          "reference": {
+            "dimension": "Sale Period (latest quarter)"
+          }
+        }
+      ],
+      "description": "Not year on year: average price and sales in 2025 Q4 against 2025 Q3 (time axis Sale Period (latest quarter)). The fallback where a year-on-year comparison is not possible.",
+      "preferredCharts": [
+        {
+          "type": "kpi"
+        }
+      ]
+    },
+    "How do sales split across price bands?": {
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "d_band"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Sales"
+          }
+        }
+      ],
+      "question": "How do sales split across price bands?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_band",
+          "reference": {
+            "dimension": "Price Band"
+          }
+        }
+      ],
+      "description": "Sales in the four labelled price bands, in band order.",
+      "preferredCharts": [
+        {
+          "type": "bar"
+        }
+      ]
+    },
+    "How has the median price moved month by month?": {
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "d_m"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "med",
+          "reference": {
+            "measure": "Median Price"
+          }
+        },
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Sales"
+          }
+        }
+      ],
+      "question": "How has the median price moved month by month?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_m",
+          "reference": {
+            "dimension": "Sale Month"
+          }
+        }
+      ],
+      "description": "Median price and sales for every month 2023-2025, oldest first. Trend chart.",
+      "preferredCharts": [
+        {
+          "type": "line"
+        }
+      ]
+    },
+    "How many sales are flagged as outliers, by borough?": {
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "out"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "out",
+          "reference": {
+            "measure": "Flagged Outliers"
+          }
+        },
+        {
+          "key": "all",
+          "reference": {
+            "measure": "Sales (all)"
+          }
+        }
+      ],
+      "question": "How many sales are flagged as outliers, by borough?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_b",
+          "reference": {
+            "dimension": "Borough"
+          }
+        }
+      ],
+      "description": "Flagged outliers against all sales per borough, most outliers first.",
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    },
+    "What are the headline London sale price figures?": {
+      "orderBy": [
+        {
+          "direction": "ascending",
+          "reference": {
+            "dimension": "d_year"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "med",
+          "reference": {
+            "measure": "Median Price"
+          }
+        },
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Sales"
+          }
+        },
+        {
+          "key": "out",
+          "reference": {
+            "measure": "Flagged Outliers"
+          }
+        },
+        {
+          "key": "s1m",
+          "reference": {
+            "measure": "Share £1m+"
+          }
+        },
+        {
+          "key": "nb",
+          "reference": {
+            "measure": "New-build Sales"
+          }
+        },
+        {
+          "key": "fh",
+          "reference": {
+            "measure": "Freehold Share"
+          }
+        }
+      ],
+      "question": "What are the headline London sale price figures?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_year",
+          "reference": {
+            "dimension": "Sale Year"
+          }
+        }
+      ],
+      "description": "Median price, sales, flagged outliers and the conditional shares (£1m+, new build, freehold) for the sales in view; outliers excluded. Headline KPI row.",
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    },
+    "Which are the priciest streets?": {
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "med"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "med",
+          "reference": {
+            "measure": "Median Price"
+          }
+        },
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Sales"
+          }
+        }
+      ],
+      "question": "Which are the priciest streets?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_s",
+          "reference": {
+            "dimension": "Street"
+          }
+        }
+      ],
+      "description": "Median price and sales per street (street, borough), priciest first. Filter to 5+ sales when reading.",
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    },
+    "Which boroughs are most expensive, and how did they change year on year?": {
+      "orderBy": [
+        {
+          "direction": "descending",
+          "reference": {
+            "measure": "avg"
+          }
+        }
+      ],
+      "measures": [
+        {
+          "key": "avg",
+          "reference": {
+            "measure": "Average Price"
+          }
+        },
+        {
+          "key": "n",
+          "reference": {
+            "measure": "Sales"
+          }
+        },
+        {
+          "key": "avgyoy",
+          "reference": {
+            "measure": "Average Price YoY %"
+          }
+        },
+        {
+          "key": "nyoy",
+          "reference": {
+            "measure": "Sales YoY %"
+          }
+        }
+      ],
+      "question": "Which boroughs are most expensive, and how did they change year on year?",
+      "categories": [
+        "London house prices app"
+      ],
+      "dimensions": [
+        {
+          "key": "d_axis",
+          "reference": {
+            "dimension": "Sale Period (latest year)"
+          }
+        },
+        {
+          "key": "d_b",
+          "reference": {
+            "dimension": "Borough"
+          }
+        }
+      ],
+      "description": "Every borough's 2025 average price and sales with the governed year-on-year change in sales and average price against 2024, priciest first. Borough table and map.",
+      "preferredCharts": [
+        {
+          "type": "table"
+        }
+      ]
+    }
+  },
+  "layout": {}
+}

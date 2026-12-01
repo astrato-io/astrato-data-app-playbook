@@ -1,0 +1,210 @@
+# Partial Apache Ossie projection of "UK Air Quality (AURN)", written from the layer's MCP read tools.
+# Only plain-aggregate metrics are included; conditional, ratio and period-comparison measures are
+# in layer.json by name, description and format. Not included here: DAQI Mean MoM %, DAQI Mean YoY %, Days at DAQI High or Worse, Days at DAQI High or Worse YoY %, Days at DAQI Moderate or Worse, NO2 Days Above WHO 24h, NO2 Mean MoM %, NO2 Mean YoY %, NO2 Share of Days Above WHO 24h, O3 Days Above WHO 8h, O3 Mean MoM %, O3 Mean YoY %, PM10 Days Above WHO 24h, PM10 Mean MoM %, PM10 Mean YoY %, PM10 Share of Days Above WHO 24h, PM2.5 Days Above WHO 24h, PM2.5 Mean MoM %, PM2.5 Mean YoY %, PM2.5 Share of Days Above WHO 24h, Share of Days Moderate or Worse.
+version: 0.1.1
+name: UK Air Quality (AURN)
+datasets:
+  - name: Daily Readings
+    source: -- SQL view, body not exported (see schema/ddl.sql)
+    description: "One row per site per day, 2019-2025: daily mean NO2, PM2.5, PM10, O3 (ug/m3), NO2 hourly max, O3 max 8h
+      mean, derived DAQI index and band. Blanks are missing data. A SQL view over the DAILY table, plus year and month
+      of the reading and four WHO band labels."
+    fields:
+      - name: Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Year"'
+      - name: Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Month"'
+      - name: DAQI Band
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAQI Band"'
+        dimension: {}
+      - name: Site Code
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Site Code"'
+        dimension: {}
+      - name: DAQI Index
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DAQI Index"'
+      - name: O3 WHO Band
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"O3 WHO Band"'
+        dimension: {}
+      - name: NO2 WHO Band
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NO2 WHO Band"'
+        dimension: {}
+      - name: Reading Date
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"Reading Date"'
+        dimension: {}
+      - name: O3 Daily Mean
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"O3 Daily Mean"'
+      - name: PM10 WHO Band
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PM10 WHO Band"'
+        dimension: {}
+      - name: NO2 Daily Mean
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NO2 Daily Mean"'
+      - name: NO2 Max Hourly
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NO2 Max Hourly"'
+      - name: O3 Max 8h Mean
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"O3 Max 8h Mean"'
+      - name: PM2.5 WHO Band
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PM2.5 WHO Band"'
+        dimension: {}
+      - name: PM10 Daily Mean
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PM10 Daily Mean"'
+      - name: PM2.5 Daily Mean
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PM2.5 Daily Mean"'
+  - name: Sites
+    source: '"YOUR_SCHEMA"."SITES"'
+    description: "One row per Defra AURN monitoring site (UK-AIR): name, environment type, government region and location."
+    fields:
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+        dimension: {}
+      - name: Latitude
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LATITUDE"'
+      - name: Longitude
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LONGITUDE"'
+      - name: Site Code
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SITE_CODE"'
+        dimension: {}
+      - name: Site Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SITE_NAME"'
+        dimension: {}
+      - name: UK-AIR ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"UKA_ID"'
+        dimension: {}
+      - name: Environment Type
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ENVIRONMENT_TYPE"'
+        dimension: {}
+relationships:
+  - name: relationship_1_Daily Readings_to_Sites
+    from: Daily Readings
+    to: Sites
+    from_columns:
+      - Site Code
+    to_columns:
+      - Site Code
+metrics:
+  - name: Mean DAQI
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("DAQI Index")
+    description: Mean of the derived daily DAQI index (1-10) across site-days.
+    ai_context:
+      instructions: Mean of the derived daily DAQI index (1-10) across site-days.
+  - name: Monitoring Sites
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(DISTINCT "Site Code")
+    description: Distinct monitoring sites reporting.
+    ai_context:
+      instructions: Distinct monitoring sites reporting.
+  - name: NO2 Mean
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("NO2 Daily Mean")
+    description: "Nitrogen dioxide: mean of valid daily means, ug/m3 (a mean across site-days, not population weighted)."
+    ai_context:
+      instructions: "Nitrogen dioxide: mean of valid daily means, ug/m3 (a mean across site-days, not population weighted)."
+  - name: O3 Mean
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("O3 Daily Mean")
+    description: "Ozone: mean of valid daily means, ug/m3 (a mean across site-days, not population weighted)."
+    ai_context:
+      instructions: "Ozone: mean of valid daily means, ug/m3 (a mean across site-days, not population weighted)."
+  - name: PM10 Mean
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("PM10 Daily Mean")
+    description: "Particulate matter (PM10): mean of valid daily means, ug/m3 (a mean across site-days, not population weighted)."
+    ai_context:
+      instructions: "Particulate matter (PM10): mean of valid daily means, ug/m3 (a mean across site-days, not population weighted)."
+  - name: PM2.5 Mean
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("PM2.5 Daily Mean")
+    description: "Fine particulate matter (PM2.5): mean of valid daily means, ug/m3 (a mean across site-days, not population
+      weighted)."
+    ai_context:
+      instructions: "Fine particulate matter (PM2.5): mean of valid daily means, ug/m3 (a mean across site-days, not
+        population weighted)."
+  - name: Site-Days
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(*)
+    description: Number of site-day readings (rows).
+    ai_context:
+      instructions: Number of site-day readings (rows).

@@ -1,0 +1,51 @@
+slug: companies-house-mapped
+title: Companies House, Mapped
+company: None (public Companies House Basic Company Data)
+layer: companies-house-towns
+summary: >-
+  Company age and incorporation trends in 12 English towns from the Companies House register, for
+  a local economic development officer asking how established a town's businesses are, which
+  sectors are growing, and where new companies cluster. A side column of KPIs and six native
+  objects beside a full-height postcode map, all on one selection.
+industry: public-sector
+function: strategy
+persona: Local economic development officer
+archetype: explorer
+look: >-
+  light, a government-service look: blue header band with the service name and an "unofficial"
+  note, grey page, square controls with a yellow focus ring, a sticky filter row; left column of
+  KPIs and cards, right a Leaflet map pinned full height with postcode clusters sized by companies
+  and coloured pale to dark blue by median age
+tabs:
+  - Side column — how old are this town's companies, how many are established or new, and how did incorporations change? (headline, four KPIs, four conditional KPIs with their rule printed)
+  - Charts — age bands, a 5-year age distribution, incorporations per year, status mix, sector mix with YoY and the oldest companies still registered, each click-to-filter
+  - Map — where do the town's companies cluster, and how old are they there? (click a cluster to filter the page to its postcodes)
+patterns: [selection-bar]
+charts: [bar, line, table]
+interactions: [click-to-filter, selection-bar]
+workflows: []
+writeback: false
+exports: [csv]
+objects: 6  # age bands, 5-year age distribution, incorporations per year, status mix, sector mix with YoY, oldest companies; KPIs and the map come from governed queries
+start_here:
+  - project/src/app.ts — the page, the six native objects, the KPI queries, filters and map clicks as selections, the CSV export
+  - project/src/queries.ts — runtime queries, and remapping chart selections on stored dimensions onto their raw fields
+  - project/src/map.ts — postcode clusters per zoom, sized and coloured from one governed query
+capabilities:
+  - map — project/src/map.ts:36
+stealable:
+  - "Chart clicks select on a stored dimension, which the runtime query API refuses as a filter: selectionFilters remaps each one onto the raw field behind it — project/src/queries.ts:42"
+  - "Filters and map clicks written as selections on the raw fields behind the dimensions, so charts, KPIs and the map share one selection — project/src/app.ts:116"
+  - "KPIs in three small parallel queries painted as each arrives, so a slow period comparison never holds back the counts — project/src/app.ts:161"
+  - "Period comparison where YoY is unfair: 2026 is a part year, so YoY compares 2025 with 2024 and the rolling 12 months is labelled \"not YoY\" — project/src/config.ts:54"
+  - "Postcodes clustered into a screen-sized grid at each zoom, sized by companies and coloured by a company-weighted median age — project/src/map.ts:58"
+  - "Download companies by postcode (CSV): the map's own query under the current selections — project/src/app.ts:246"
+caveats:
+  - "Public data: a seeded sample of 5,000 live companies in each of 12 towns from the Companies House register of 1 Oct 2026; town sizes are not proportional and counts are of the sample."
+  - "No dissolved companies in the extract, so there is no survival or failure rate (the page says so); ages are ages of survivors."
+  - "The map colours a cluster by a company-weighted mean of postcode medians, not a true median."
+  - "The incorporations-per-year axis is crowded (1869 onwards). No image export."
+  - "The live app's header carries a government-service logo; this copy replaces it with a plain wordmark. The rest of the look is unchanged."
+  - "Runs on @astrato-io/visualizations 0.8, app-runtime 0.8 and sdk 0.7 with Vite and TypeScript."
+  - "The layer files were written from MCP read tools, not the engine's V3 export: they carry names, descriptions, formats and stored questions, not the measure formulas (see the layer README)."
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

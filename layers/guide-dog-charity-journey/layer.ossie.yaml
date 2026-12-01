@@ -1,0 +1,4750 @@
+version: 0.1.1
+name: Guide Dogs Journey (illustrative)
+datasets:
+  - name: Campaigns
+    source: '"YOUR_SCHEMA"."FACT_CAMPAIGN"'
+    fields:
+      - name: Campaign
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CAMPAIGN"'
+      - name: Channel
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CHANNEL"'
+      - name: Income Gbp
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"INCOME_GBP"'
+      - name: Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTH"'
+      - name: New Supporters
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NEW_SUPPORTERS"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+      - name: Responses
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"RESPONSES"'
+      - name: Spend Gbp
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SPEND_GBP"'
+      - name: Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YEAR"'
+  - name: Dogs
+    source: '"YOUR_SCHEMA"."FACT_DOGS"'
+    fields:
+      - name: Born Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BORN_MONTH"'
+      - name: Breed
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BREED"'
+      - name: Dog ID
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOG_ID"'
+      - name: Dog Name
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOG_NAME"'
+      - name: Months In Stage
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTHS_IN_STAGE"'
+      - name: Months In Training
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTHS_IN_TRAINING"'
+      - name: Programme
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROGRAMME"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+      - name: Stage
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STAGE"'
+      - name: Stage Since Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STAGE_SINCE_MONTH"'
+      - name: Withdrawal Reason
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WITHDRAWAL_REASON"'
+  - name: Income
+    source: '"YOUR_SCHEMA"."FACT_INCOME"'
+    fields:
+      - name: Fundraising Cost Gbp
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"FUNDRAISING_COST_GBP"'
+      - name: Gifts
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"GIFTS"'
+      - name: Income Gbp
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"INCOME_GBP"'
+      - name: Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTH"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+      - name: Stream
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STREAM"'
+      - name: Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YEAR"'
+      - name: Income Stream
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STREAM"'
+        dimension: {}
+  - name: Matching
+    source: '"YOUR_SCHEMA"."FACT_MATCHING"'
+    fields:
+      - name: Clients Waiting
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CLIENTS_WAITING"'
+      - name: Dogs Matched
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOGS_MATCHED"'
+      - name: Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTH"'
+      - name: New Applicants
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NEW_APPLICANTS"'
+      - name: Programme
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROGRAMME"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+      - name: Working Partnerships
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WORKING_PARTNERSHIPS"'
+      - name: Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YEAR"'
+  - name: Pipeline
+    source: '"YOUR_SCHEMA"."FACT_PIPELINE"'
+    fields:
+      - name: Breed
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"BREED"'
+      - name: Dogs Awaiting Match
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOGS_AWAITING_MATCH"'
+      - name: Dogs In Raising
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOGS_IN_RAISING"'
+      - name: Dogs In Training
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOGS_IN_TRAINING"'
+      - name: Entered Training
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ENTERED_TRAINING"'
+      - name: Matched
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MATCHED"'
+      - name: Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTH"'
+      - name: Months Birth To Qualified Sum
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTHS_BIRTH_TO_QUALIFIED_SUM"'
+      - name: Months In Training Sum
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTHS_IN_TRAINING_SUM"'
+      - name: Months Waiting For Match Sum
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTHS_WAITING_FOR_MATCH_SUM"'
+      - name: Placed With Raisers
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PLACED_WITH_RAISERS"'
+      - name: Programme
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROGRAMME"'
+      - name: Puppies Born
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PUPPIES_BORN"'
+      - name: Qualified
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"QUALIFIED"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+      - name: Withdrawn Raising
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WITHDRAWN_RAISING"'
+      - name: Withdrawn Training
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WITHDRAWN_TRAINING"'
+      - name: Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YEAR"'
+  - name: Plan
+    source: '"YOUR_SCHEMA"."FACT_PLAN"'
+    fields:
+      - name: Applicants Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"APPLICANTS_BASE"'
+      - name: Capacity Qualified Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CAPACITY_QUALIFIED_BASE"'
+      - name: Dogs Ready Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"DOGS_READY_BASE"'
+      - name: Other Income Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OTHER_INCOME_BASE"'
+      - name: Overhead Cost Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OVERHEAD_COST_BASE"'
+      - name: Programme
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PROGRAMME"'
+      - name: Puppies Bred Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PUPPIES_BRED_BASE"'
+      - name: Puppy Cost Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PUPPY_COST_BASE"'
+      - name: Qualified Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"QUALIFIED_BASE"'
+      - name: Ready Qualified Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"READY_QUALIFIED_BASE"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+      - name: Regular Giving Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGULAR_GIVING_BASE"'
+      - name: Trainer Capacity Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TRAINER_CAPACITY_BASE"'
+      - name: Training Cost Base
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"TRAINING_COST_BASE"'
+      - name: Waiting Start
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WAITING_START"'
+  - name: Services
+    source: '"YOUR_SCHEMA"."FACT_SERVICES"'
+    fields:
+      - name: Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTH"'
+      - name: People Supported
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"PEOPLE_SUPPORTED"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+      - name: Service
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SERVICE"'
+      - name: Sessions
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SESSIONS"'
+      - name: Waiting
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"WAITING"'
+      - name: Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YEAR"'
+  - name: Supporters
+    source: '"YOUR_SCHEMA"."FACT_SUPPORTERS"'
+    fields:
+      - name: Closing
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"CLOSING"'
+      - name: Lapsed
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LAPSED"'
+      - name: Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTH"'
+      - name: New Supporters
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"NEW_SUPPORTERS"'
+      - name: Opening
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"OPENING"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+      - name: Supporter Type
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"SUPPORTER_TYPE"'
+      - name: Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YEAR"'
+  - name: Volunteers
+    source: '"YOUR_SCHEMA"."FACT_VOLUNTEERS"'
+    fields:
+      - name: Active Volunteers
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ACTIVE_VOLUNTEERS"'
+      - name: Hours
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"HOURS"'
+      - name: Leavers
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"LEAVERS"'
+      - name: Month
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"MONTH"'
+      - name: Region
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"REGION"'
+      - name: Role
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"ROLE"'
+      - name: Starters
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"STARTERS"'
+      - name: Year
+        expression:
+          dialects:
+            - dialect: SNOWFLAKE
+              expression: '"YEAR"'
+metrics:
+  - name: Active Volunteers
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v9_ACTIVE_VOLUNTEERS")
+    description: Active volunteers at month end. A snapshot.
+    ai_context:
+      instructions: Active volunteers at month end. A snapshot.
+  - name: Average Months in Stage
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: AVG("v2_MONTHS_IN_STAGE")
+    description: Average months a dog has been in its current stage.
+    ai_context:
+      instructions: Average months a dog has been in its current stage.
+  - name: Campaign Cost per Pound
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_SPEND_GBP") / NULLIF(SUM("v1_INCOME_GBP"), 0)
+    description: Campaign spend per pound of income raised.
+    ai_context:
+      instructions: Campaign spend per pound of income raised.
+  - name: Campaign Income
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_INCOME_GBP")
+    description: Income attributed to campaigns, in pounds.
+    ai_context:
+      instructions: Income attributed to campaigns, in pounds.
+  - name: Campaign New Supporters
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_NEW_SUPPORTERS")
+    description: New supporters recruited by campaigns.
+    ai_context:
+      instructions: New supporters recruited by campaigns.
+  - name: Campaign Return per Pound
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_INCOME_GBP") / NULLIF(SUM("v1_SPEND_GBP"), 0)
+    description: Campaign income per pound spent.
+    ai_context:
+      instructions: Campaign income per pound spent.
+  - name: Campaign Spend
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_SPEND_GBP")
+    description: Campaign spend in pounds.
+    ai_context:
+      instructions: Campaign spend in pounds.
+  - name: Clients Waiting
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v4_CLIENTS_WAITING")
+    description: People waiting for a dog at month end. A snapshot.
+    ai_context:
+      instructions: People waiting for a dog at month end. A snapshot.
+  - name: Cost per Pound Raised
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_FUNDRAISING_COST_GBP") / NULLIF(SUM("v3_INCOME_GBP"), 0)
+    description: 'Fundraising cost divided by income: pence spent to raise each pound.'
+    ai_context:
+      instructions: 'Fundraising cost divided by income: pence spent to raise each pound.'
+  - name: Dog Count
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: COUNT(DISTINCT "v2_DOG_ID")
+    description: Dogs in the register.
+    ai_context:
+      instructions: Dogs in the register.
+  - name: Dogs Awaiting Match
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_DOGS_AWAITING_MATCH")
+    description: Qualified dogs waiting to be matched at month end. A snapshot.
+    ai_context:
+      instructions: Qualified dogs waiting to be matched at month end. A snapshot.
+  - name: Dogs Matched
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_MATCHED")
+    description: Dogs matched with a person.
+    ai_context:
+      instructions: Dogs matched with a person.
+  - name: Dogs in Raising
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_DOGS_IN_RAISING")
+    description: Dogs with puppy raisers at month end. A snapshot.
+    ai_context:
+      instructions: Dogs with puppy raisers at month end. A snapshot.
+  - name: Dogs in Training
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_DOGS_IN_TRAINING")
+    description: Dogs in training at month end. A snapshot.
+    ai_context:
+      instructions: Dogs in training at month end. A snapshot.
+  - name: Entered Training
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_ENTERED_TRAINING")
+    description: Dogs starting formal training.
+    ai_context:
+      instructions: Dogs starting formal training.
+  - name: Fundraising Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_FUNDRAISING_COST_GBP")
+    description: Cost of raising the income, in pounds.
+    ai_context:
+      instructions: Cost of raising the income, in pounds.
+  - name: Gifts
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_GIFTS")
+    description: Number of gifts received.
+    ai_context:
+      instructions: Number of gifts received.
+  - name: Monthly Attrition (%)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v8_LAPSED") / NULLIF(SUM("v8_OPENING"), 0)
+    description: Lapsed supporters divided by opening supporters, averaged over the months in view.
+    ai_context:
+      instructions: Lapsed supporters divided by opening supporters, averaged over the months in view.
+  - name: Months Birth to Qualified
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_MONTHS_BIRTH_TO_QUALIFIED_SUM") / NULLIF(SUM("v5_QUALIFIED"), 0)
+    description: Average months from birth to qualification.
+    ai_context:
+      instructions: Average months from birth to qualification.
+  - name: Months Waiting for Match
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_MONTHS_WAITING_FOR_MATCH_SUM") / NULLIF(SUM("v5_MATCHED"), 0)
+    description: Average months a qualified dog waits to be matched.
+    ai_context:
+      instructions: Average months a qualified dog waits to be matched.
+  - name: Months in Training
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_MONTHS_IN_TRAINING_SUM") / NULLIF(SUM("v5_QUALIFIED"), 0)
+    description: Average months in training for dogs that qualified.
+    ai_context:
+      instructions: Average months in training for dogs that qualified.
+  - name: New Applicants
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v4_NEW_APPLICANTS")
+    description: People newly approved for a dog.
+    ai_context:
+      instructions: People newly approved for a dog.
+  - name: Opening Supporters
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v8_OPENING")
+    description: Supporters at the start of the month.
+    ai_context:
+      instructions: Supporters at the start of the month.
+  - name: People Supported
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v7_PEOPLE_SUPPORTED")
+    description: People supported in the month.
+    ai_context:
+      instructions: People supported in the month.
+  - name: People Waiting for Service
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v7_WAITING")
+    description: People waiting for a service at month end.
+    ai_context:
+      instructions: People waiting for a service at month end.
+  - name: Placed with Raisers
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_PLACED_WITH_RAISERS")
+    description: Puppies placed with volunteer puppy raisers.
+    ai_context:
+      instructions: Puppies placed with volunteer puppy raisers.
+  - name: Plan Applicants
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_APPLICANTS_BASE")
+    description: Baseline new applicants in the next 12 months.
+    ai_context:
+      instructions: Baseline new applicants in the next 12 months.
+  - name: Plan Capacity Qualified
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_CAPACITY_QUALIFIED_BASE")
+    description: Qualified dogs if trainers worked at full capacity at the current pass rate.
+    ai_context:
+      instructions: Qualified dogs if trainers worked at full capacity at the current pass rate.
+  - name: Plan Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Plan Cost uses advanced semantics that Apache Ossie cannot represent as
+            one reusable metric expression. The engine-generated query below is context for people and AI agents; it is
+            not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE((SUM("v6_PUPPY_COST_BASE")), (SUM("v6_TRAINING_COST_BASE")),
+            (SUM("v6_OVERHEAD_COST_BASE"))) IS NULL THEN NULL ELSE COALESCE((SUM("v6_PUPPY_COST_BASE")), 0) +
+            COALESCE((SUM("v6_TRAINING_COST_BASE")), 0) + COALESCE((SUM("v6_OVERHEAD_COST_BASE")), 0) END AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_PUPPY_COST_BASE", "v6_TRAINING_COST_BASE", "v6_OVERHEAD_COST_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.PUPPY_COST_BASE AS "v6_PUPPY_COST_BASE",
+
+            --       v6.TRAINING_COST_BASE AS "v6_TRAINING_COST_BASE",
+
+            --       v6.OVERHEAD_COST_BASE AS "v6_OVERHEAD_COST_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Baseline cost to deliver for the next 12 months.
+    ai_context:
+      instructions: Baseline cost to deliver for the next 12 months.
+  - name: Plan Dogs Matched
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Plan Dogs Matched uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_QUALIFIED_BASE")) * 0.920000 AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_QUALIFIED_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.QUALIFIED_BASE AS "v6_QUALIFIED_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: 'Baseline dogs matched: 92% of qualified dogs are matched within the year.'
+    ai_context:
+      instructions: 'Baseline dogs matched: 92% of qualified dogs are matched within the year.'
+  - name: Plan Dogs Ready
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_DOGS_READY_BASE")
+    description: Baseline dogs reaching training age.
+    ai_context:
+      instructions: Baseline dogs reaching training age.
+  - name: Plan Funding Gap
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Plan Funding Gap uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE((SUM("v6_PUPPY_COST_BASE")), (SUM("v6_TRAINING_COST_BASE")),
+            (SUM("v6_OVERHEAD_COST_BASE")), (SUM("v6_REGULAR_GIVING_BASE")), (SUM("v6_OTHER_INCOME_BASE"))) IS NULL THEN
+            NULL ELSE COALESCE((SUM("v6_PUPPY_COST_BASE")), 0) + COALESCE((SUM("v6_TRAINING_COST_BASE")), 0) +
+            COALESCE((SUM("v6_OVERHEAD_COST_BASE")), 0) - COALESCE((SUM("v6_REGULAR_GIVING_BASE")), 0) -
+            COALESCE((SUM("v6_OTHER_INCOME_BASE")), 0) END AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_PUPPY_COST_BASE", "v6_TRAINING_COST_BASE", "v6_OVERHEAD_COST_BASE", "v6_REGULAR_GIVING_BASE",
+            "v6_OTHER_INCOME_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.PUPPY_COST_BASE AS "v6_PUPPY_COST_BASE",
+
+            --       v6.TRAINING_COST_BASE AS "v6_TRAINING_COST_BASE",
+
+            --       v6.OVERHEAD_COST_BASE AS "v6_OVERHEAD_COST_BASE",
+
+            --       v6.REGULAR_GIVING_BASE AS "v6_REGULAR_GIVING_BASE",
+
+            --       v6.OTHER_INCOME_BASE AS "v6_OTHER_INCOME_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Baseline cost to deliver less baseline income (positive means a shortfall).
+    ai_context:
+      instructions: Baseline cost to deliver less baseline income (positive means a shortfall).
+  - name: Plan Income
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Plan Income uses advanced semantics that Apache Ossie cannot represent as
+            one reusable metric expression. The engine-generated query below is context for people and AI agents; it is
+            not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE((SUM("v6_REGULAR_GIVING_BASE")), (SUM("v6_OTHER_INCOME_BASE"))) IS NULL THEN NULL
+            ELSE COALESCE((SUM("v6_REGULAR_GIVING_BASE")), 0) + COALESCE((SUM("v6_OTHER_INCOME_BASE")), 0) END AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_REGULAR_GIVING_BASE", "v6_OTHER_INCOME_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.REGULAR_GIVING_BASE AS "v6_REGULAR_GIVING_BASE",
+
+            --       v6.OTHER_INCOME_BASE AS "v6_OTHER_INCOME_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Baseline income for the next 12 months.
+    ai_context:
+      instructions: Baseline income for the next 12 months.
+  - name: Plan Other Income
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_OTHER_INCOME_BASE")
+    description: Baseline income other than regular giving, next 12 months.
+    ai_context:
+      instructions: Baseline income other than regular giving, next 12 months.
+  - name: Plan Overhead
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_OVERHEAD_COST_BASE")
+    description: Baseline fixed cost of services, support and fundraising.
+    ai_context:
+      instructions: Baseline fixed cost of services, support and fundraising.
+  - name: Plan Puppies Bred
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_PUPPIES_BRED_BASE")
+    description: Baseline puppies bred in the next 12 months.
+    ai_context:
+      instructions: Baseline puppies bred in the next 12 months.
+  - name: Plan Puppy Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_PUPPY_COST_BASE")
+    description: Baseline cost of breeding and raising puppies.
+    ai_context:
+      instructions: Baseline cost of breeding and raising puppies.
+  - name: Plan Qualified Dogs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_QUALIFIED_BASE")
+    description: Baseline qualified dogs in the next 12 months.
+    ai_context:
+      instructions: Baseline qualified dogs in the next 12 months.
+  - name: Plan Ready Qualified
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_READY_QUALIFIED_BASE")
+    description: Qualified dogs if every dog ready were trained at the current pass rate.
+    ai_context:
+      instructions: Qualified dogs if every dog ready were trained at the current pass rate.
+  - name: Plan Regular Giving
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_REGULAR_GIVING_BASE")
+    description: Baseline regular giving income, next 12 months.
+    ai_context:
+      instructions: Baseline regular giving income, next 12 months.
+  - name: Plan Trainer Capacity
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_TRAINER_CAPACITY_BASE")
+    description: Baseline dogs the trainers can take through training in 12 months.
+    ai_context:
+      instructions: Baseline dogs the trainers can take through training in 12 months.
+  - name: Plan Training Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_TRAINING_COST_BASE")
+    description: Baseline cost of the training capacity.
+    ai_context:
+      instructions: Baseline cost of the training capacity.
+  - name: Plan Waiting End
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Plan Waiting End uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE((SUM("v6_WAITING_START")), (SUM("v6_APPLICANTS_BASE")), (SUM("v6_QUALIFIED_BASE")) *
+            0.920000) IS NULL THEN NULL ELSE COALESCE((SUM("v6_WAITING_START")), 0) +
+            COALESCE((SUM("v6_APPLICANTS_BASE")), 0) - COALESCE((SUM("v6_QUALIFIED_BASE")) * 0.920000, 0) END AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_WAITING_START", "v6_APPLICANTS_BASE", "v6_QUALIFIED_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.WAITING_START AS "v6_WAITING_START",
+
+            --       v6.APPLICANTS_BASE AS "v6_APPLICANTS_BASE",
+
+            --       v6.QUALIFIED_BASE AS "v6_QUALIFIED_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: 'Baseline people waiting at the end of the plan year: waiting at start plus applicants less 92% of qualified dogs.'
+    ai_context:
+      instructions: >-
+        Baseline people waiting at the end of the plan year: waiting at start plus applicants less 92% of qualified
+        dogs.
+  - name: Plan Waiting Start
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v6_WAITING_START")
+    description: People waiting for a dog at the start of the plan year.
+    ai_context:
+      instructions: People waiting for a dog at the start of the plan year.
+  - name: Puppies Born
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_PUPPIES_BORN")
+    description: Puppies born into the breeding programme.
+    ai_context:
+      instructions: Puppies born into the breeding programme.
+  - name: Qualified Dogs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_QUALIFIED")
+    description: Dogs that passed training.
+    ai_context:
+      instructions: Dogs that passed training.
+  - name: Raising Success (%)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            SUM("v5_ENTERED_TRAINING") / NULLIF((CASE WHEN COALESCE(SUM("v5_ENTERED_TRAINING"),
+            SUM("v5_WITHDRAWN_RAISING")) IS NULL THEN NULL ELSE COALESCE(SUM("v5_ENTERED_TRAINING"), 0) +
+            COALESCE(SUM("v5_WITHDRAWN_RAISING"), 0) END), 0)
+    description: Dogs entering training divided by those entering plus those withdrawn in raising.
+    ai_context:
+      instructions: Dogs entering training divided by those entering plus those withdrawn in raising.
+  - name: Responses
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v1_RESPONSES")
+    description: Responses to campaigns.
+    ai_context:
+      instructions: Responses to campaigns.
+  - name: Scenario Capacity Qualified
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Capacity Qualified uses advanced semantics that Apache Ossie
+            cannot represent as one reusable metric expression. The engine-generated query below is context for people
+            and AI agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_CAPACITY_QUALIFIED_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_CAPACITY_QUALIFIED_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.CAPACITY_QUALIFIED_BASE AS "v6_CAPACITY_QUALIFIED_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Qualified dogs if trainers worked at full capacity, after the capacity change.
+    ai_context:
+      instructions: Qualified dogs if trainers worked at full capacity, after the capacity change.
+  - name: Scenario Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Cost uses advanced semantics that Apache Ossie cannot represent
+            as one reusable metric expression. The engine-generated query below is context for people and AI agents; it
+            is not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE(SUM("v6_PUPPY_COST_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))),
+            SUM("v6_TRAINING_COST_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), SUM("v6_OVERHEAD_COST_BASE")) IS
+            NULL THEN NULL ELSE COALESCE(SUM("v6_PUPPY_COST_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) +
+            COALESCE(SUM("v6_TRAINING_COST_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) +
+            COALESCE(SUM("v6_OVERHEAD_COST_BASE"), 0) END AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_PUPPY_COST_BASE", "v6_TRAINING_COST_BASE", "v6_OVERHEAD_COST_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.PUPPY_COST_BASE AS "v6_PUPPY_COST_BASE",
+
+            --       v6.TRAINING_COST_BASE AS "v6_TRAINING_COST_BASE",
+
+            --       v6.OVERHEAD_COST_BASE AS "v6_OVERHEAD_COST_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Scenario cost to deliver for the next 12 months.
+    ai_context:
+      instructions: Scenario cost to deliver for the next 12 months.
+  - name: Scenario Dogs Ready
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Dogs Ready uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_DOGS_READY_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_DOGS_READY_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.DOGS_READY_BASE AS "v6_DOGS_READY_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Dogs reaching training age after the puppies-bred change.
+    ai_context:
+      instructions: Dogs reaching training age after the puppies-bred change.
+  - name: Scenario Funding Gap
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Funding Gap uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE(SUM("v6_PUPPY_COST_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))),
+            SUM("v6_TRAINING_COST_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), SUM("v6_OVERHEAD_COST_BASE"),
+            SUM("v6_REGULAR_GIVING_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * ((1 - COALESCE(0 * 0.006000, 0))),
+            SUM("v6_OTHER_INCOME_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))) IS NULL THEN NULL ELSE
+            COALESCE(SUM("v6_PUPPY_COST_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) +
+            COALESCE(SUM("v6_TRAINING_COST_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) +
+            COALESCE(SUM("v6_OVERHEAD_COST_BASE"), 0) - COALESCE(SUM("v6_REGULAR_GIVING_BASE") * ((1 + COALESCE(0 /
+            NULLIF(100, 0), 0))) * ((1 - COALESCE(0 * 0.006000, 0))), 0) - COALESCE(SUM("v6_OTHER_INCOME_BASE") * ((1 +
+            COALESCE(0 / NULLIF(100, 0), 0))), 0) END AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_PUPPY_COST_BASE", "v6_TRAINING_COST_BASE", "v6_OVERHEAD_COST_BASE", "v6_REGULAR_GIVING_BASE",
+            "v6_OTHER_INCOME_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.PUPPY_COST_BASE AS "v6_PUPPY_COST_BASE",
+
+            --       v6.TRAINING_COST_BASE AS "v6_TRAINING_COST_BASE",
+
+            --       v6.OVERHEAD_COST_BASE AS "v6_OVERHEAD_COST_BASE",
+
+            --       v6.REGULAR_GIVING_BASE AS "v6_REGULAR_GIVING_BASE",
+
+            --       v6.OTHER_INCOME_BASE AS "v6_OTHER_INCOME_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Scenario cost to deliver less scenario income (positive means a shortfall).
+    ai_context:
+      instructions: Scenario cost to deliver less scenario income (positive means a shortfall).
+  - name: Scenario Income
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Income uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE(SUM("v6_REGULAR_GIVING_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * ((1 -
+            COALESCE(0 * 0.006000, 0))), SUM("v6_OTHER_INCOME_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))) IS NULL
+            THEN NULL ELSE COALESCE(SUM("v6_REGULAR_GIVING_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * ((1 -
+            COALESCE(0 * 0.006000, 0))), 0) + COALESCE(SUM("v6_OTHER_INCOME_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0),
+            0))), 0) END AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_REGULAR_GIVING_BASE", "v6_OTHER_INCOME_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.REGULAR_GIVING_BASE AS "v6_REGULAR_GIVING_BASE",
+
+            --       v6.OTHER_INCOME_BASE AS "v6_OTHER_INCOME_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Scenario income for the next 12 months.
+    ai_context:
+      instructions: Scenario income for the next 12 months.
+  - name: Scenario Other Income
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Other Income uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_OTHER_INCOME_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_OTHER_INCOME_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.OTHER_INCOME_BASE AS "v6_OTHER_INCOME_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Income other than regular giving after the fundraising uplift.
+    ai_context:
+      instructions: Income other than regular giving after the fundraising uplift.
+  - name: Scenario Puppies Bred
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Puppies Bred uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_PUPPIES_BRED_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_PUPPIES_BRED_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.PUPPIES_BRED_BASE AS "v6_PUPPIES_BRED_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Puppies bred after the puppies-bred change.
+    ai_context:
+      instructions: Puppies bred after the puppies-bred change.
+  - name: Scenario Puppy Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Puppy Cost uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_PUPPY_COST_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_PUPPY_COST_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.PUPPY_COST_BASE AS "v6_PUPPY_COST_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Cost of breeding and raising after the puppies-bred change.
+    ai_context:
+      instructions: Cost of breeding and raising after the puppies-bred change.
+  - name: Scenario Qualified Dogs
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Qualified Dogs uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   IFF(((SUM("v6_READY_QUALIFIED_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))) <
+            ((SUM("v6_CAPACITY_QUALIFIED_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))),
+            ((SUM("v6_READY_QUALIFIED_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))),
+            ((SUM("v6_CAPACITY_QUALIFIED_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_READY_QUALIFIED_BASE", "v6_CAPACITY_QUALIFIED_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.READY_QUALIFIED_BASE AS "v6_READY_QUALIFIED_BASE",
+
+            --       v6.CAPACITY_QUALIFIED_BASE AS "v6_CAPACITY_QUALIFIED_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: 'Qualified dogs in the next 12 months: the lower of what the dogs ready and the trainers can deliver.'
+    ai_context:
+      instructions: 'Qualified dogs in the next 12 months: the lower of what the dogs ready and the trainers can deliver.'
+  - name: Scenario Ready Qualified
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Ready Qualified uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_READY_QUALIFIED_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_READY_QUALIFIED_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.READY_QUALIFIED_BASE AS "v6_READY_QUALIFIED_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Qualified dogs if every dog ready were trained, after the puppies-bred change.
+    ai_context:
+      instructions: Qualified dogs if every dog ready were trained, after the puppies-bred change.
+  - name: Scenario Regular Giving
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Regular Giving uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_REGULAR_GIVING_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * ((1 - COALESCE(0 *
+            0.006000, 0))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_REGULAR_GIVING_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.REGULAR_GIVING_BASE AS "v6_REGULAR_GIVING_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: >-
+      Regular giving after the uplift and the change in donor attrition: each extra point of annual attrition costs 0.6%
+      of the year's regular giving.
+    ai_context:
+      instructions: >-
+        Regular giving after the uplift and the change in donor attrition: each extra point of annual attrition costs
+        0.6% of the year's regular giving.
+  - name: Scenario Trainer Capacity
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Trainer Capacity uses advanced semantics that Apache Ossie
+            cannot represent as one reusable metric expression. The engine-generated query below is context for people
+            and AI agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_TRAINER_CAPACITY_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_TRAINER_CAPACITY_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.TRAINER_CAPACITY_BASE AS "v6_TRAINER_CAPACITY_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Trainer capacity after the capacity change.
+    ai_context:
+      instructions: Trainer capacity after the capacity change.
+  - name: Scenario Training Cost
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Training Cost uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   (SUM("v6_TRAINING_COST_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_TRAINING_COST_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.TRAINING_COST_BASE AS "v6_TRAINING_COST_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: Cost of the training capacity after the capacity change.
+    ai_context:
+      instructions: Cost of the training capacity after the capacity change.
+  - name: Scenario Waiting End
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Waiting End uses advanced semantics that Apache Ossie cannot
+            represent as one reusable metric expression. The engine-generated query below is context for people and AI
+            agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   IFF(((SUM("v6_READY_QUALIFIED_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))) <
+            ((SUM("v6_CAPACITY_QUALIFIED_BASE")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))), (CASE WHEN
+            COALESCE(SUM("v6_WAITING_START"), SUM("v6_APPLICANTS_BASE"), SUM("v6_READY_QUALIFIED_BASE") * ((1 +
+            COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000) IS NULL THEN NULL ELSE COALESCE(SUM("v6_WAITING_START"), 0) +
+            COALESCE(SUM("v6_APPLICANTS_BASE"), 0) - COALESCE(SUM("v6_READY_QUALIFIED_BASE") * ((1 + COALESCE(0 /
+            NULLIF(100, 0), 0))) * 0.920000, 0) END), (CASE WHEN COALESCE(SUM("v6_WAITING_START"),
+            SUM("v6_APPLICANTS_BASE"), SUM("v6_CAPACITY_QUALIFIED_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) *
+            0.920000) IS NULL THEN NULL ELSE COALESCE(SUM("v6_WAITING_START"), 0) + COALESCE(SUM("v6_APPLICANTS_BASE"),
+            0) - COALESCE(SUM("v6_CAPACITY_QUALIFIED_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000, 0)
+            END)) AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_READY_QUALIFIED_BASE", "v6_CAPACITY_QUALIFIED_BASE", "v6_WAITING_START", "v6_APPLICANTS_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.READY_QUALIFIED_BASE AS "v6_READY_QUALIFIED_BASE",
+
+            --       v6.CAPACITY_QUALIFIED_BASE AS "v6_CAPACITY_QUALIFIED_BASE",
+
+            --       v6.WAITING_START AS "v6_WAITING_START",
+
+            --       v6.APPLICANTS_BASE AS "v6_APPLICANTS_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: People waiting for a dog at the end of the plan year, using whichever limit binds.
+    ai_context:
+      instructions: People waiting for a dog at the end of the plan year, using whichever limit binds.
+  - name: Scenario Waiting If Dog-limited
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Waiting If Dog-limited uses advanced semantics that Apache Ossie
+            cannot represent as one reusable metric expression. The engine-generated query below is context for people
+            and AI agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE(SUM("v6_WAITING_START"), SUM("v6_APPLICANTS_BASE"), SUM("v6_READY_QUALIFIED_BASE") *
+            ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000) IS NULL THEN NULL ELSE COALESCE(SUM("v6_WAITING_START"),
+            0) + COALESCE(SUM("v6_APPLICANTS_BASE"), 0) - COALESCE(SUM("v6_READY_QUALIFIED_BASE") * ((1 + COALESCE(0 /
+            NULLIF(100, 0), 0))) * 0.920000, 0) END AS m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_WAITING_START", "v6_APPLICANTS_BASE", "v6_READY_QUALIFIED_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.WAITING_START AS "v6_WAITING_START",
+
+            --       v6.APPLICANTS_BASE AS "v6_APPLICANTS_BASE",
+
+            --       v6.READY_QUALIFIED_BASE AS "v6_READY_QUALIFIED_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: People waiting at year end if the number of dogs ready is the limit.
+    ai_context:
+      instructions: People waiting at year end if the number of dogs ready is the limit.
+  - name: Scenario Waiting If Trainer-limited
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            -- ASTRATO_REFERENCE_ONLY_MEASURE: Scenario Waiting If Trainer-limited uses advanced semantics that Apache
+            Ossie cannot represent as one reusable metric expression. The engine-generated query below is context for
+            people and AI agents; it is not directly executable as this metric.
+
+            -- SELECT
+
+            --   CASE WHEN COALESCE(SUM("v6_WAITING_START"), SUM("v6_APPLICANTS_BASE"),
+            SUM("v6_CAPACITY_QUALIFIED_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000) IS NULL THEN NULL
+            ELSE COALESCE(SUM("v6_WAITING_START"), 0) + COALESCE(SUM("v6_APPLICANTS_BASE"), 0) -
+            COALESCE(SUM("v6_CAPACITY_QUALIFIED_BASE") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000, 0) END AS
+            m1
+
+            -- FROM (
+
+            --   SELECT
+
+            --     "v6_WAITING_START", "v6_APPLICANTS_BASE", "v6_CAPACITY_QUALIFIED_BASE"
+
+            --   FROM (
+
+            --     SELECT -- GRAIN Plan
+
+            --       v6.WAITING_START AS "v6_WAITING_START",
+
+            --       v6.APPLICANTS_BASE AS "v6_APPLICANTS_BASE",
+
+            --       v6.CAPACITY_QUALIFIED_BASE AS "v6_CAPACITY_QUALIFIED_BASE"
+
+            --     FROM YOUR_SCHEMA.FACT_PLAN AS v6
+
+            --   ) AS u1
+
+            -- ) AS u1
+
+            -- ;
+
+            -- 
+    description: People waiting at year end if trainer capacity is the limit.
+    ai_context:
+      instructions: People waiting at year end if trainer capacity is the limit.
+  - name: Sessions Delivered
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v7_SESSIONS")
+    description: Sessions delivered.
+    ai_context:
+      instructions: Sessions delivered.
+  - name: Supporters Closing
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v8_CLOSING")
+    description: 'Supporters at the end of the month. A snapshot: read it for one month.'
+    ai_context:
+      instructions: 'Supporters at the end of the month. A snapshot: read it for one month.'
+  - name: Supporters Gained
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v8_NEW_SUPPORTERS")
+    description: New supporters in the month.
+    ai_context:
+      instructions: New supporters in the month.
+  - name: Supporters Lapsed
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v8_LAPSED")
+    description: Supporters who stopped giving in the month.
+    ai_context:
+      instructions: Supporters who stopped giving in the month.
+  - name: Total Income
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v3_INCOME_GBP")
+    description: Fundraising income in pounds.
+    ai_context:
+      instructions: Fundraising income in pounds.
+  - name: Training Success (%)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: >-
+            SUM("v5_QUALIFIED") / NULLIF((CASE WHEN COALESCE(SUM("v5_QUALIFIED"), SUM("v5_WITHDRAWN_TRAINING")) IS NULL
+            THEN NULL ELSE COALESCE(SUM("v5_QUALIFIED"), 0) + COALESCE(SUM("v5_WITHDRAWN_TRAINING"), 0) END), 0)
+    description: Qualified dogs divided by qualified plus withdrawn in training.
+    ai_context:
+      instructions: Qualified dogs divided by qualified plus withdrawn in training.
+  - name: Volunteer Hours
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v9_HOURS")
+    description: Hours given.
+    ai_context:
+      instructions: Hours given.
+  - name: Volunteer Leavers
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v9_LEAVERS")
+    description: Volunteers who left in the month.
+    ai_context:
+      instructions: Volunteers who left in the month.
+  - name: Volunteer Leaving Rate (%)
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v9_LEAVERS") / NULLIF(SUM("v9_ACTIVE_VOLUNTEERS"), 0)
+    description: Leavers divided by active volunteers, averaged over the months in view.
+    ai_context:
+      instructions: Leavers divided by active volunteers, averaged over the months in view.
+  - name: Volunteer Starters
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v9_STARTERS")
+    description: Volunteers who started in the month.
+    ai_context:
+      instructions: Volunteers who started in the month.
+  - name: Withdrawn in Raising
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_WITHDRAWN_RAISING")
+    description: Dogs withdrawn during puppy raising.
+    ai_context:
+      instructions: Dogs withdrawn during puppy raising.
+  - name: Withdrawn in Training
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v5_WITHDRAWN_TRAINING")
+    description: Dogs withdrawn during training.
+    ai_context:
+      instructions: Dogs withdrawn during training.
+  - name: Working Partnerships
+    expression:
+      dialects:
+        - dialect: SNOWFLAKE
+          expression: SUM("v4_WORKING_PARTNERSHIPS")
+    description: Active guide dog partnerships at month end. A snapshot.
+    ai_context:
+      instructions: Active guide dog partnerships at month end. A snapshot.
+custom_extensions:
+  - vendor_name: COMMON
+    data: |-
+      {
+        "datasourceDriver": "snowflake",
+        "diagnostics": [
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Plan Cost",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Plan Dogs Matched",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Plan Funding Gap",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Plan Income",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Plan Waiting End",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Capacity Qualified",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Cost",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Dogs Ready",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Funding Gap",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Income",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Other Income",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Puppies Bred",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Puppy Cost",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Qualified Dogs",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Ready Qualified",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Regular Giving",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Trainer Capacity",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Training Cost",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Waiting End",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Waiting If Dog-limited",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          },
+          {
+            "code": "REFERENCE_ONLY_MEASURE",
+            "entityKey": "Scenario Waiting If Trainer-limited",
+            "entityType": "measure",
+            "message": "Advanced engine SQL is emitted as commented reference material and is not directly executable as an Ossie metric.",
+            "severity": "warning"
+          }
+        ],
+        "document": {
+          "businessQuestions": {},
+          "datasource": "00000000-0000-0000-0000-000000000000",
+          "dimensions": {
+            "Income Stream": {
+              "kind": "field",
+              "reference": {
+                "field": "Stream",
+                "view": "Income"
+              },
+              "resultType": "string"
+            }
+          },
+          "fileVersion": 3,
+          "joins": [],
+          "layout": {
+            "views": {
+              "Campaigns": {
+                "column": 0,
+                "row": 0
+              },
+              "Dogs": {
+                "column": 0,
+                "row": 0
+              },
+              "Income": {
+                "column": 0,
+                "row": 0
+              },
+              "Matching": {
+                "column": 0,
+                "row": 0
+              },
+              "Pipeline": {
+                "column": 0,
+                "row": 0
+              },
+              "Plan": {
+                "column": 0,
+                "row": 0
+              },
+              "Services": {
+                "column": 0,
+                "row": 0
+              },
+              "Supporters": {
+                "column": 0,
+                "row": 0
+              },
+              "Volunteers": {
+                "column": 0,
+                "row": 0
+              }
+            }
+          },
+          "locale": {
+            "calendar": {
+              "dayNames": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "dayNamesAbbr": [
+                "Mon",
+                "Tue",
+                "Wed",
+                "Thu",
+                "Fri",
+                "Sat",
+                "Sun"
+              ],
+              "monthNames": [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December"
+              ],
+              "monthNamesAbbr": [
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug",
+                "Sep",
+                "Oct",
+                "Nov",
+                "Dec"
+              ]
+            },
+            "formats": {
+              "date": "yyyy-mm-dd",
+              "datetime": "yyyy-mm-dd hh:mm:ss",
+              "money": "$#,###.00",
+              "number": "#,##0.00",
+              "numberInt": "#,##0",
+              "time": "hh:mm:ss"
+            },
+            "number": {
+              "decimalSep": ".",
+              "thousandSep": ","
+            },
+            "timezone": "Europe/London"
+          },
+          "measures": {
+            "Active Volunteers": {
+              "description": "Active volunteers at month end. A snapshot.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Active Volunteers",
+                      "view": "Volunteers"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Average Months in Stage": {
+              "description": "Average months a dog has been in its current stage.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "0.0"
+              },
+              "m1": {
+                "aggregate": "AVG",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Months In Stage",
+                      "view": "Dogs"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Campaign Cost per Pound": {
+              "description": "Campaign spend per pound of income raised.",
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Spend Gbp",
+                      "view": "Campaigns"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Income Gbp",
+                      "view": "Campaigns"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Campaign Income": {
+              "description": "Income attributed to campaigns, in pounds.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Income Gbp",
+                      "view": "Campaigns"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Campaign New Supporters": {
+              "description": "New supporters recruited by campaigns.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "New Supporters",
+                      "view": "Campaigns"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Campaign Return per Pound": {
+              "description": "Campaign income per pound spent.",
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Income Gbp",
+                      "view": "Campaigns"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Spend Gbp",
+                      "view": "Campaigns"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Campaign Spend": {
+              "description": "Campaign spend in pounds.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Spend Gbp",
+                      "view": "Campaigns"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Clients Waiting": {
+              "description": "People waiting for a dog at month end. A snapshot.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Clients Waiting",
+                      "view": "Matching"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Cost per Pound Raised": {
+              "description": "Fundraising cost divided by income: pence spent to raise each pound.",
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Fundraising Cost Gbp",
+                      "view": "Income"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Income Gbp",
+                      "view": "Income"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Dog Count": {
+              "description": "Dogs in the register.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "COUNT",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Dog ID",
+                      "view": "Dogs"
+                    }
+                  }
+                ],
+                "distinct": true
+              },
+              "resultType": "int"
+            },
+            "Dogs Awaiting Match": {
+              "description": "Qualified dogs waiting to be matched at month end. A snapshot.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Dogs Awaiting Match",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Dogs Matched": {
+              "description": "Dogs matched with a person.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Matched",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Dogs in Raising": {
+              "description": "Dogs with puppy raisers at month end. A snapshot.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Dogs In Raising",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Dogs in Training": {
+              "description": "Dogs in training at month end. A snapshot.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Dogs In Training",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Entered Training": {
+              "description": "Dogs starting formal training.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Entered Training",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Fundraising Cost": {
+              "description": "Cost of raising the income, in pounds.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Fundraising Cost Gbp",
+                      "view": "Income"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Gifts": {
+              "description": "Number of gifts received.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Gifts",
+                      "view": "Income"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Monthly Attrition (%)": {
+              "description": "Lapsed supporters divided by opening supporters, averaged over the months in view.",
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.00%"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Lapsed",
+                      "view": "Supporters"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Opening",
+                      "view": "Supporters"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Months Birth to Qualified": {
+              "description": "Average months from birth to qualification.",
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Months Birth To Qualified Sum",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Qualified",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Months Waiting for Match": {
+              "description": "Average months a qualified dog waits to be matched.",
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Months Waiting For Match Sum",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Matched",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Months in Training": {
+              "description": "Average months in training for dogs that qualified.",
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Months In Training Sum",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Qualified",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "New Applicants": {
+              "description": "People newly approved for a dog.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "New Applicants",
+                      "view": "Matching"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Opening Supporters": {
+              "description": "Supporters at the start of the month.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Opening",
+                      "view": "Supporters"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "People Supported": {
+              "description": "People supported in the month.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "People Supported",
+                      "view": "Services"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "People Waiting for Service": {
+              "description": "People waiting for a service at month end.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Waiting",
+                      "view": "Services"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Placed with Raisers": {
+              "description": "Puppies placed with volunteer puppy raisers.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Placed With Raisers",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Applicants": {
+              "description": "Baseline new applicants in the next 12 months.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Applicants Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Capacity Qualified": {
+              "description": "Qualified dogs if trainers worked at full capacity at the current pass rate.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Capacity Qualified Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Plan Cost": {
+              "description": "Baseline cost to deliver for the next 12 months.",
+              "expression": "{m1} + {m2} + {m3}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Puppy Cost"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Plan Training Cost"
+                }
+              },
+              "m3": {
+                "reference": {
+                  "measure": "Plan Overhead"
+                }
+              },
+              "resultType": "int"
+            },
+            "Plan Dogs Matched": {
+              "description": "Baseline dogs matched: 92% of qualified dogs are matched within the year.",
+              "expression": "{m1} * 0.92",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Qualified Dogs"
+                }
+              },
+              "resultType": "float"
+            },
+            "Plan Dogs Ready": {
+              "description": "Baseline dogs reaching training age.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Dogs Ready Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Funding Gap": {
+              "description": "Baseline cost to deliver less baseline income (positive means a shortfall).",
+              "expression": "{m1} + {m2} + {m3} - {m4} - {m5}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Puppy Cost"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Plan Training Cost"
+                }
+              },
+              "m3": {
+                "reference": {
+                  "measure": "Plan Overhead"
+                }
+              },
+              "m4": {
+                "reference": {
+                  "measure": "Plan Regular Giving"
+                }
+              },
+              "m5": {
+                "reference": {
+                  "measure": "Plan Other Income"
+                }
+              },
+              "resultType": "int"
+            },
+            "Plan Income": {
+              "description": "Baseline income for the next 12 months.",
+              "expression": "{m1} + {m2}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Regular Giving"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Plan Other Income"
+                }
+              },
+              "resultType": "int"
+            },
+            "Plan Other Income": {
+              "description": "Baseline income other than regular giving, next 12 months.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Other Income Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Overhead": {
+              "description": "Baseline fixed cost of services, support and fundraising.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Overhead Cost Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Puppies Bred": {
+              "description": "Baseline puppies bred in the next 12 months.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Puppies Bred Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Puppy Cost": {
+              "description": "Baseline cost of breeding and raising puppies.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Puppy Cost Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Qualified Dogs": {
+              "description": "Baseline qualified dogs in the next 12 months.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Qualified Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Ready Qualified": {
+              "description": "Qualified dogs if every dog ready were trained at the current pass rate.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Ready Qualified Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Plan Regular Giving": {
+              "description": "Baseline regular giving income, next 12 months.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Regular Giving Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Trainer Capacity": {
+              "description": "Baseline dogs the trainers can take through training in 12 months.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Trainer Capacity Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Training Cost": {
+              "description": "Baseline cost of the training capacity.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Training Cost Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Plan Waiting End": {
+              "description": "Baseline people waiting at the end of the plan year: waiting at start plus applicants less 92% of qualified dogs.",
+              "expression": "{m1} + {m2} - {m3} * 0.92",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Waiting Start"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Plan Applicants"
+                }
+              },
+              "m3": {
+                "reference": {
+                  "measure": "Plan Qualified Dogs"
+                }
+              },
+              "resultType": "float"
+            },
+            "Plan Waiting Start": {
+              "description": "People waiting for a dog at the start of the plan year.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Waiting Start",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Puppies Born": {
+              "description": "Puppies born into the breeding programme.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Puppies Born",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Qualified Dogs": {
+              "description": "Dogs that passed training.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Qualified",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Raising Success (%)": {
+              "description": "Dogs entering training divided by those entering plus those withdrawn in raising.",
+              "expression": "{m1} / ({m1} + {m2})",
+              "format": {
+                "pattern": "0.0%"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Entered Training",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Withdrawn Raising",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Responses": {
+              "description": "Responses to campaigns.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Responses",
+                      "view": "Campaigns"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Scenario Capacity Qualified": {
+              "description": "Qualified dogs if trainers worked at full capacity, after the capacity change.",
+              "expression": "{m1} * (1 + {m2} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Capacity Qualified"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Trainer Capacity Change (%)"
+                }
+              },
+              "parameters": {
+                "Trainer Capacity Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Cost": {
+              "description": "Scenario cost to deliver for the next 12 months.",
+              "expression": "{m1} * (1 + {m2} / 100) + {m3} * (1 + {m4} / 100) + {m5}",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Puppy Cost Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Puppies Bred Change (%)"
+                }
+              },
+              "m3": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Training Cost Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m4": {
+                "reference": {
+                  "parameter": "Trainer Capacity Change (%)"
+                }
+              },
+              "m5": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Overhead Cost Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Puppies Bred Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                },
+                "Trainer Capacity Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Dogs Ready": {
+              "description": "Dogs reaching training age after the puppies-bred change.",
+              "expression": "{m1} * (1 + {m2} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Dogs Ready"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Puppies Bred Change (%)"
+                }
+              },
+              "parameters": {
+                "Puppies Bred Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Funding Gap": {
+              "description": "Scenario cost to deliver less scenario income (positive means a shortfall).",
+              "expression": "{m1} * (1 + {m2} / 100) + {m3} * (1 + {m4} / 100) + {m5} - {m6} * (1 + {m7} / 100) * (1 - {m8} * 0.006) - {m9} * (1 + {m7} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Puppy Cost Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Puppies Bred Change (%)"
+                }
+              },
+              "m3": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Training Cost Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m4": {
+                "reference": {
+                  "parameter": "Trainer Capacity Change (%)"
+                }
+              },
+              "m5": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Overhead Cost Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m6": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Regular Giving Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m7": {
+                "reference": {
+                  "parameter": "Fundraising Uplift (%)"
+                }
+              },
+              "m8": {
+                "reference": {
+                  "parameter": "Donor Attrition Change (pp)"
+                }
+              },
+              "m9": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Other Income Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Donor Attrition Change (pp)": {
+                  "dataType": "float",
+                  "default": 0
+                },
+                "Fundraising Uplift (%)": {
+                  "dataType": "float",
+                  "default": 0
+                },
+                "Puppies Bred Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                },
+                "Trainer Capacity Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Income": {
+              "description": "Scenario income for the next 12 months.",
+              "expression": "{m1} * (1 + {m2} / 100) * (1 - {m3} * 0.006) + {m4} * (1 + {m2} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Regular Giving Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Fundraising Uplift (%)"
+                }
+              },
+              "m3": {
+                "reference": {
+                  "parameter": "Donor Attrition Change (pp)"
+                }
+              },
+              "m4": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Other Income Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Donor Attrition Change (pp)": {
+                  "dataType": "float",
+                  "default": 0
+                },
+                "Fundraising Uplift (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Other Income": {
+              "description": "Income other than regular giving after the fundraising uplift.",
+              "expression": "{m1} * (1 + {m2} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Other Income"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Fundraising Uplift (%)"
+                }
+              },
+              "parameters": {
+                "Fundraising Uplift (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Puppies Bred": {
+              "description": "Puppies bred after the puppies-bred change.",
+              "expression": "{m1} * (1 + {m2} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Puppies Bred"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Puppies Bred Change (%)"
+                }
+              },
+              "parameters": {
+                "Puppies Bred Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Puppy Cost": {
+              "description": "Cost of breeding and raising after the puppies-bred change.",
+              "expression": "{m1} * (1 + {m2} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Puppy Cost"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Puppies Bred Change (%)"
+                }
+              },
+              "parameters": {
+                "Puppies Bred Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Qualified Dogs": {
+              "description": "Qualified dogs in the next 12 months: the lower of what the dogs ready and the trainers can deliver.",
+              "expression": "if({m1} < {m2}, {m1}, {m2})",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Scenario Ready Qualified"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Scenario Capacity Qualified"
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Ready Qualified": {
+              "description": "Qualified dogs if every dog ready were trained, after the puppies-bred change.",
+              "expression": "{m1} * (1 + {m2} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Ready Qualified"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Puppies Bred Change (%)"
+                }
+              },
+              "parameters": {
+                "Puppies Bred Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Regular Giving": {
+              "description": "Regular giving after the uplift and the change in donor attrition: each extra point of annual attrition costs 0.6% of the year's regular giving.",
+              "expression": "{m1} * (1 + {m2} / 100) * (1 - {m3} * 0.006)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Regular Giving"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Fundraising Uplift (%)"
+                }
+              },
+              "m3": {
+                "reference": {
+                  "parameter": "Donor Attrition Change (pp)"
+                }
+              },
+              "parameters": {
+                "Donor Attrition Change (pp)": {
+                  "dataType": "float",
+                  "default": 0
+                },
+                "Fundraising Uplift (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Trainer Capacity": {
+              "description": "Trainer capacity after the capacity change.",
+              "expression": "{m1} * (1 + {m2} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Trainer Capacity"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Trainer Capacity Change (%)"
+                }
+              },
+              "parameters": {
+                "Trainer Capacity Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Training Cost": {
+              "description": "Cost of the training capacity after the capacity change.",
+              "expression": "{m1} * (1 + {m2} / 100)",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Plan Training Cost"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "parameter": "Trainer Capacity Change (%)"
+                }
+              },
+              "parameters": {
+                "Trainer Capacity Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Waiting End": {
+              "description": "People waiting for a dog at the end of the plan year, using whichever limit binds.",
+              "expression": "if({m1} < {m2}, {m3}, {m4})",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "reference": {
+                  "measure": "Scenario Ready Qualified"
+                }
+              },
+              "m2": {
+                "reference": {
+                  "measure": "Scenario Capacity Qualified"
+                }
+              },
+              "m3": {
+                "reference": {
+                  "measure": "Scenario Waiting If Dog-limited"
+                }
+              },
+              "m4": {
+                "reference": {
+                  "measure": "Scenario Waiting If Trainer-limited"
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Waiting If Dog-limited": {
+              "description": "People waiting at year end if the number of dogs ready is the limit.",
+              "expression": "{m1} + {m2} - {m3} * (1 + {m4} / 100) * 0.92",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Waiting Start",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Applicants Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m3": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Ready Qualified Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m4": {
+                "reference": {
+                  "parameter": "Puppies Bred Change (%)"
+                }
+              },
+              "parameters": {
+                "Puppies Bred Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Scenario Waiting If Trainer-limited": {
+              "description": "People waiting at year end if trainer capacity is the limit.",
+              "expression": "{m1} + {m2} - {m3} * (1 + {m4} / 100) * 0.92",
+              "format": {
+                "pattern": "#,##0.00"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Waiting Start",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Applicants Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m3": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Capacity Qualified Base",
+                      "view": "Plan"
+                    }
+                  }
+                ]
+              },
+              "m4": {
+                "reference": {
+                  "parameter": "Trainer Capacity Change (%)"
+                }
+              },
+              "parameters": {
+                "Trainer Capacity Change (%)": {
+                  "dataType": "float",
+                  "default": 0
+                }
+              },
+              "resultType": "float"
+            },
+            "Sessions Delivered": {
+              "description": "Sessions delivered.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Sessions",
+                      "view": "Services"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Supporters Closing": {
+              "description": "Supporters at the end of the month. A snapshot: read it for one month.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Closing",
+                      "view": "Supporters"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Supporters Gained": {
+              "description": "New supporters in the month.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "New Supporters",
+                      "view": "Supporters"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Supporters Lapsed": {
+              "description": "Supporters who stopped giving in the month.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Lapsed",
+                      "view": "Supporters"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Total Income": {
+              "description": "Fundraising income in pounds.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Income Gbp",
+                      "view": "Income"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Training Success (%)": {
+              "description": "Qualified dogs divided by qualified plus withdrawn in training.",
+              "expression": "{m1} / ({m1} + {m2})",
+              "format": {
+                "pattern": "0.0%"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Qualified",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Withdrawn Training",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Volunteer Hours": {
+              "description": "Hours given.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Hours",
+                      "view": "Volunteers"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Volunteer Leavers": {
+              "description": "Volunteers who left in the month.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Leavers",
+                      "view": "Volunteers"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Volunteer Leaving Rate (%)": {
+              "description": "Leavers divided by active volunteers, averaged over the months in view.",
+              "expression": "{m1} / {m2}",
+              "format": {
+                "pattern": "0.00%"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Leavers",
+                      "view": "Volunteers"
+                    }
+                  }
+                ]
+              },
+              "m2": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Active Volunteers",
+                      "view": "Volunteers"
+                    }
+                  }
+                ]
+              },
+              "resultType": "float"
+            },
+            "Volunteer Starters": {
+              "description": "Volunteers who started in the month.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Starters",
+                      "view": "Volunteers"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Withdrawn in Raising": {
+              "description": "Dogs withdrawn during puppy raising.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Withdrawn Raising",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Withdrawn in Training": {
+              "description": "Dogs withdrawn during training.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Withdrawn Training",
+                      "view": "Pipeline"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            },
+            "Working Partnerships": {
+              "description": "Active guide dog partnerships at month end. A snapshot.",
+              "expression": "{m1}",
+              "format": {
+                "pattern": "#,##0"
+              },
+              "m1": {
+                "aggregate": "SUM",
+                "arguments": [
+                  {
+                    "reference": {
+                      "field": "Working Partnerships",
+                      "view": "Matching"
+                    }
+                  }
+                ]
+              },
+              "resultType": "int"
+            }
+          },
+          "name": "Guide Dogs Journey (illustrative)",
+          "udfs": {},
+          "views": {
+            "Campaigns": {
+              "fields": {
+                "Campaign": {
+                  "dataType": "string",
+                  "source": "CAMPAIGN"
+                },
+                "Channel": {
+                  "dataType": "string",
+                  "source": "CHANNEL"
+                },
+                "Income Gbp": {
+                  "dataType": "int",
+                  "source": "INCOME_GBP"
+                },
+                "Month": {
+                  "dataType": "string",
+                  "source": "MONTH"
+                },
+                "New Supporters": {
+                  "dataType": "int",
+                  "source": "NEW_SUPPORTERS"
+                },
+                "Region": {
+                  "dataType": "string",
+                  "source": "REGION"
+                },
+                "Responses": {
+                  "dataType": "int",
+                  "source": "RESPONSES"
+                },
+                "Spend Gbp": {
+                  "dataType": "int",
+                  "source": "SPEND_GBP"
+                },
+                "Year": {
+                  "dataType": "int",
+                  "source": "YEAR"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FACT_CAMPAIGN",
+                "type": "table"
+              }
+            },
+            "Dogs": {
+              "fields": {
+                "Born Month": {
+                  "dataType": "string",
+                  "source": "BORN_MONTH"
+                },
+                "Breed": {
+                  "dataType": "string",
+                  "source": "BREED"
+                },
+                "Dog ID": {
+                  "dataType": "string",
+                  "source": "DOG_ID"
+                },
+                "Dog Name": {
+                  "dataType": "string",
+                  "source": "DOG_NAME"
+                },
+                "Months In Stage": {
+                  "dataType": "int",
+                  "source": "MONTHS_IN_STAGE"
+                },
+                "Months In Training": {
+                  "dataType": "int",
+                  "source": "MONTHS_IN_TRAINING"
+                },
+                "Programme": {
+                  "dataType": "string",
+                  "source": "PROGRAMME"
+                },
+                "Region": {
+                  "dataType": "string",
+                  "source": "REGION"
+                },
+                "Stage": {
+                  "dataType": "string",
+                  "source": "STAGE"
+                },
+                "Stage Since Month": {
+                  "dataType": "string",
+                  "source": "STAGE_SINCE_MONTH"
+                },
+                "Withdrawal Reason": {
+                  "dataType": "string",
+                  "source": "WITHDRAWAL_REASON"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FACT_DOGS",
+                "type": "table"
+              }
+            },
+            "Income": {
+              "fields": {
+                "Fundraising Cost Gbp": {
+                  "dataType": "int",
+                  "source": "FUNDRAISING_COST_GBP"
+                },
+                "Gifts": {
+                  "dataType": "int",
+                  "source": "GIFTS"
+                },
+                "Income Gbp": {
+                  "dataType": "int",
+                  "source": "INCOME_GBP"
+                },
+                "Month": {
+                  "dataType": "string",
+                  "source": "MONTH"
+                },
+                "Region": {
+                  "dataType": "string",
+                  "source": "REGION"
+                },
+                "Stream": {
+                  "dataType": "string",
+                  "source": "STREAM"
+                },
+                "Year": {
+                  "dataType": "int",
+                  "source": "YEAR"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FACT_INCOME",
+                "type": "table"
+              }
+            },
+            "Matching": {
+              "fields": {
+                "Clients Waiting": {
+                  "dataType": "int",
+                  "source": "CLIENTS_WAITING"
+                },
+                "Dogs Matched": {
+                  "dataType": "int",
+                  "source": "DOGS_MATCHED"
+                },
+                "Month": {
+                  "dataType": "string",
+                  "source": "MONTH"
+                },
+                "New Applicants": {
+                  "dataType": "int",
+                  "source": "NEW_APPLICANTS"
+                },
+                "Programme": {
+                  "dataType": "string",
+                  "source": "PROGRAMME"
+                },
+                "Region": {
+                  "dataType": "string",
+                  "source": "REGION"
+                },
+                "Working Partnerships": {
+                  "dataType": "int",
+                  "source": "WORKING_PARTNERSHIPS"
+                },
+                "Year": {
+                  "dataType": "int",
+                  "source": "YEAR"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FACT_MATCHING",
+                "type": "table"
+              }
+            },
+            "Pipeline": {
+              "fields": {
+                "Breed": {
+                  "dataType": "string",
+                  "source": "BREED"
+                },
+                "Dogs Awaiting Match": {
+                  "dataType": "int",
+                  "source": "DOGS_AWAITING_MATCH"
+                },
+                "Dogs In Raising": {
+                  "dataType": "int",
+                  "source": "DOGS_IN_RAISING"
+                },
+                "Dogs In Training": {
+                  "dataType": "int",
+                  "source": "DOGS_IN_TRAINING"
+                },
+                "Entered Training": {
+                  "dataType": "int",
+                  "source": "ENTERED_TRAINING"
+                },
+                "Matched": {
+                  "dataType": "int",
+                  "source": "MATCHED"
+                },
+                "Month": {
+                  "dataType": "string",
+                  "source": "MONTH"
+                },
+                "Months Birth To Qualified Sum": {
+                  "dataType": "int",
+                  "source": "MONTHS_BIRTH_TO_QUALIFIED_SUM"
+                },
+                "Months In Training Sum": {
+                  "dataType": "int",
+                  "source": "MONTHS_IN_TRAINING_SUM"
+                },
+                "Months Waiting For Match Sum": {
+                  "dataType": "int",
+                  "source": "MONTHS_WAITING_FOR_MATCH_SUM"
+                },
+                "Placed With Raisers": {
+                  "dataType": "int",
+                  "source": "PLACED_WITH_RAISERS"
+                },
+                "Programme": {
+                  "dataType": "string",
+                  "source": "PROGRAMME"
+                },
+                "Puppies Born": {
+                  "dataType": "int",
+                  "source": "PUPPIES_BORN"
+                },
+                "Qualified": {
+                  "dataType": "int",
+                  "source": "QUALIFIED"
+                },
+                "Region": {
+                  "dataType": "string",
+                  "source": "REGION"
+                },
+                "Withdrawn Raising": {
+                  "dataType": "int",
+                  "source": "WITHDRAWN_RAISING"
+                },
+                "Withdrawn Training": {
+                  "dataType": "int",
+                  "source": "WITHDRAWN_TRAINING"
+                },
+                "Year": {
+                  "dataType": "int",
+                  "source": "YEAR"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FACT_PIPELINE",
+                "type": "table"
+              }
+            },
+            "Plan": {
+              "fields": {
+                "Applicants Base": {
+                  "dataType": "int",
+                  "source": "APPLICANTS_BASE"
+                },
+                "Capacity Qualified Base": {
+                  "dataType": "float",
+                  "source": "CAPACITY_QUALIFIED_BASE"
+                },
+                "Dogs Ready Base": {
+                  "dataType": "int",
+                  "source": "DOGS_READY_BASE"
+                },
+                "Other Income Base": {
+                  "dataType": "int",
+                  "source": "OTHER_INCOME_BASE"
+                },
+                "Overhead Cost Base": {
+                  "dataType": "int",
+                  "source": "OVERHEAD_COST_BASE"
+                },
+                "Programme": {
+                  "dataType": "string",
+                  "source": "PROGRAMME"
+                },
+                "Puppies Bred Base": {
+                  "dataType": "int",
+                  "source": "PUPPIES_BRED_BASE"
+                },
+                "Puppy Cost Base": {
+                  "dataType": "int",
+                  "source": "PUPPY_COST_BASE"
+                },
+                "Qualified Base": {
+                  "dataType": "int",
+                  "source": "QUALIFIED_BASE"
+                },
+                "Ready Qualified Base": {
+                  "dataType": "float",
+                  "source": "READY_QUALIFIED_BASE"
+                },
+                "Region": {
+                  "dataType": "string",
+                  "source": "REGION"
+                },
+                "Regular Giving Base": {
+                  "dataType": "int",
+                  "source": "REGULAR_GIVING_BASE"
+                },
+                "Trainer Capacity Base": {
+                  "dataType": "int",
+                  "source": "TRAINER_CAPACITY_BASE"
+                },
+                "Training Cost Base": {
+                  "dataType": "int",
+                  "source": "TRAINING_COST_BASE"
+                },
+                "Waiting Start": {
+                  "dataType": "int",
+                  "source": "WAITING_START"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FACT_PLAN",
+                "type": "table"
+              }
+            },
+            "Services": {
+              "fields": {
+                "Month": {
+                  "dataType": "string",
+                  "source": "MONTH"
+                },
+                "People Supported": {
+                  "dataType": "int",
+                  "source": "PEOPLE_SUPPORTED"
+                },
+                "Region": {
+                  "dataType": "string",
+                  "source": "REGION"
+                },
+                "Service": {
+                  "dataType": "string",
+                  "source": "SERVICE"
+                },
+                "Sessions": {
+                  "dataType": "int",
+                  "source": "SESSIONS"
+                },
+                "Waiting": {
+                  "dataType": "int",
+                  "source": "WAITING"
+                },
+                "Year": {
+                  "dataType": "int",
+                  "source": "YEAR"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FACT_SERVICES",
+                "type": "table"
+              }
+            },
+            "Supporters": {
+              "fields": {
+                "Closing": {
+                  "dataType": "int",
+                  "source": "CLOSING"
+                },
+                "Lapsed": {
+                  "dataType": "int",
+                  "source": "LAPSED"
+                },
+                "Month": {
+                  "dataType": "string",
+                  "source": "MONTH"
+                },
+                "New Supporters": {
+                  "dataType": "int",
+                  "source": "NEW_SUPPORTERS"
+                },
+                "Opening": {
+                  "dataType": "int",
+                  "source": "OPENING"
+                },
+                "Region": {
+                  "dataType": "string",
+                  "source": "REGION"
+                },
+                "Supporter Type": {
+                  "dataType": "string",
+                  "source": "SUPPORTER_TYPE"
+                },
+                "Year": {
+                  "dataType": "int",
+                  "source": "YEAR"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FACT_SUPPORTERS",
+                "type": "table"
+              }
+            },
+            "Volunteers": {
+              "fields": {
+                "Active Volunteers": {
+                  "dataType": "int",
+                  "source": "ACTIVE_VOLUNTEERS"
+                },
+                "Hours": {
+                  "dataType": "int",
+                  "source": "HOURS"
+                },
+                "Leavers": {
+                  "dataType": "int",
+                  "source": "LEAVERS"
+                },
+                "Month": {
+                  "dataType": "string",
+                  "source": "MONTH"
+                },
+                "Region": {
+                  "dataType": "string",
+                  "source": "REGION"
+                },
+                "Role": {
+                  "dataType": "string",
+                  "source": "ROLE"
+                },
+                "Starters": {
+                  "dataType": "int",
+                  "source": "STARTERS"
+                },
+                "Year": {
+                  "dataType": "int",
+                  "source": "YEAR"
+                }
+              },
+              "source": {
+                "objectType": "BASE TABLE",
+                "schema": "YOUR_SCHEMA",
+                "table": "FACT_VOLUNTEERS",
+                "type": "table"
+              }
+            }
+          }
+        },
+        "documentRevision": "1",
+        "exportMode": "permissive",
+        "formatVersion": 1,
+        "measures": {
+          "Active Volunteers": {
+            "compiledSql": "SELECT\n  SUM(\"v9_ACTIVE_VOLUNTEERS\") AS m1\nFROM (\n  SELECT\n    \"v9_ACTIVE_VOLUNTEERS\"\n  FROM (\n    SELECT -- GRAIN Volunteers\n      v9.ACTIVE_VOLUNTEERS AS \"v9_ACTIVE_VOLUNTEERS\"\n    FROM YOUR_SCHEMA.FACT_VOLUNTEERS AS v9\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Average Months in Stage": {
+            "compiledSql": "SELECT\n  AVG(\"v2_MONTHS_IN_STAGE\") AS m1\nFROM (\n  SELECT\n    \"v2_MONTHS_IN_STAGE\"\n  FROM (\n    SELECT -- GRAIN Dogs\n      v2.MONTHS_IN_STAGE AS \"v2_MONTHS_IN_STAGE\"\n    FROM YOUR_SCHEMA.FACT_DOGS AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Campaign Cost per Pound": {
+            "compiledSql": "SELECT\n  SUM(\"v1_SPEND_GBP\") / NULLIF(SUM(\"v1_INCOME_GBP\"), 0) AS m1\nFROM (\n  SELECT\n    \"v1_SPEND_GBP\", \"v1_INCOME_GBP\"\n  FROM (\n    SELECT -- GRAIN Campaigns\n      v1.SPEND_GBP AS \"v1_SPEND_GBP\",\n      v1.INCOME_GBP AS \"v1_INCOME_GBP\"\n    FROM YOUR_SCHEMA.FACT_CAMPAIGN AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Campaign Income": {
+            "compiledSql": "SELECT\n  SUM(\"v1_INCOME_GBP\") AS m1\nFROM (\n  SELECT\n    \"v1_INCOME_GBP\"\n  FROM (\n    SELECT -- GRAIN Campaigns\n      v1.INCOME_GBP AS \"v1_INCOME_GBP\"\n    FROM YOUR_SCHEMA.FACT_CAMPAIGN AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Campaign New Supporters": {
+            "compiledSql": "SELECT\n  SUM(\"v1_NEW_SUPPORTERS\") AS m1\nFROM (\n  SELECT\n    \"v1_NEW_SUPPORTERS\"\n  FROM (\n    SELECT -- GRAIN Campaigns\n      v1.NEW_SUPPORTERS AS \"v1_NEW_SUPPORTERS\"\n    FROM YOUR_SCHEMA.FACT_CAMPAIGN AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Campaign Return per Pound": {
+            "compiledSql": "SELECT\n  SUM(\"v1_INCOME_GBP\") / NULLIF(SUM(\"v1_SPEND_GBP\"), 0) AS m1\nFROM (\n  SELECT\n    \"v1_INCOME_GBP\", \"v1_SPEND_GBP\"\n  FROM (\n    SELECT -- GRAIN Campaigns\n      v1.INCOME_GBP AS \"v1_INCOME_GBP\",\n      v1.SPEND_GBP AS \"v1_SPEND_GBP\"\n    FROM YOUR_SCHEMA.FACT_CAMPAIGN AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Campaign Spend": {
+            "compiledSql": "SELECT\n  SUM(\"v1_SPEND_GBP\") AS m1\nFROM (\n  SELECT\n    \"v1_SPEND_GBP\"\n  FROM (\n    SELECT -- GRAIN Campaigns\n      v1.SPEND_GBP AS \"v1_SPEND_GBP\"\n    FROM YOUR_SCHEMA.FACT_CAMPAIGN AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Clients Waiting": {
+            "compiledSql": "SELECT\n  SUM(\"v4_CLIENTS_WAITING\") AS m1\nFROM (\n  SELECT\n    \"v4_CLIENTS_WAITING\"\n  FROM (\n    SELECT -- GRAIN Matching\n      v4.CLIENTS_WAITING AS \"v4_CLIENTS_WAITING\"\n    FROM YOUR_SCHEMA.FACT_MATCHING AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Cost per Pound Raised": {
+            "compiledSql": "SELECT\n  SUM(\"v3_FUNDRAISING_COST_GBP\") / NULLIF(SUM(\"v3_INCOME_GBP\"), 0) AS m1\nFROM (\n  SELECT\n    \"v3_FUNDRAISING_COST_GBP\", \"v3_INCOME_GBP\"\n  FROM (\n    SELECT -- GRAIN Income\n      v3.FUNDRAISING_COST_GBP AS \"v3_FUNDRAISING_COST_GBP\",\n      v3.INCOME_GBP AS \"v3_INCOME_GBP\"\n    FROM YOUR_SCHEMA.FACT_INCOME AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Dog Count": {
+            "compiledSql": "SELECT\n  COUNT(DISTINCT \"v2_DOG_ID\") AS m1\nFROM (\n  SELECT\n    \"v2_DOG_ID\"\n  FROM (\n    SELECT -- GRAIN Dogs\n      v2.DOG_ID AS \"v2_DOG_ID\"\n    FROM YOUR_SCHEMA.FACT_DOGS AS v2\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Dogs Awaiting Match": {
+            "compiledSql": "SELECT\n  SUM(\"v5_DOGS_AWAITING_MATCH\") AS m1\nFROM (\n  SELECT\n    \"v5_DOGS_AWAITING_MATCH\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.DOGS_AWAITING_MATCH AS \"v5_DOGS_AWAITING_MATCH\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Dogs Matched": {
+            "compiledSql": "SELECT\n  SUM(\"v5_MATCHED\") AS m1\nFROM (\n  SELECT\n    \"v5_MATCHED\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.MATCHED AS \"v5_MATCHED\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Dogs in Raising": {
+            "compiledSql": "SELECT\n  SUM(\"v5_DOGS_IN_RAISING\") AS m1\nFROM (\n  SELECT\n    \"v5_DOGS_IN_RAISING\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.DOGS_IN_RAISING AS \"v5_DOGS_IN_RAISING\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Dogs in Training": {
+            "compiledSql": "SELECT\n  SUM(\"v5_DOGS_IN_TRAINING\") AS m1\nFROM (\n  SELECT\n    \"v5_DOGS_IN_TRAINING\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.DOGS_IN_TRAINING AS \"v5_DOGS_IN_TRAINING\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Entered Training": {
+            "compiledSql": "SELECT\n  SUM(\"v5_ENTERED_TRAINING\") AS m1\nFROM (\n  SELECT\n    \"v5_ENTERED_TRAINING\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.ENTERED_TRAINING AS \"v5_ENTERED_TRAINING\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Fundraising Cost": {
+            "compiledSql": "SELECT\n  SUM(\"v3_FUNDRAISING_COST_GBP\") AS m1\nFROM (\n  SELECT\n    \"v3_FUNDRAISING_COST_GBP\"\n  FROM (\n    SELECT -- GRAIN Income\n      v3.FUNDRAISING_COST_GBP AS \"v3_FUNDRAISING_COST_GBP\"\n    FROM YOUR_SCHEMA.FACT_INCOME AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Gifts": {
+            "compiledSql": "SELECT\n  SUM(\"v3_GIFTS\") AS m1\nFROM (\n  SELECT\n    \"v3_GIFTS\"\n  FROM (\n    SELECT -- GRAIN Income\n      v3.GIFTS AS \"v3_GIFTS\"\n    FROM YOUR_SCHEMA.FACT_INCOME AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Monthly Attrition (%)": {
+            "compiledSql": "SELECT\n  SUM(\"v8_LAPSED\") / NULLIF(SUM(\"v8_OPENING\"), 0) AS m1\nFROM (\n  SELECT\n    \"v8_LAPSED\", \"v8_OPENING\"\n  FROM (\n    SELECT -- GRAIN Supporters\n      v8.LAPSED AS \"v8_LAPSED\",\n      v8.OPENING AS \"v8_OPENING\"\n    FROM YOUR_SCHEMA.FACT_SUPPORTERS AS v8\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Months Birth to Qualified": {
+            "compiledSql": "SELECT\n  SUM(\"v5_MONTHS_BIRTH_TO_QUALIFIED_SUM\") / NULLIF(SUM(\"v5_QUALIFIED\"), 0) AS m1\nFROM (\n  SELECT\n    \"v5_MONTHS_BIRTH_TO_QUALIFIED_SUM\", \"v5_QUALIFIED\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.MONTHS_BIRTH_TO_QUALIFIED_SUM AS \"v5_MONTHS_BIRTH_TO_QUALIFIED_SUM\",\n      v5.QUALIFIED AS \"v5_QUALIFIED\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Months Waiting for Match": {
+            "compiledSql": "SELECT\n  SUM(\"v5_MONTHS_WAITING_FOR_MATCH_SUM\") / NULLIF(SUM(\"v5_MATCHED\"), 0) AS m1\nFROM (\n  SELECT\n    \"v5_MONTHS_WAITING_FOR_MATCH_SUM\", \"v5_MATCHED\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.MONTHS_WAITING_FOR_MATCH_SUM AS \"v5_MONTHS_WAITING_FOR_MATCH_SUM\",\n      v5.MATCHED AS \"v5_MATCHED\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Months in Training": {
+            "compiledSql": "SELECT\n  SUM(\"v5_MONTHS_IN_TRAINING_SUM\") / NULLIF(SUM(\"v5_QUALIFIED\"), 0) AS m1\nFROM (\n  SELECT\n    \"v5_MONTHS_IN_TRAINING_SUM\", \"v5_QUALIFIED\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.MONTHS_IN_TRAINING_SUM AS \"v5_MONTHS_IN_TRAINING_SUM\",\n      v5.QUALIFIED AS \"v5_QUALIFIED\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "New Applicants": {
+            "compiledSql": "SELECT\n  SUM(\"v4_NEW_APPLICANTS\") AS m1\nFROM (\n  SELECT\n    \"v4_NEW_APPLICANTS\"\n  FROM (\n    SELECT -- GRAIN Matching\n      v4.NEW_APPLICANTS AS \"v4_NEW_APPLICANTS\"\n    FROM YOUR_SCHEMA.FACT_MATCHING AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Opening Supporters": {
+            "compiledSql": "SELECT\n  SUM(\"v8_OPENING\") AS m1\nFROM (\n  SELECT\n    \"v8_OPENING\"\n  FROM (\n    SELECT -- GRAIN Supporters\n      v8.OPENING AS \"v8_OPENING\"\n    FROM YOUR_SCHEMA.FACT_SUPPORTERS AS v8\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "People Supported": {
+            "compiledSql": "SELECT\n  SUM(\"v7_PEOPLE_SUPPORTED\") AS m1\nFROM (\n  SELECT\n    \"v7_PEOPLE_SUPPORTED\"\n  FROM (\n    SELECT -- GRAIN Services\n      v7.PEOPLE_SUPPORTED AS \"v7_PEOPLE_SUPPORTED\"\n    FROM YOUR_SCHEMA.FACT_SERVICES AS v7\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "People Waiting for Service": {
+            "compiledSql": "SELECT\n  SUM(\"v7_WAITING\") AS m1\nFROM (\n  SELECT\n    \"v7_WAITING\"\n  FROM (\n    SELECT -- GRAIN Services\n      v7.WAITING AS \"v7_WAITING\"\n    FROM YOUR_SCHEMA.FACT_SERVICES AS v7\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Placed with Raisers": {
+            "compiledSql": "SELECT\n  SUM(\"v5_PLACED_WITH_RAISERS\") AS m1\nFROM (\n  SELECT\n    \"v5_PLACED_WITH_RAISERS\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.PLACED_WITH_RAISERS AS \"v5_PLACED_WITH_RAISERS\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Applicants": {
+            "compiledSql": "SELECT\n  SUM(\"v6_APPLICANTS_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_APPLICANTS_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.APPLICANTS_BASE AS \"v6_APPLICANTS_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Capacity Qualified": {
+            "compiledSql": "SELECT\n  SUM(\"v6_CAPACITY_QUALIFIED_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_CAPACITY_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.CAPACITY_QUALIFIED_BASE AS \"v6_CAPACITY_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Cost": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE((SUM(\"v6_PUPPY_COST_BASE\")), (SUM(\"v6_TRAINING_COST_BASE\")), (SUM(\"v6_OVERHEAD_COST_BASE\"))) IS NULL THEN NULL ELSE COALESCE((SUM(\"v6_PUPPY_COST_BASE\")), 0) + COALESCE((SUM(\"v6_TRAINING_COST_BASE\")), 0) + COALESCE((SUM(\"v6_OVERHEAD_COST_BASE\")), 0) END AS m1\nFROM (\n  SELECT\n    \"v6_PUPPY_COST_BASE\", \"v6_TRAINING_COST_BASE\", \"v6_OVERHEAD_COST_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.PUPPY_COST_BASE AS \"v6_PUPPY_COST_BASE\",\n      v6.TRAINING_COST_BASE AS \"v6_TRAINING_COST_BASE\",\n      v6.OVERHEAD_COST_BASE AS \"v6_OVERHEAD_COST_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Plan Dogs Matched": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_QUALIFIED_BASE\")) * 0.920000 AS m1\nFROM (\n  SELECT\n    \"v6_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.QUALIFIED_BASE AS \"v6_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Plan Dogs Ready": {
+            "compiledSql": "SELECT\n  SUM(\"v6_DOGS_READY_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_DOGS_READY_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.DOGS_READY_BASE AS \"v6_DOGS_READY_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Funding Gap": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE((SUM(\"v6_PUPPY_COST_BASE\")), (SUM(\"v6_TRAINING_COST_BASE\")), (SUM(\"v6_OVERHEAD_COST_BASE\")), (SUM(\"v6_REGULAR_GIVING_BASE\")), (SUM(\"v6_OTHER_INCOME_BASE\"))) IS NULL THEN NULL ELSE COALESCE((SUM(\"v6_PUPPY_COST_BASE\")), 0) + COALESCE((SUM(\"v6_TRAINING_COST_BASE\")), 0) + COALESCE((SUM(\"v6_OVERHEAD_COST_BASE\")), 0) - COALESCE((SUM(\"v6_REGULAR_GIVING_BASE\")), 0) - COALESCE((SUM(\"v6_OTHER_INCOME_BASE\")), 0) END AS m1\nFROM (\n  SELECT\n    \"v6_PUPPY_COST_BASE\", \"v6_TRAINING_COST_BASE\", \"v6_OVERHEAD_COST_BASE\", \"v6_REGULAR_GIVING_BASE\", \"v6_OTHER_INCOME_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.PUPPY_COST_BASE AS \"v6_PUPPY_COST_BASE\",\n      v6.TRAINING_COST_BASE AS \"v6_TRAINING_COST_BASE\",\n      v6.OVERHEAD_COST_BASE AS \"v6_OVERHEAD_COST_BASE\",\n      v6.REGULAR_GIVING_BASE AS \"v6_REGULAR_GIVING_BASE\",\n      v6.OTHER_INCOME_BASE AS \"v6_OTHER_INCOME_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Plan Income": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE((SUM(\"v6_REGULAR_GIVING_BASE\")), (SUM(\"v6_OTHER_INCOME_BASE\"))) IS NULL THEN NULL ELSE COALESCE((SUM(\"v6_REGULAR_GIVING_BASE\")), 0) + COALESCE((SUM(\"v6_OTHER_INCOME_BASE\")), 0) END AS m1\nFROM (\n  SELECT\n    \"v6_REGULAR_GIVING_BASE\", \"v6_OTHER_INCOME_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.REGULAR_GIVING_BASE AS \"v6_REGULAR_GIVING_BASE\",\n      v6.OTHER_INCOME_BASE AS \"v6_OTHER_INCOME_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Plan Other Income": {
+            "compiledSql": "SELECT\n  SUM(\"v6_OTHER_INCOME_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_OTHER_INCOME_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.OTHER_INCOME_BASE AS \"v6_OTHER_INCOME_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Overhead": {
+            "compiledSql": "SELECT\n  SUM(\"v6_OVERHEAD_COST_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_OVERHEAD_COST_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.OVERHEAD_COST_BASE AS \"v6_OVERHEAD_COST_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Puppies Bred": {
+            "compiledSql": "SELECT\n  SUM(\"v6_PUPPIES_BRED_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_PUPPIES_BRED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.PUPPIES_BRED_BASE AS \"v6_PUPPIES_BRED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Puppy Cost": {
+            "compiledSql": "SELECT\n  SUM(\"v6_PUPPY_COST_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_PUPPY_COST_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.PUPPY_COST_BASE AS \"v6_PUPPY_COST_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Qualified Dogs": {
+            "compiledSql": "SELECT\n  SUM(\"v6_QUALIFIED_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.QUALIFIED_BASE AS \"v6_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Ready Qualified": {
+            "compiledSql": "SELECT\n  SUM(\"v6_READY_QUALIFIED_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_READY_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.READY_QUALIFIED_BASE AS \"v6_READY_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Regular Giving": {
+            "compiledSql": "SELECT\n  SUM(\"v6_REGULAR_GIVING_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_REGULAR_GIVING_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.REGULAR_GIVING_BASE AS \"v6_REGULAR_GIVING_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Trainer Capacity": {
+            "compiledSql": "SELECT\n  SUM(\"v6_TRAINER_CAPACITY_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_TRAINER_CAPACITY_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.TRAINER_CAPACITY_BASE AS \"v6_TRAINER_CAPACITY_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Training Cost": {
+            "compiledSql": "SELECT\n  SUM(\"v6_TRAINING_COST_BASE\") AS m1\nFROM (\n  SELECT\n    \"v6_TRAINING_COST_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.TRAINING_COST_BASE AS \"v6_TRAINING_COST_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Plan Waiting End": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE((SUM(\"v6_WAITING_START\")), (SUM(\"v6_APPLICANTS_BASE\")), (SUM(\"v6_QUALIFIED_BASE\")) * 0.920000) IS NULL THEN NULL ELSE COALESCE((SUM(\"v6_WAITING_START\")), 0) + COALESCE((SUM(\"v6_APPLICANTS_BASE\")), 0) - COALESCE((SUM(\"v6_QUALIFIED_BASE\")) * 0.920000, 0) END AS m1\nFROM (\n  SELECT\n    \"v6_WAITING_START\", \"v6_APPLICANTS_BASE\", \"v6_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.WAITING_START AS \"v6_WAITING_START\",\n      v6.APPLICANTS_BASE AS \"v6_APPLICANTS_BASE\",\n      v6.QUALIFIED_BASE AS \"v6_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Plan Waiting Start": {
+            "compiledSql": "SELECT\n  SUM(\"v6_WAITING_START\") AS m1\nFROM (\n  SELECT\n    \"v6_WAITING_START\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.WAITING_START AS \"v6_WAITING_START\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Puppies Born": {
+            "compiledSql": "SELECT\n  SUM(\"v5_PUPPIES_BORN\") AS m1\nFROM (\n  SELECT\n    \"v5_PUPPIES_BORN\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.PUPPIES_BORN AS \"v5_PUPPIES_BORN\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Qualified Dogs": {
+            "compiledSql": "SELECT\n  SUM(\"v5_QUALIFIED\") AS m1\nFROM (\n  SELECT\n    \"v5_QUALIFIED\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.QUALIFIED AS \"v5_QUALIFIED\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Raising Success (%)": {
+            "compiledSql": "SELECT\n  SUM(\"v5_ENTERED_TRAINING\") / NULLIF((CASE WHEN COALESCE(SUM(\"v5_ENTERED_TRAINING\"), SUM(\"v5_WITHDRAWN_RAISING\")) IS NULL THEN NULL ELSE COALESCE(SUM(\"v5_ENTERED_TRAINING\"), 0) + COALESCE(SUM(\"v5_WITHDRAWN_RAISING\"), 0) END), 0) AS m1\nFROM (\n  SELECT\n    \"v5_ENTERED_TRAINING\", \"v5_WITHDRAWN_RAISING\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.ENTERED_TRAINING AS \"v5_ENTERED_TRAINING\",\n      v5.WITHDRAWN_RAISING AS \"v5_WITHDRAWN_RAISING\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Responses": {
+            "compiledSql": "SELECT\n  SUM(\"v1_RESPONSES\") AS m1\nFROM (\n  SELECT\n    \"v1_RESPONSES\"\n  FROM (\n    SELECT -- GRAIN Campaigns\n      v1.RESPONSES AS \"v1_RESPONSES\"\n    FROM YOUR_SCHEMA.FACT_CAMPAIGN AS v1\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Scenario Capacity Qualified": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_CAPACITY_QUALIFIED_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1\nFROM (\n  SELECT\n    \"v6_CAPACITY_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.CAPACITY_QUALIFIED_BASE AS \"v6_CAPACITY_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Cost": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE(SUM(\"v6_PUPPY_COST_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), SUM(\"v6_TRAINING_COST_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), SUM(\"v6_OVERHEAD_COST_BASE\")) IS NULL THEN NULL ELSE COALESCE(SUM(\"v6_PUPPY_COST_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) + COALESCE(SUM(\"v6_TRAINING_COST_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) + COALESCE(SUM(\"v6_OVERHEAD_COST_BASE\"), 0) END AS m1\nFROM (\n  SELECT\n    \"v6_PUPPY_COST_BASE\", \"v6_TRAINING_COST_BASE\", \"v6_OVERHEAD_COST_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.PUPPY_COST_BASE AS \"v6_PUPPY_COST_BASE\",\n      v6.TRAINING_COST_BASE AS \"v6_TRAINING_COST_BASE\",\n      v6.OVERHEAD_COST_BASE AS \"v6_OVERHEAD_COST_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Dogs Ready": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_DOGS_READY_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1\nFROM (\n  SELECT\n    \"v6_DOGS_READY_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.DOGS_READY_BASE AS \"v6_DOGS_READY_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Funding Gap": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE(SUM(\"v6_PUPPY_COST_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), SUM(\"v6_TRAINING_COST_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), SUM(\"v6_OVERHEAD_COST_BASE\"), SUM(\"v6_REGULAR_GIVING_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * ((1 - COALESCE(0 * 0.006000, 0))), SUM(\"v6_OTHER_INCOME_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))) IS NULL THEN NULL ELSE COALESCE(SUM(\"v6_PUPPY_COST_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) + COALESCE(SUM(\"v6_TRAINING_COST_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) + COALESCE(SUM(\"v6_OVERHEAD_COST_BASE\"), 0) - COALESCE(SUM(\"v6_REGULAR_GIVING_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * ((1 - COALESCE(0 * 0.006000, 0))), 0) - COALESCE(SUM(\"v6_OTHER_INCOME_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) END AS m1\nFROM (\n  SELECT\n    \"v6_PUPPY_COST_BASE\", \"v6_TRAINING_COST_BASE\", \"v6_OVERHEAD_COST_BASE\", \"v6_REGULAR_GIVING_BASE\", \"v6_OTHER_INCOME_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.PUPPY_COST_BASE AS \"v6_PUPPY_COST_BASE\",\n      v6.TRAINING_COST_BASE AS \"v6_TRAINING_COST_BASE\",\n      v6.OVERHEAD_COST_BASE AS \"v6_OVERHEAD_COST_BASE\",\n      v6.REGULAR_GIVING_BASE AS \"v6_REGULAR_GIVING_BASE\",\n      v6.OTHER_INCOME_BASE AS \"v6_OTHER_INCOME_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Income": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE(SUM(\"v6_REGULAR_GIVING_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * ((1 - COALESCE(0 * 0.006000, 0))), SUM(\"v6_OTHER_INCOME_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))) IS NULL THEN NULL ELSE COALESCE(SUM(\"v6_REGULAR_GIVING_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * ((1 - COALESCE(0 * 0.006000, 0))), 0) + COALESCE(SUM(\"v6_OTHER_INCOME_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))), 0) END AS m1\nFROM (\n  SELECT\n    \"v6_REGULAR_GIVING_BASE\", \"v6_OTHER_INCOME_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.REGULAR_GIVING_BASE AS \"v6_REGULAR_GIVING_BASE\",\n      v6.OTHER_INCOME_BASE AS \"v6_OTHER_INCOME_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Other Income": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_OTHER_INCOME_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1\nFROM (\n  SELECT\n    \"v6_OTHER_INCOME_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.OTHER_INCOME_BASE AS \"v6_OTHER_INCOME_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Puppies Bred": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_PUPPIES_BRED_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1\nFROM (\n  SELECT\n    \"v6_PUPPIES_BRED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.PUPPIES_BRED_BASE AS \"v6_PUPPIES_BRED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Puppy Cost": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_PUPPY_COST_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1\nFROM (\n  SELECT\n    \"v6_PUPPY_COST_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.PUPPY_COST_BASE AS \"v6_PUPPY_COST_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Qualified Dogs": {
+            "compiledSql": "SELECT\n  IFF(((SUM(\"v6_READY_QUALIFIED_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))) < ((SUM(\"v6_CAPACITY_QUALIFIED_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))), ((SUM(\"v6_READY_QUALIFIED_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))), ((SUM(\"v6_CAPACITY_QUALIFIED_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))))) AS m1\nFROM (\n  SELECT\n    \"v6_READY_QUALIFIED_BASE\", \"v6_CAPACITY_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.READY_QUALIFIED_BASE AS \"v6_READY_QUALIFIED_BASE\",\n      v6.CAPACITY_QUALIFIED_BASE AS \"v6_CAPACITY_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Ready Qualified": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_READY_QUALIFIED_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1\nFROM (\n  SELECT\n    \"v6_READY_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.READY_QUALIFIED_BASE AS \"v6_READY_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Regular Giving": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_REGULAR_GIVING_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * ((1 - COALESCE(0 * 0.006000, 0))) AS m1\nFROM (\n  SELECT\n    \"v6_REGULAR_GIVING_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.REGULAR_GIVING_BASE AS \"v6_REGULAR_GIVING_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Trainer Capacity": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_TRAINER_CAPACITY_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1\nFROM (\n  SELECT\n    \"v6_TRAINER_CAPACITY_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.TRAINER_CAPACITY_BASE AS \"v6_TRAINER_CAPACITY_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Training Cost": {
+            "compiledSql": "SELECT\n  (SUM(\"v6_TRAINING_COST_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) AS m1\nFROM (\n  SELECT\n    \"v6_TRAINING_COST_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.TRAINING_COST_BASE AS \"v6_TRAINING_COST_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Waiting End": {
+            "compiledSql": "SELECT\n  IFF(((SUM(\"v6_READY_QUALIFIED_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))) < ((SUM(\"v6_CAPACITY_QUALIFIED_BASE\")) * ((1 + COALESCE(0 / NULLIF(100, 0), 0)))), (CASE WHEN COALESCE(SUM(\"v6_WAITING_START\"), SUM(\"v6_APPLICANTS_BASE\"), SUM(\"v6_READY_QUALIFIED_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000) IS NULL THEN NULL ELSE COALESCE(SUM(\"v6_WAITING_START\"), 0) + COALESCE(SUM(\"v6_APPLICANTS_BASE\"), 0) - COALESCE(SUM(\"v6_READY_QUALIFIED_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000, 0) END), (CASE WHEN COALESCE(SUM(\"v6_WAITING_START\"), SUM(\"v6_APPLICANTS_BASE\"), SUM(\"v6_CAPACITY_QUALIFIED_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000) IS NULL THEN NULL ELSE COALESCE(SUM(\"v6_WAITING_START\"), 0) + COALESCE(SUM(\"v6_APPLICANTS_BASE\"), 0) - COALESCE(SUM(\"v6_CAPACITY_QUALIFIED_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000, 0) END)) AS m1\nFROM (\n  SELECT\n    \"v6_READY_QUALIFIED_BASE\", \"v6_CAPACITY_QUALIFIED_BASE\", \"v6_WAITING_START\", \"v6_APPLICANTS_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.READY_QUALIFIED_BASE AS \"v6_READY_QUALIFIED_BASE\",\n      v6.CAPACITY_QUALIFIED_BASE AS \"v6_CAPACITY_QUALIFIED_BASE\",\n      v6.WAITING_START AS \"v6_WAITING_START\",\n      v6.APPLICANTS_BASE AS \"v6_APPLICANTS_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Waiting If Dog-limited": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE(SUM(\"v6_WAITING_START\"), SUM(\"v6_APPLICANTS_BASE\"), SUM(\"v6_READY_QUALIFIED_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000) IS NULL THEN NULL ELSE COALESCE(SUM(\"v6_WAITING_START\"), 0) + COALESCE(SUM(\"v6_APPLICANTS_BASE\"), 0) - COALESCE(SUM(\"v6_READY_QUALIFIED_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000, 0) END AS m1\nFROM (\n  SELECT\n    \"v6_WAITING_START\", \"v6_APPLICANTS_BASE\", \"v6_READY_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.WAITING_START AS \"v6_WAITING_START\",\n      v6.APPLICANTS_BASE AS \"v6_APPLICANTS_BASE\",\n      v6.READY_QUALIFIED_BASE AS \"v6_READY_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Scenario Waiting If Trainer-limited": {
+            "compiledSql": "SELECT\n  CASE WHEN COALESCE(SUM(\"v6_WAITING_START\"), SUM(\"v6_APPLICANTS_BASE\"), SUM(\"v6_CAPACITY_QUALIFIED_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000) IS NULL THEN NULL ELSE COALESCE(SUM(\"v6_WAITING_START\"), 0) + COALESCE(SUM(\"v6_APPLICANTS_BASE\"), 0) - COALESCE(SUM(\"v6_CAPACITY_QUALIFIED_BASE\") * ((1 + COALESCE(0 / NULLIF(100, 0), 0))) * 0.920000, 0) END AS m1\nFROM (\n  SELECT\n    \"v6_WAITING_START\", \"v6_APPLICANTS_BASE\", \"v6_CAPACITY_QUALIFIED_BASE\"\n  FROM (\n    SELECT -- GRAIN Plan\n      v6.WAITING_START AS \"v6_WAITING_START\",\n      v6.APPLICANTS_BASE AS \"v6_APPLICANTS_BASE\",\n      v6.CAPACITY_QUALIFIED_BASE AS \"v6_CAPACITY_QUALIFIED_BASE\"\n    FROM YOUR_SCHEMA.FACT_PLAN AS v6\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "reference-only"
+          },
+          "Sessions Delivered": {
+            "compiledSql": "SELECT\n  SUM(\"v7_SESSIONS\") AS m1\nFROM (\n  SELECT\n    \"v7_SESSIONS\"\n  FROM (\n    SELECT -- GRAIN Services\n      v7.SESSIONS AS \"v7_SESSIONS\"\n    FROM YOUR_SCHEMA.FACT_SERVICES AS v7\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Supporters Closing": {
+            "compiledSql": "SELECT\n  SUM(\"v8_CLOSING\") AS m1\nFROM (\n  SELECT\n    \"v8_CLOSING\"\n  FROM (\n    SELECT -- GRAIN Supporters\n      v8.CLOSING AS \"v8_CLOSING\"\n    FROM YOUR_SCHEMA.FACT_SUPPORTERS AS v8\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Supporters Gained": {
+            "compiledSql": "SELECT\n  SUM(\"v8_NEW_SUPPORTERS\") AS m1\nFROM (\n  SELECT\n    \"v8_NEW_SUPPORTERS\"\n  FROM (\n    SELECT -- GRAIN Supporters\n      v8.NEW_SUPPORTERS AS \"v8_NEW_SUPPORTERS\"\n    FROM YOUR_SCHEMA.FACT_SUPPORTERS AS v8\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Supporters Lapsed": {
+            "compiledSql": "SELECT\n  SUM(\"v8_LAPSED\") AS m1\nFROM (\n  SELECT\n    \"v8_LAPSED\"\n  FROM (\n    SELECT -- GRAIN Supporters\n      v8.LAPSED AS \"v8_LAPSED\"\n    FROM YOUR_SCHEMA.FACT_SUPPORTERS AS v8\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Total Income": {
+            "compiledSql": "SELECT\n  SUM(\"v3_INCOME_GBP\") AS m1\nFROM (\n  SELECT\n    \"v3_INCOME_GBP\"\n  FROM (\n    SELECT -- GRAIN Income\n      v3.INCOME_GBP AS \"v3_INCOME_GBP\"\n    FROM YOUR_SCHEMA.FACT_INCOME AS v3\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Training Success (%)": {
+            "compiledSql": "SELECT\n  SUM(\"v5_QUALIFIED\") / NULLIF((CASE WHEN COALESCE(SUM(\"v5_QUALIFIED\"), SUM(\"v5_WITHDRAWN_TRAINING\")) IS NULL THEN NULL ELSE COALESCE(SUM(\"v5_QUALIFIED\"), 0) + COALESCE(SUM(\"v5_WITHDRAWN_TRAINING\"), 0) END), 0) AS m1\nFROM (\n  SELECT\n    \"v5_QUALIFIED\", \"v5_WITHDRAWN_TRAINING\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.QUALIFIED AS \"v5_QUALIFIED\",\n      v5.WITHDRAWN_TRAINING AS \"v5_WITHDRAWN_TRAINING\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Volunteer Hours": {
+            "compiledSql": "SELECT\n  SUM(\"v9_HOURS\") AS m1\nFROM (\n  SELECT\n    \"v9_HOURS\"\n  FROM (\n    SELECT -- GRAIN Volunteers\n      v9.HOURS AS \"v9_HOURS\"\n    FROM YOUR_SCHEMA.FACT_VOLUNTEERS AS v9\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Volunteer Leavers": {
+            "compiledSql": "SELECT\n  SUM(\"v9_LEAVERS\") AS m1\nFROM (\n  SELECT\n    \"v9_LEAVERS\"\n  FROM (\n    SELECT -- GRAIN Volunteers\n      v9.LEAVERS AS \"v9_LEAVERS\"\n    FROM YOUR_SCHEMA.FACT_VOLUNTEERS AS v9\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Volunteer Leaving Rate (%)": {
+            "compiledSql": "SELECT\n  SUM(\"v9_LEAVERS\") / NULLIF(SUM(\"v9_ACTIVE_VOLUNTEERS\"), 0) AS m1\nFROM (\n  SELECT\n    \"v9_LEAVERS\", \"v9_ACTIVE_VOLUNTEERS\"\n  FROM (\n    SELECT -- GRAIN Volunteers\n      v9.LEAVERS AS \"v9_LEAVERS\",\n      v9.ACTIVE_VOLUNTEERS AS \"v9_ACTIVE_VOLUNTEERS\"\n    FROM YOUR_SCHEMA.FACT_VOLUNTEERS AS v9\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Volunteer Starters": {
+            "compiledSql": "SELECT\n  SUM(\"v9_STARTERS\") AS m1\nFROM (\n  SELECT\n    \"v9_STARTERS\"\n  FROM (\n    SELECT -- GRAIN Volunteers\n      v9.STARTERS AS \"v9_STARTERS\"\n    FROM YOUR_SCHEMA.FACT_VOLUNTEERS AS v9\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Withdrawn in Raising": {
+            "compiledSql": "SELECT\n  SUM(\"v5_WITHDRAWN_RAISING\") AS m1\nFROM (\n  SELECT\n    \"v5_WITHDRAWN_RAISING\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.WITHDRAWN_RAISING AS \"v5_WITHDRAWN_RAISING\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Withdrawn in Training": {
+            "compiledSql": "SELECT\n  SUM(\"v5_WITHDRAWN_TRAINING\") AS m1\nFROM (\n  SELECT\n    \"v5_WITHDRAWN_TRAINING\"\n  FROM (\n    SELECT -- GRAIN Pipeline\n      v5.WITHDRAWN_TRAINING AS \"v5_WITHDRAWN_TRAINING\"\n    FROM YOUR_SCHEMA.FACT_PIPELINE AS v5\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          },
+          "Working Partnerships": {
+            "compiledSql": "SELECT\n  SUM(\"v4_WORKING_PARTNERSHIPS\") AS m1\nFROM (\n  SELECT\n    \"v4_WORKING_PARTNERSHIPS\"\n  FROM (\n    SELECT -- GRAIN Matching\n      v4.WORKING_PARTNERSHIPS AS \"v4_WORKING_PARTNERSHIPS\"\n    FROM YOUR_SCHEMA.FACT_MATCHING AS v4\n  ) AS u1\n) AS u1\n;\n",
+            "portability": "portable"
+          }
+        },
+        "namespace": "ASTRATO",
+        "ossieSpecVersion": "0.1.1",
+        "projectionFingerprint": {
+          "algorithm": "SHA-256",
+          "canonicalization": "astrato-stable-json-v1",
+          "value": "5616d5126a4967d6b235fa25ed330481f9ae1b3731a84a3ee822c5a381a61a0a"
+        },
+        "runtimeVendor": "snowflake"
+      }

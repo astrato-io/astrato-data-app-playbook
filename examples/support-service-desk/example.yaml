@@ -1,0 +1,64 @@
+slug: support-service-desk
+title: Support Service Desk
+company: None (fictional software team, synthetic bug titles)
+layer: support-desk
+summary: >-
+  A support and engineering lead's bug desk: how many bugs are open, raised and completed this
+  week, how long each priority takes to reach Done, who reports and who is active, and every bug in
+  a searchable table. Opening a bug slides in a panel where its title, description, status,
+  priority, assignee, reporter and story points are edited and comments posted, each change written
+  back through a Business Workflow defined in the semantic layer, and its full history read back. A
+  code-built rebuild of a classic Astrato workbook.
+industry: technology
+function: operations
+persona: Support lead (also the engineers who triage and fix bugs)
+archetype: workbench
+look: >-
+  light by default with a dark toggle; an off-white page with soft colour washes, white cards with
+  generous radius, a mint-teal lead (#1fb5a3) with coral, amber, violet, sky and slate as the
+  categorical set; Plus Jakarta Sans from Google Fonts; priority shown as four icons (flame,
+  double chevron, equals, chevron); status pills; round avatars with photos or initials; figures
+  count up, the sparkline draws itself and bars grow in, all off under prefers-reduced-motion;
+  phone-width layout
+tabs:
+  - Board (one page) — how many bugs are there in the current filter, how many were raised and completed this week against last, how long does each priority take to reach Done, who raised most and who is active, and which bugs match?
+  - Bug panel (slide-over) — what is this bug, who owns it, what changed and what was said, and changing any of it
+patterns:
+  - writeback-workflow
+  - drawer-detail
+charts: [kpi, sparkline, bar, table]
+interactions: [filter-bar, search, sort, paging, segmented-scope, slide-over-panel, deep-link, dark-mode]
+workflows: [bug-create, bug-edit, bug-resolve, bug-comment, add-person]
+writeback: true
+exports: []
+objects: 1  # the astrato-app-filter-bar; the cards, bars, sparklines and table are drawn by the app from governed queries
+start_here:
+  - project/src/app.ts — boot, the header, the week window anchored on the data, the board layout, the people list and the deep link
+  - project/src/workflows.ts — one function that runs a named Business Workflow and reads its answer, never replaying an unknown outcome
+  - project/src/store.ts — every write the page can make behind one interface, and how it turns read-only when workflows cannot run
+  - project/src/panel.ts — the slide-over bug panel: fields, save-then-reread, comments and history
+  - project/src/data.ts — every governed query the page runs (bugs, KPIs, history, comments, people, days to Done)
+capabilities:
+  - writeback-workflow — project/src/workflows.ts:28
+  - record-drawer — project/src/panel.ts:58
+stealable:
+  - "Writes as named Business Workflows: the app sends a workflow name and named arguments with app.runDataAction, never SQL, a table or who is acting; the layer binds the actor from the signed-in viewer — project/src/workflows.ts:28"
+  - "Never replay an unknown outcome: if the runtime reports status or effects unknown, the write may have committed, so the app says so and asks for a refresh instead of retrying — project/src/workflows.ts:34"
+  - "Writes degrade to read-only: the store checks that runDataAction exists and treats 401/403/404 as 'saving is off', so a public link shows a Read-only chip that explains how to switch saving on, instead of failing on the first edit — project/src/store.ts:71"
+  - "Save, then re-read: a control changes only once the warehouse confirms; the panel then re-reads the bug, its history and comments, so what it shows is what was stored — project/src/panel.ts:443"
+  - "Astrato's own filter bar, limited to four fields, in auto mode with associative filtering off; the app listens to the group and re-queries every card — project/src/filters.ts:81"
+  - "A 'this week' window anchored on the latest date in the data rather than today, so a dataset that stops moving still shows a real week against the week before — project/src/app.ts:100"
+  - "Every layer name in one config file, checked at boot against the layer's field metadata; a miss fails with the list of what the layer does have — project/src/fields.ts:88"
+  - "A deep link per bug (#bug-3734) that opens its panel and survives a reload — project/src/app.ts:150"
+caveats:
+  - "The live app's heading still reads Bug Reporter; the library and this playbook call it Support Service Desk."
+  - "Only the filter bar is a native Astrato object. The KPI cards, sparklines, Days to Done bars, side cards and the table are drawn by the app from direct governed queries (src/data.ts), not from stored business questions; the layer has none. This falls short of the playbook's standard (every chart a native object on a stored question)."
+  - "Days to Done is AVG of the No Of Days Open column built in the query (src/data.ts:286), not a stored measure. The week cards count from the bug rows in the page (src/app.ts:100) because the layer's L7D/PW measures count against today."
+  - "Writes need a signed-in viewer: a public publication cannot run Business Workflows, so the public demo is read-only and shows a Read-only chip. The Acting as picker is kept from the original workbook but no longer decides who writes; the workflows record the signed-in viewer, and a first visit picks a random person (src/app.ts:371)."
+  - "Bug ids for new bugs are one more than the highest in the change log (no sequence is reachable from a virtual procedure), so two people creating bugs at the same moment could collide."
+  - "The BUGS and BUGS_HISTORY views over the change log are not part of the layer, and their SQL is not included; layers/support-desk/schema/ddl.sql gives the columns the layer reads."
+  - "Synthetic bug titles and descriptions. The original data's people table holds real names, so the screenshots here blur every name and avatar."
+  - "Screenshots were taken from this source run with astrato dev against the original layer, signed in, so New bug is enabled; the public demo shows Read-only instead."
+  - "No smoke-test run is recorded for this export; vite build passes."
+  - Runs on @astrato-io/visualizations 0.8 and app-runtime 0.8 with Vite and TypeScript.
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

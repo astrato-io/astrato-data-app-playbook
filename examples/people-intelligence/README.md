@@ -14,7 +14,11 @@ It is the largest example (213 native objects) and the one to open for **role-sc
 and for **the custom report builder**. A hand-written Astrato App on Vite and the public
 `@astrato-io` packages (visualizations 0.9, app-runtime 0.8).
 
-No screenshots are shipped yet.
+<p>
+  <img src="screenshots/home.png" width="240" alt="My People Home as the Group CHRO: greeting and suggested questions, four hero KPI cards with sparklines and last-year comparisons, and the start of the People Intelligence Briefing">
+  <img src="screenshots/custom-report.png" width="240" alt="Custom report: the chip bar of dimensions and measures, the field panel with nine topic groups, and the report as a native table sorted by the change in voluntary attrition">
+  <img src="screenshots/simulator.png" width="240" alt="Workforce Simulator, retention intervention: presets and five levers on the left, the 12-month outcome against the current trajectory for UK Technology on the right">
+</p>
 
 ## Tabs
 
@@ -202,5 +206,5 @@ tile service at run time. The persona choice is remembered in `localStorage`.
 - **Landing.** Landing-ready was 9.4 s in staging; with all 13 tabs preloading, every object settled in about 101 s, hence the longer smoke-test timeouts.
 - Inert leftovers: [throttle.js](project/src/throttle.js)'s header describes a timetable and a `prefetch.js`, and its `RENAMES` comment describes renames the empty list does not do (it is a hook for datasets whose member names should not be shown as stored); `prefetchSelections` and `compileTiles` ([dashboard.js](project/src/dashboard.js)) are unused; palette names call the blue accent "red" ([catalogue.js:13](project/src/catalogue.js#L13), `--red` in pi.css).
 - Checked in staging with the kit smoke test at 1440, 1280 and 1024 (213 objects rendered across 13 tabs, 9 app checks), `npm run compile-check` (217/217) and `vite build`.
-- No screenshots are shipped yet.
+- Screenshots show the Group CHRO view at 1440.
 - `astrato.json` carries a zero placeholder `semanticLayerId`; `layer.json`'s datasource is a placeholder too.
