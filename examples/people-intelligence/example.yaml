@@ -47,6 +47,7 @@ patterns:
   - preload-tabs
   - query-scheduler
   - report-builder
+  - styled-controls
 charts: [kpi, sparkline, bar, stacked-bar, line, combo, scatter, pie, heatmap, sankey, table, table-sparklines, pivot]
 interactions: [click-to-filter, selection-bar, drill-down, tabs, role-switcher, sliders, search, compare, deep-link, chat, drag-reorder]
 workflows: [maker-checker-approval, data-issue-triage, scenario-submission, saved-views]

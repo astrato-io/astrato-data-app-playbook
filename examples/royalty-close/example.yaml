@@ -32,6 +32,7 @@ patterns:
   - xlsx-export
   - preload-tabs
   - query-scheduler
+  - styled-controls
 charts: [bar, stacked-bar, combo, pie, table, table-sparklines, kpi, sparkline]
 interactions: [click-to-filter, selection-bar, drill-down, tabs, role-switcher, sliders]
 workflows: [exception-case-management, maker-checker-approval, carry-forward-approval]

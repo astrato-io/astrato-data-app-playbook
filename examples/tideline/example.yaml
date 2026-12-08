@@ -23,7 +23,7 @@ tabs:
   - Station — how has this station's level moved over the week against its typical range?
   - Movers, buckets, rivers — which stations moved most, how many sit in each level band and trend bucket, and which rivers are rising?
   - Warnings and table — which flood warnings are listed, and what does every station in view read?
-patterns: [selection-bar]
+patterns: [selection-bar, styled-controls]
 charts: [bar, table]
 interactions: [click-to-filter, selection-bar]
 workflows: []

@@ -20,7 +20,7 @@ tabs:
   - Side column — how old are this town's companies, how many are established or new, and how did incorporations change? (headline, four KPIs, four conditional KPIs with their rule printed)
   - Charts — age bands, a 5-year age distribution, incorporations per year, status mix, sector mix with YoY and the oldest companies still registered, each click-to-filter
   - Map — where do the town's companies cluster, and how old are they there? (click a cluster to filter the page to its postcodes)
-patterns: [selection-bar]
+patterns: [selection-bar, styled-controls]
 charts: [bar, line, table]
 interactions: [click-to-filter, selection-bar]
 workflows: []

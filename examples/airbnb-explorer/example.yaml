@@ -32,6 +32,7 @@ patterns:
   - report-builder
   - xlsx-export
   - query-scheduler
+  - styled-controls
 charts: [kpi, bar, line, table, scatter, histogram, map]
 interactions: [click-to-filter, drill-down, selection-bar, tabs, filter-drawer, range-slider, metric-switcher, breadcrumbs, search]
 workflows: []

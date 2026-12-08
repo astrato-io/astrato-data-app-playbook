@@ -26,6 +26,7 @@ patterns:
   - preload-tabs
   - role-switcher
   - drawer-detail
+  - styled-controls
 charts: [line, bar, stacked-bar, table, kpi, sparkline]
 interactions: [click-to-filter, selection-bar, tabs, sliders, compare, role-switcher, search, drawer]
 workflows: [maker-checker-approval]

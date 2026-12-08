@@ -22,7 +22,7 @@ tabs:
   - Map — where are the dirtiest sites, and how did the picture change year by year? (site map, year slider with play, region and site-type filters, sites by band, site-days by band)
   - Rankings — which sites are cleanest, most polluted, most improved and most worsened year on year?
   - Site detail — how has one site's NO2, PM2.5, PM10 and ozone moved month by month against the WHO line and the all-site average?
-patterns: [selection-bar]
+patterns: [selection-bar, styled-controls]
 charts: [bar, table]
 interactions: [click-to-filter, selection-bar, sliders, deep-link]
 workflows: []

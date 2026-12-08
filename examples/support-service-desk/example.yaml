@@ -26,6 +26,7 @@ tabs:
 patterns:
   - writeback-workflow
   - drawer-detail
+  - styled-controls
 charts: [kpi, sparkline, bar, table]
 interactions: [filter-bar, search, sort, paging, segmented-scope, slide-over-panel, deep-link, dark-mode]
 workflows: [bug-create, bug-edit, bug-resolve, bug-comment, add-person]

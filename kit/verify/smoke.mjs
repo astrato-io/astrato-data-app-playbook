@@ -15,6 +15,9 @@
  *   - the landing timing ("landing-ready" mark, else "all-settled") is within budget;
  *   - on every tab, at every width: no horizontal page scroll, and no vertical page scroll
  *     unless --scroll-ok; no broken images;
+ *   - no browser-default dropdowns or tooltips anywhere in the page: no `title` attribute on an
+ *     HTML element (a native tooltip), no <select> still drawn by the OS, no <input list> showing
+ *     the browser's datalist popup. kit/ui/controls.css and controls.js fix all three;
  *   - every app-registered check (appState.check) passes;
  *   - with appState.exportProbe: every Excel sheet changes under a filter (hidden tabs included).
  * Evidence: one screenshot per tab per width, and report.json, in --out. --full-page also saves
@@ -259,8 +262,22 @@ else {
       texts: [...new Set(texts)],
       brokenImages: images.filter((i) => i.complete && i.naturalWidth === 0).length,
       loading: document.querySelectorAll('.is-loading').length,
+      native: (() => {
+        const name = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(' ')[0] : '');
+        const titles = [...document.querySelectorAll('body [title]')]
+          .filter((e) => e instanceof HTMLElement && e.getAttribute('title').trim())
+          .map((e) => 'native tooltip (title) on ' + name(e));
+        // Where the browser can style the open list (base-select), a select must use it.
+        const styled = CSS.supports('appearance', 'base-select') ? ['base-select'] : ['none'];
+        const selects = [...document.querySelectorAll('select')]
+          .filter((e) => !styled.includes(getComputedStyle(e).appearance))
+          .map((e) => 'default-styled select ' + name(e));
+        const lists = [...document.querySelectorAll('input[list]')].map((e) => 'datalist popup on ' + name(e));
+        return [...titles, ...selects, ...lists];
+      })(),
     };
   })()`;
+  const nativeControls = new Set();
   // Charts resize themselves on a ResizeObserver, a frame or more after the viewport changes; a
   // canvas still at the previous width reads as horizontal page scroll. So: two frames, then the
   // app's quiet wait (any re-queries done and repainted), then two more frames before measuring.
@@ -296,6 +313,7 @@ else {
       if (p.texts.length) fail.push(`${where}: error text on page: ${p.texts.join(' | ')}`);
       if (p.brokenImages) fail.push(`${where}: ${p.brokenImages} broken image(s)`);
       if (p.loading) fail.push(`${where}: ${p.loading} element(s) still marked .is-loading`);
+      p.native?.forEach((x) => nativeControls.add(x));
       const { result } = await send('Page.captureScreenshot', { format: 'png' });
       if (result?.data) writeFileSync(join(outDir, `${name}.png`), Buffer.from(result.data, 'base64'));
       // --full-page: the whole page height, beyond the viewport. Only the page's own scroll is
@@ -312,6 +330,9 @@ else {
     }
   }
   report.objectsAll = reported.size;
+  // Once for the whole sweep: the same element would otherwise fail on every tab and width.
+  report.nativeControls = [...nativeControls];
+  if (nativeControls.size) fail.push(`browser-default controls (${nativeControls.size}; import kit/ui/controls.css and controls.js): ${[...nativeControls].slice(0, 8).join('; ')}${nativeControls.size > 8 ? '; …' : ''}`);
   await viewport(widths[0]);
   if (tabs.length) await evaluate(`Promise.resolve(window.__appState.tabs[0].show()).then(() => 1)`);
 

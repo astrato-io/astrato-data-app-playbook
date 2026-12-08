@@ -13,7 +13,7 @@ meant to be copied unchanged. Each was verified on the versions noted in its hea
 | [verify/smoke.mjs](verify/smoke.mjs) | The smoke test: opens the app in Chrome and fails on anything a viewer would see |
 | [verify/xlsx-diff.mjs](verify/xlsx-diff.mjs) | Compares two Excel exports sheet by sheet: which sheets did not change under a filter |
 | [verify/release.mjs](verify/release.mjs) | The release gate: build → smoke locally → publish → smoke the live copy |
-| [verify/fixture/](verify/fixture/index.html) | A stand-in page for trying the smoke test; `?fail=1` breaks it in every way the test checks |
+| [verify/fixture/](verify/fixture/index.html) | A stand-in page for trying the smoke test; `?fail=1` breaks it in every way the test checks. Serve the repository's `kit/` folder, so it can load `ui/` |
 
 These implement [playbook step 5](../playbook/5-verify.md) and [step 6](../playbook/6-release.md).
 They need Node 24.18 or later (the same as the Astrato CLI) and Chrome. Only the compile check
@@ -204,7 +204,9 @@ an app check that does not finish within `--check-ms` (default 60 s, so one stuc
 hang the run); a page that stops answering, or reloads under the test (a dev-server reload);
 a run longer than `--deadline-ms` (default 40 min);
 error text on the page; any request with status ≥ 400; any console error; a slow landing; page
-scroll (horizontal always, vertical unless `--scroll-ok`); broken images; and any failed app
+scroll (horizontal always, vertical unless `--scroll-ok`); broken images; a browser-default
+dropdown or tooltip anywhere in the page (a `title` attribute, a `<select>` the OS still draws, an
+`<input list>`; reported once, in `nativeControls` in the report: import [ui/](#ui--no-browser-default-dropdowns-or-tooltips)); and any failed app
 check. Before measuring page scroll at each width it waits for the layout to settle (two animation
 frames, `appState.quiet`, two more frames) and re-measures a horizontal overflow once after 1.5 s,
 so a chart canvas still at the previous width is not reported as scroll; an overflow that persists
@@ -272,10 +274,29 @@ live URL in a gitignored `publication.local.json`, never in a public repository.
 ### Try it without an app
 
 ```sh
-npx serve kit/verify            # or any static server
-node kit/verify/smoke.mjs http://localhost:3000/fixture/index.html          # PASS
-node kit/verify/smoke.mjs "http://localhost:3000/fixture/index.html?fail=1" # FAIL, seven reasons (incl. a sheet that ignores the filter)
+npx serve kit                   # or any static server; kit/, so the fixture can load ui/
+node kit/verify/smoke.mjs http://localhost:3000/verify/fixture/index.html          # PASS
+node kit/verify/smoke.mjs "http://localhost:3000/verify/fixture/index.html?fail=1" # FAIL, eight reasons (incl. a sheet that ignores the filter and native controls)
 ```
+
+## ui/ — no browser-default dropdowns or tooltips
+
+| File | What it is |
+| --- | --- |
+| [ui/controls.css](ui/controls.css) | Styles every `<select>` and, where the browser allows (`appearance: base-select`, Chromium), its open list; plus the tooltip and suggestion list below. Themed with `--ui-*` custom properties |
+| [ui/controls.js](ui/controls.js) | Turns every `title` attribute, now or added later, into a styled tooltip (hover and keyboard focus), and every `<input list>` into a styled suggestion list |
+
+Copy both into `src/ui/` and import them in `main`, after the app's own styles:
+
+```js
+import './styles.css';
+import './ui/controls.css';
+import './ui/controls.js';
+```
+
+Nothing else changes: keep writing `title="…"`, `el.title = …` and `<select>`. The smoke test
+fails an app that still shows a native tooltip, an OS-drawn select or a datalist popup.
+[patterns/styled-controls.md](../patterns/styled-controls.md) covers theming and what cannot be styled.
 
 ## What is not in the kit
 

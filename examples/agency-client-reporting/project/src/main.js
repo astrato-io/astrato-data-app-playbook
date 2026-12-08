@@ -7,4 +7,6 @@ import './styles.css';
 import './objects.css';
 import './tidewater.css';
 import './infographic.css';
+import './ui/controls.css';
+import './ui/controls.js';
 import './app.js';

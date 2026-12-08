@@ -36,6 +36,7 @@ patterns:
   - role-switcher
   - xlsx-export
   - query-scheduler
+  - styled-controls
 charts: [table, table-sparklines, kpi, sparkline]
 interactions: [click-to-filter, selection-bar, tabs, role-switcher, sliders, search]
 workflows: [goods-in, fefo-dispatch, stock-transfer, stock-count, batch-recall, reorder-approval, write-off-approval]

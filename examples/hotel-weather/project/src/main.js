@@ -7,6 +7,8 @@ import '@fontsource/roboto/700.css';
 import '@fontsource/material-icons/400.css';
 import '@astrato-io/visualizations/styles.css';
 import './styles.css';
+import './ui/controls.css';
+import './ui/controls.js';
 
 try {
   await Promise.all(['400 12px Roboto', '500 12px Roboto', '400 16px "Material Icons"'].map((f) => document.fonts.load(f)));

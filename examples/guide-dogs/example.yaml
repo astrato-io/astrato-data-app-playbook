@@ -29,6 +29,7 @@ patterns:
   - what-if-parameters
   - kpi-sparkline-comparison
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, area, bar, stacked-bar, grouped-bar, line, table]
 interactions: [tabs, period-picker, filter-bar, sliders, scenario-picker, approve-decline, compare, deep-link]
 workflows: [scenario-approval, decision-log]

@@ -150,6 +150,9 @@ Doing both gives instant tab switches and clicks that only cost what is visible.
 - Light mode by default (see [knowledge/theming.md](../knowledge/theming.md)).
 - The card title is the question. Minimal other text. Units in titles or formats, not both.
 - Rows have fixed heights; charts never size their own row.
+- No browser-default dropdowns or tooltips: copy [kit/ui/](../kit/README.md#ui--no-browser-default-dropdowns-or-tooltips)
+  into the app on day one and keep writing `<select>` and `title` as usual.
+  → [styled controls](../patterns/styled-controls.md)
 
 ## 7. Deliverables that make it a product
 

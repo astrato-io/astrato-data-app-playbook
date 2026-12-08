@@ -19,7 +19,7 @@ tabs:
   - Coaching — how does one rep compare with their team? five rep-vs-team-average cards, forecast vs quota for every rep, activity mix, pipeline by stage
   - Forecast call — what do managers commit per rep against the system forecast and target? editable commit/best case, roll-up, submit
   - Trends — how do bookings, win rate and deal size trend by closed quarter, by deal size band and by product?
-patterns: [kpi-sparkline-comparison, selection-bar, reference-lines, preload-tabs, query-scheduler, drawer-detail, offset-bar-waterfall]
+patterns: [kpi-sparkline-comparison, selection-bar, reference-lines, preload-tabs, query-scheduler, drawer-detail, offset-bar-waterfall, styled-controls]
 charts: [waterfall, bar, stacked-bar, line, combo, table, sparkline]
 interactions: [click-to-filter, selection-bar, drawer, tabs, deep-link]
 workflows: [deal-actions, forecast-call-submission, decision-log]

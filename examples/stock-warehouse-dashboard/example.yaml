@@ -29,6 +29,7 @@ patterns:
   - kpi-sparkline-comparison
   - role-switcher
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, bar, line, table]
 interactions: [role-switcher, tabs, chips, picker-switch, approve-decline, scenario-picker]
 workflows: [shift-swap-approval, blocked-aisle-flag, staffing-actions]

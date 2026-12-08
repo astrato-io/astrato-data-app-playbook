@@ -31,7 +31,8 @@
         "role-switcher",
         "xlsx-export",
         "preload-tabs",
-        "query-scheduler"
+        "query-scheduler",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -138,7 +139,8 @@
         "selection-bar",
         "report-builder",
         "xlsx-export",
-        "query-scheduler"
+        "query-scheduler",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -237,7 +239,8 @@
         "Map — where do the town's companies cluster, and how old are they there? (click a cluster to filter the page to its postcodes)"
       ],
       "patterns": [
-        "selection-bar"
+        "selection-bar",
+        "styled-controls"
       ],
       "charts": [
         "bar",
@@ -307,7 +310,8 @@
       "patterns": [
         "kpi-sparkline-comparison",
         "role-switcher",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -392,7 +396,8 @@
       "patterns": [
         "kpi-sparkline-comparison",
         "table-sparklines",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -488,7 +493,8 @@
         "what-if-parameters",
         "writeback-workflow",
         "role-switcher",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -592,7 +598,8 @@
       "patterns": [
         "what-if-parameters",
         "kpi-sparkline-comparison",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -698,7 +705,8 @@
         "query-scheduler",
         "table-sparklines",
         "role-switcher",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -809,7 +817,8 @@
         "query-scheduler",
         "table-sparklines",
         "role-switcher",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -912,7 +921,8 @@
       ],
       "patterns": [
         "governed-business-questions",
-        "selection-bar"
+        "selection-bar",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -1001,7 +1011,8 @@
         "query-scheduler",
         "table-sparklines",
         "role-switcher",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -1101,7 +1112,8 @@
         "what-if-parameters",
         "preload-tabs",
         "role-switcher",
-        "drawer-detail"
+        "drawer-detail",
+        "styled-controls"
       ],
       "charts": [
         "line",
@@ -1186,7 +1198,8 @@
         "selection-bar",
         "table-sparklines",
         "in-app-calc-engine",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -1279,7 +1292,8 @@
         "kpi-sparkline-comparison",
         "writeback-workflow",
         "in-app-calc-engine",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -1394,7 +1408,8 @@
         "xlsx-export",
         "preload-tabs",
         "query-scheduler",
-        "report-builder"
+        "report-builder",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -1526,7 +1541,8 @@
         "query-scheduler",
         "role-switcher",
         "in-app-calc-engine",
-        "drawer-detail"
+        "drawer-detail",
+        "styled-controls"
       ],
       "charts": [
         "bar",
@@ -1628,7 +1644,8 @@
         "kpi-sparkline-comparison",
         "table-sparklines",
         "role-switcher",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -1719,7 +1736,8 @@
         "kpi-sparkline-comparison",
         "table-sparklines",
         "selection-bar",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -1802,7 +1820,8 @@
         "report-builder",
         "selection-bar",
         "query-scheduler",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "table",
@@ -1899,7 +1918,8 @@
         "preload-tabs",
         "query-scheduler",
         "drawer-detail",
-        "offset-bar-waterfall"
+        "offset-bar-waterfall",
+        "styled-controls"
       ],
       "charts": [
         "waterfall",
@@ -1992,7 +2012,8 @@
         "role-switcher",
         "xlsx-export",
         "preload-tabs",
-        "query-scheduler"
+        "query-scheduler",
+        "styled-controls"
       ],
       "charts": [
         "bar",
@@ -2087,7 +2108,8 @@
         "Who is served — who orders kits by age band, gender, sexuality, ethnicity and urban or rural area?"
       ],
       "patterns": [
-        "selection-bar"
+        "selection-bar",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -2174,7 +2196,9 @@
           "Story mode — a 12–13 slide slideshow built from what was read": "the total, each region in turn, the busiest city, the groups, cities with heroes but no group nearby, and how many heroes have a group within 100 km; play / pause, previous / next, loop, arrow keys"
         }
       ],
-      "patterns": [],
+      "patterns": [
+        "styled-controls"
+      ],
       "charts": [
         "map"
       ],
@@ -2256,7 +2280,8 @@
         "query-scheduler",
         "table-sparklines",
         "role-switcher",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -2374,7 +2399,8 @@
         "writeback-workflow",
         "role-switcher",
         "xlsx-export",
-        "query-scheduler"
+        "query-scheduler",
+        "styled-controls"
       ],
       "charts": [
         "table",
@@ -2462,7 +2488,8 @@
       "patterns": [
         "kpi-sparkline-comparison",
         "role-switcher",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -2551,7 +2578,8 @@
       "patterns": [
         "selection-bar",
         "kpi-sparkline-comparison",
-        "query-scheduler"
+        "query-scheduler",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -2644,7 +2672,8 @@
       ],
       "patterns": [
         "writeback-workflow",
-        "drawer-detail"
+        "drawer-detail",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -2745,7 +2774,8 @@
         "query-scheduler",
         "reference-lines",
         "what-if-parameters",
-        "xlsx-export"
+        "xlsx-export",
+        "styled-controls"
       ],
       "charts": [
         "kpi",
@@ -2858,7 +2888,8 @@
         "Warnings and table — which flood warnings are listed, and what does every station in view read?"
       ],
       "patterns": [
-        "selection-bar"
+        "selection-bar",
+        "styled-controls"
       ],
       "charts": [
         "bar",
@@ -2924,7 +2955,8 @@
         "Site detail — how has one site's NO2, PM2.5, PM10 and ozone moved month by month against the WHO line and the all-site average?"
       ],
       "patterns": [
-        "selection-bar"
+        "selection-bar",
+        "styled-controls"
       ],
       "charts": [
         "bar",
@@ -3169,6 +3201,45 @@
         "snowline",
         "stock-rotation",
         "superstore-explorer",
+        "thessaloniki-on-the-move",
+        "tideline",
+        "uk-air-quality"
+      ]
+    },
+    {
+      "slug": "styled-controls",
+      "title": "Styled controls",
+      "summary": "No browser-default dropdowns or tooltips. A grey OS dropdown or a native `title`",
+      "path": "patterns/styled-controls.md",
+      "examples": [
+        "agency-client-reporting",
+        "airbnb-explorer",
+        "companies-house-mapped",
+        "crew-pocket",
+        "dispatch-board",
+        "ed-wait-watch",
+        "guide-dogs",
+        "hotel-weather",
+        "labour-market-pulse",
+        "land-registry-price-map",
+        "league-table-planner",
+        "lending-affordability",
+        "nhs-ae-performance",
+        "northwind-saas-billing",
+        "people-intelligence",
+        "portfolio-os",
+        "price-slider",
+        "recruitment-desk-market-pulse",
+        "report-builder",
+        "revenue-war-room",
+        "royalty-close",
+        "sexual-health-testing",
+        "snowflake-community-map",
+        "snowline",
+        "stock-rotation",
+        "stock-warehouse-dashboard",
+        "superstore-explorer",
+        "support-service-desk",
         "thessaloniki-on-the-move",
         "tideline",
         "uk-air-quality"

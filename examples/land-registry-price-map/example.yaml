@@ -30,6 +30,7 @@ tabs:
 patterns:
   - governed-business-questions
   - selection-bar
+  - styled-controls
 charts: [kpi, map, table, bar, line]
 interactions: [click-to-filter, chips, search, map-zoom, deep-link, context-menu]
 workflows: []

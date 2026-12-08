@@ -4,6 +4,8 @@ import { AstratoAppRuntimeError, createAstratoApp } from '@astrato-io/app-runtim
 import { runApp } from './app';
 import { loadCatalog } from './fields';
 import './styles.css';
+import './ui/controls.css';
+import './ui/controls.js';
 
 /** The boot loader becomes the failure message, with the request ID support asks for and a Reload. */
 const fail = (error: unknown): void => {
