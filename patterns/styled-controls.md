@@ -40,8 +40,8 @@ Every app, from the first pass. It costs two imports.
 
 ## Examples
 
-Every example imports `src/ui/controls.css` and `src/ui/controls.js` from its `main`. Ones that
-lean on them most:
+Every example imports the shared `kit/ui/controls.css` and `kit/ui/controls.js` from its `main`
+(`../../../../kit/ui/…`), so a fix in the kit reaches all of them. Ones that lean on them most:
 
 - tideline: four filters as selects and a river search with suggestions: [app.ts:73](../examples/tideline/project/src/app.ts#L73)
 - uk-air-quality: heat-map cells with a tooltip per month: [app.ts:423](../examples/uk-air-quality/project/src/app.ts#L423)

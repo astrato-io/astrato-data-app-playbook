@@ -294,6 +294,10 @@ import './ui/controls.css';
 import './ui/controls.js';
 ```
 
+The examples in this repository import the shared files instead (`import '../../../../kit/ui/controls.js'`),
+as their compile check already runs from `../../../kit/verify/`. An example copied out of the
+repository on its own needs the two files copied into its `src/ui/` and those imports pointed there.
+
 Nothing else changes: keep writing `title="…"`, `el.title = …` and `<select>`. The smoke test
 fails an app that still shows a native tooltip, an OS-drawn select or a datalist popup.
 [patterns/styled-controls.md](../patterns/styled-controls.md) covers theming and what cannot be styled.

@@ -3,8 +3,8 @@ import { AstratoAppRuntimeError, createAstratoApp } from '@astrato-io/app-runtim
 import { runApp } from './app';
 import { startShader } from './fx';
 import './styles.css';
-import './ui/controls.css';
-import './ui/controls.js';
+import '../../../../kit/ui/controls.css';
+import '../../../../kit/ui/controls.js';
 
 const describe = (error: unknown): string => {
   if (error instanceof AstratoAppRuntimeError) {

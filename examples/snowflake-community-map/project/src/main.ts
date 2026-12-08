@@ -9,8 +9,8 @@ import { runApp } from './app';
 import { loadFromAstrato } from './data';
 import { loadCatalog } from './fields';
 import './styles.css';
-import './ui/controls.css';
-import './ui/controls.js';
+import '../../../../kit/ui/controls.css';
+import '../../../../kit/ui/controls.js';
 
 const describe = (error: unknown): string => {
   if (error instanceof AstratoAppRuntimeError) {

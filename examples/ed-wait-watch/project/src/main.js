@@ -8,8 +8,8 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-sans/700.css';
 import '@astrato-io/visualizations/styles.css';
 import './styles.css';
-import './ui/controls.css';
-import './ui/controls.js';
+import '../../../../kit/ui/controls.css';
+import '../../../../kit/ui/controls.js';
 
 // Charts draw text on canvas: wait for the faces before the app mounts anything.
 Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]).then(() => import('./app.js'));

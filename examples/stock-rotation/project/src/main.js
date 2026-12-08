@@ -7,6 +7,6 @@ import './styles.css';
 import './objects.css';
 import './ops.css';
 import './corvo.css';
-import './ui/controls.css';
-import './ui/controls.js';
+import '../../../../kit/ui/controls.css';
+import '../../../../kit/ui/controls.js';
 import './app.js';
