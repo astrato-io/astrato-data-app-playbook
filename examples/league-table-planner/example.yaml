@@ -35,6 +35,7 @@ patterns:
   - table-sparklines
   - role-switcher
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, bar, line, table, table-sparklines]
 interactions: [click-to-filter, selection-bar, tabs, sliders, compare, role-switcher, deep-link]
 workflows: [maker-checker-approval]

@@ -24,6 +24,7 @@ patterns:
   - kpi-sparkline-comparison
   - table-sparklines
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, line, heatmap, map, table, table-sparklines]
 interactions: [click-to-filter, drag-and-drop, compare, scenario-picker, toggle]
 workflows: [approve-decline]

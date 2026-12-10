@@ -27,7 +27,7 @@ tabs:
   - Investment Committee — which decision packages await a decision, and what do decisions change?
   - Workflows & Approvals — my queue, all records, role permissions, rules and the audit trail
   - Nash AI — keyword-routed governed business questions answered as native tables plus computed narrative
-patterns: [governed-business-questions, kpi-sparkline-comparison, selection-bar, table-sparklines, writeback-workflow, what-if-parameters, xlsx-export, preload-tabs, query-scheduler, role-switcher, in-app-calc-engine, drawer-detail]
+patterns: [governed-business-questions, kpi-sparkline-comparison, selection-bar, table-sparklines, writeback-workflow, what-if-parameters, xlsx-export, preload-tabs, query-scheduler, role-switcher, in-app-calc-engine, drawer-detail, styled-controls]
 charts: [bar, line, combo, scatter, pie, table, table-sparklines, kpi, sparkline]
 interactions: [click-to-filter, selection-bar, drawer, tabs, role-switcher, sliders, search, compare, deep-link, chat]
 workflows: [quarterly-monitoring, valuation-approval, scenario-approval, value-creation-initiative, investment-committee-decision, action-tracking, saved-views]

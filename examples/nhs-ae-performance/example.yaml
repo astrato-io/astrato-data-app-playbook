@@ -28,6 +28,7 @@ patterns:
   - table-sparklines
   - in-app-calc-engine
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, bar, line, table, table-sparklines]
 interactions: [click-to-drill, click-to-filter, selection-bar, metric-switcher, dimension-select, sliders, dark-mode]
 workflows: [maker-checker-approval]

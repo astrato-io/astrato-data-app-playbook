@@ -25,6 +25,7 @@ patterns:
   - selection-bar
   - kpi-sparkline-comparison
   - query-scheduler
+  - styled-controls
 charts: [kpi, sparkline, bar, line, table]
 interactions: [click-to-filter, selection-bar, drill-down, search, compare, period-picker, filter-drawer, quick-filters, drill-through, previous-next]
 workflows: []

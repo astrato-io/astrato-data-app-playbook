@@ -38,6 +38,7 @@ patterns:
   - reference-lines
   - what-if-parameters
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, line, area, bar, stacked-bar, grouped-bar, pie, heatmap, scatter, map, table]
 interactions: [click-to-filter, selection-bar, chapter-rail, scroll-stepping, map-extent-switch, playback, compare, sliders, share]
 workflows: []

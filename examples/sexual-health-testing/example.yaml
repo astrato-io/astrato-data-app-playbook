@@ -25,6 +25,7 @@ tabs:
   - Who is served — who orders kits by age band, gender, sexuality, ethnicity and urban or rural area?
 patterns:
   - selection-bar
+  - styled-controls
 charts: [kpi, line, bar, table]
 interactions: [click-to-filter, selection-bar, tabs, metric-switcher, chart-table-switch, object-menu, theme-toggle]
 workflows: []

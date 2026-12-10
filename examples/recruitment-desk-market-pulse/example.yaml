@@ -26,6 +26,7 @@ patterns:
   - table-sparklines
   - selection-bar
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, line, area, pie, bar, table, table-sparklines]
 interactions: [click-to-filter, tabs, period-picker, chips, sliders, approve-decline, deep-link]
 workflows: [outreach-approval]

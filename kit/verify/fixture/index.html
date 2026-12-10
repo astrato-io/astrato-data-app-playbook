@@ -12,11 +12,21 @@
 </head>
 <body>
 <!-- A stand-in app for testing smoke.mjs. ?fail=1 makes it break in every way the test checks. -->
-<div class="pane" id="overview">Overview <span id="kpi">100</span></div>
+<div class="pane" id="overview">Overview <span id="kpi">100</span>
+  <p><label>Region <select id="region"><option value="">All regions</option><option>North</option><option>South</option></select></label>
+    <button type="button" id="export" title="Download the report as Excel">Excel</button>
+    <label>Product <input id="product" list="products" placeholder="All products"></label>
+    <datalist id="products"><option>Chairs</option><option>Desks</option><option>Lamps</option></datalist></p>
+</div>
 <div class="pane" id="detail" hidden>Detail</div>
 <script type="module">
   import { appState } from '../app-state.js';
   const fail = new URLSearchParams(location.search).has('fail');
+  // Styled dropdowns and tooltips (kit/ui). ?fail=1 leaves them out, so the browser's own show.
+  if (!fail) {
+    document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="../../ui/controls.css">');
+    await import('../../ui/controls.js');
+  }
   const show = (id) => { for (const p of document.querySelectorAll('.pane')) p.hidden = p.id !== id; };
   appState.tab('overview', () => show('overview'));
   appState.tab('detail', () => show('detail'));

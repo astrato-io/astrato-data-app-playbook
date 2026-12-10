@@ -27,6 +27,7 @@ patterns:
   - selection-bar
   - query-scheduler
   - xlsx-export
+  - styled-controls
 charts: [table, bar, stacked-bar, line]
 interactions: [click-to-filter, selection-bar, search, compare, period-picker, deep-link]
 workflows: []

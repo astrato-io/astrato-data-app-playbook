@@ -27,6 +27,7 @@ patterns:
   - kpi-sparkline-comparison
   - role-switcher
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, area, bar, stacked-bar]
 interactions: [tabs, role-switcher, compare]
 workflows: [blocked-job-request, completion-sign-off, crew-warning]

@@ -2,6 +2,8 @@ import { AstratoAppRuntimeError, createAstratoApp } from '@astrato-io/app-runtim
 
 import { runApp } from './app';
 import './styles.css';
+import '../../../../kit/ui/controls.css';
+import '../../../../kit/ui/controls.js';
 import { startShader } from './shader';
 
 const describe = (error: unknown): string => {

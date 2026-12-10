@@ -27,6 +27,7 @@ patterns:
   - table-sparklines
   - role-switcher
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, area, bar, stacked-bar, line, table, table-sparklines]
 interactions: [tabs, range-slider, role-switcher, approve-decline, compare]
 workflows: [maker-checker-approval]

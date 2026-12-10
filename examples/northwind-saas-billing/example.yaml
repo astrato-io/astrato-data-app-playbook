@@ -29,6 +29,7 @@ patterns:
   - writeback-workflow
   - in-app-calc-engine
   - xlsx-export
+  - styled-controls
 charts: [kpi, sparkline, line, area, bar, stacked-bar, waterfall, combo, heatmap, pie, table]
 interactions: [filter-bar, period-picker, tabs, sliders, approve-decline]
 workflows: [scenario-approval, maker-checker-approval]

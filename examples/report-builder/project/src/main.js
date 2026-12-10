@@ -4,4 +4,6 @@ import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
 import '@astrato-io/visualizations/styles.css';
 import './styles.css';
+import '../../../../kit/ui/controls.css';
+import '../../../../kit/ui/controls.js';
 import './app.js';

@@ -24,7 +24,7 @@ tabs:
   - Data Superheroes — where are the experts? Count, regions, share within 100 km of a group; region chips; search by name, company or city; a list sorted by distance; a hero's card with job title, company, city, LinkedIn and the nearest user group
   - User Groups — where can I meet people? 73 groups, countries, heroes within 100 km; area chips; search; a group's card with the heroes within 500 km and its chapter page
   - Story mode — a 12–13 slide slideshow built from what was read: the total, each region in turn, the busiest city, the groups, cities with heroes but no group nearby, and how many heroes have a group within 100 km; play / pause, previous / next, loop, arrow keys
-patterns: []
+patterns: [styled-controls]
 charts: [map]
 interactions: [toggle, chips, search, near-me, fly-to, story-player, dark-mode]
 workflows: []
