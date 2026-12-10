@@ -200,3 +200,16 @@
 - **Fix:** start them one after another. Stop a dev server by its port, not by a command-line
   pattern (that kills other projects' servers too).
 - **Verified on:** 2026-10.
+
+## `astrato publish --collection` succeeds but the app is not in the collection
+
+- **Symptom:** the publish reports success and the app is public, yet the Library shows no collection on it, and `collectionIds` is empty when you list the data apps.
+- **Cause:** the flag did not attach the app, with no error.
+- **Fix:** after publishing, read the app’s `collectionIds` and, if the collection is missing, add the app from the Library or with the MCP tool that sets a data app’s collection. Re-check after every republish.
+- **Verified on:** CLI 0.5.0, 2026-12.
+
+## "This app isn’t open to the public yet" after publishing as public
+
+- **Cause:** the app’s layer has not been granted public data access. Setting the audience to public does not do it, and the Manage Access tab (who inside Astrato can open the app) is a different setting.
+- **Fix:** in the Library open the app, go to the **Public access** tab and choose "Grant public data access…", and open the connection there too if it says it is closed. Then run a signed-out check: it takes a moment to take effect, and a 401 on the link before that is expected.
+- **Verified on:** CLI 0.5.0, 2026-12.
