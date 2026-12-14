@@ -172,6 +172,25 @@ Doing both gives instant tab switches and clicks that only cost what is visible.
   inputs. → [in-app calc engine](../patterns/in-app-calc-engine.md)
 - Forms are real `<dialog><form>` elements handling `submit`, never `prompt()`.
 
+## 8. Native limits to design around
+
+Choose the chart after checking these; each cost a judged app points.
+
+| Limit | Do instead | Rubric |
+|---|---|---|
+| Cards or lists drawn in HTML that carry data | A native table or chart | A2 |
+| Shares, comparisons or scenarios computed in the app | Layer measures; a scenario is a parameterised measure | A4, G2 |
+| Card titles that are not stored questions | Name the stored questions as the titles users should read | A3 |
+| A donut legend paginates and truncates | A horizontal bar above about five categories, or a tall panel | D3 |
+| A Line chart does not filter on click (bar, combo, heat map and donut do) | Let a bar or table carry the filter; give a date chart its own filter | B3 |
+| Hiding a table column breaks the other column widths | Fixed minimum widths and fewer columns | D3 |
+| Labels at the bar end are cut | Axis range `minmax`, maximum 1.3–1.5× the longest bar (`custom` is ignored) | D3 |
+| A hover total adds counts to percentages | Turn the total off on mixed-unit charts | D3 |
+| A treemap's small tiles cut labels | Give it its own definition; bars when tiles are small | D3 |
+| The same parameter twice in one measure passes draft validation but fails at publish ("422 Could not validate JSON struct") | Use each parameter once | A4 |
+| A period-comparison measure under a filter on another table's column fails ("requires an unambiguous fact source") | Fixed-date window measures for any card a filter can reach | A1, F1 |
+| Data Actions are refused under `astrato dev` | Test writes on the published app | G3 |
+
 Project setup: [getting started](0-getting-started.md) (Vite and the public packages; the CLI's
 dashboard template or the examples' vanilla layout, one stack per app). See also
 [knowledge/cli-and-publishing.md](../knowledge/cli-and-publishing.md).
