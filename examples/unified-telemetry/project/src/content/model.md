@@ -280,8 +280,9 @@ begin
     to_date(convert_timezone('UTC', s.start_time)),
     s.total_elapsed_time, s.total_elapsed_time,
     coalesce(s.queued_provisioning_time, 0) + coalesce(s.queued_overload_time, 0) + coalesce(s.queued_repair_time, 0),
-    case upper(s.execution_status) when 'SUCCESS' then 'success' when 'FAIL' then 'error'
-                            when 'INCIDENT' then 'error' else 'cancelled' end,
+    case when s.error_message ilike '%SQL execution canceled%' then 'cancelled'
+         else case upper(s.execution_status) when 'SUCCESS' then 'success' when 'FAIL' then 'error'
+                            when 'INCIDENT' then 'error' else 'cancelled' end end,
     s.error_code::varchar, s.error_message, s.rows_produced, s.bytes_scanned,
     s.percentage_scanned_from_cache >= 1,
     s.user_name, s.warehouse_name, s.database_name, s.schema_name,
@@ -778,9 +779,12 @@ select
   ''                                                         as schema_name,
   'cpu_ms'                                                   as cost_metric,
   ProfileEvents['OSCPUVirtualTimeMicroseconds'] / 1000       as cost_quantity,
-  -- the current (open) rate; for a backfill across rate changes, recompute from cost_quantity
-  cost_quantity * (select anyOrNull(usd_per_unit) from telemetry.dim_platform_rate
-                   where source_platform = 'clickhouse' and cost_metric = 'cpu_ms' and valid_to is null)
+  -- the rate in force on the query's date; NULL when no rate covers it
+  if(empty(arrayFilter(r -> r.1 <= toDate(query_start_time, 'UTC') and (isNull(r.2) or toDate(query_start_time, 'UTC') < assumeNotNull(r.2)),
+             (select groupArray((valid_from, valid_to, usd_per_unit)) from telemetry.dim_platform_rate where source_platform = 'clickhouse' and cost_metric = 'cpu_ms'))),
+     NULL,
+     cost_quantity * arrayElement(arrayFilter(r -> r.1 <= toDate(query_start_time, 'UTC') and (isNull(r.2) or toDate(query_start_time, 'UTC') < assumeNotNull(r.2)),
+             (select groupArray((valid_from, valid_to, usd_per_unit)) from telemetry.dim_platform_rate where source_platform = 'clickhouse' and cost_metric = 'cpu_ms')), 1).3)
                                                              as estimated_cost_usd,
   'log_comment'                                              as metadata_carrier,
   log_comment                                                as metadata_raw,
