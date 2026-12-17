@@ -1,0 +1,778 @@
+# Partial Apache Ossie projection of "Astrato Telemetry (Unified)", written from the layer's MCP read tools.
+# Datasets and fields only: the measure formulas could not be read (see layer.json's $comment), so no metrics are listed.
+# Measure names and descriptions are in layer.json.
+version: 0.1.1
+name: Astrato Telemetry (Unified)
+datasets:
+  - name: Queries
+    source: '"your_schema"."app_query_events"'
+    description: 'Core telemetry: one row per query (per statement snapshot on Postgres), every platform. Names (workbook, sheet, object, user, group, layer) are joined in from the metadata export; Data App queries carry the app name, business question and data action.'
+    fields:
+      - name: Platform
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Platform"'
+      - name: Asset
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset"'
+      - name: Asset Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset Type"'
+      - name: Collection
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Collection"'
+      - name: Semantic Layer
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Semantic Layer"'
+      - name: Sheet
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Sheet"'
+      - name: Object
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Object"'
+      - name: Object Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Object Type"'
+      - name: Object Path
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Object Path"'
+      - name: User
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"User"'
+      - name: User Group
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"User Group"'
+      - name: Role
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Role"'
+      - name: Day
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Day"'
+      - name: Week
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Week"'
+      - name: Month Label
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Month Label"'
+      - name: Weekday
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Weekday"'
+      - name: Hour
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Hour"'
+      - name: Query Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Query Type"'
+      - name: Asset State
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset State"'
+      - name: Visualization
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Visualization"'
+      - name: Business Question
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Business Question"'
+      - name: Data Action
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Data Action"'
+      - name: Status
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Status"'
+      - name: Error Code
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Error Code"'
+      - name: Error Message
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Error Message"'
+      - name: Cache
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Cache"'
+      - name: Duration Band
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Duration Band"'
+      - name: Report
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Report"'
+      - name: Delivery Method
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Delivery Method"'
+      - name: Compute
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Compute"'
+      - name: Event Grain
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Event Grain"'
+      - name: Metadata Carrier
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Metadata Carrier"'
+      - name: Event Id
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Event Id"'
+      - name: Started At
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Started At"'
+      - name: Execution Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Execution Count"'
+      - name: Total Duration Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Total Duration Ms"'
+      - name: Queue Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Queue Ms"'
+      - name: Rows Returned
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Rows Returned"'
+      - name: Bytes Scanned
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Bytes Scanned"'
+      - name: Cost Usd
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Cost Usd"'
+      - name: Failed Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Failed Count"'
+      - name: Cache Hit Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Cache Hit Count"'
+      - name: Cache Known Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Cache Known Count"'
+      - name: Slow Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Slow Count"'
+  - name: Sessions
+    source: '"your_schema"."app_sessions"'
+    description: 'One row per derived session: a user''s queries on one asset with no gap longer than 5 minutes.'
+    fields:
+      - name: Session Id
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Session Id"'
+      - name: Platform
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Platform"'
+      - name: Asset
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset"'
+      - name: Asset Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset Type"'
+      - name: User
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"User"'
+      - name: User Group
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"User Group"'
+      - name: Role
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Role"'
+      - name: Day
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Day"'
+      - name: Week
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Week"'
+      - name: Month Label
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Month Label"'
+      - name: Session Seconds
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Session Seconds"'
+      - name: Session Queries
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Session Queries"'
+      - name: Session Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Session Count"'
+  - name: Field Usage
+    source: '"your_schema"."app_field_usage"'
+    description: 'One row per field a query named (dimension, measure or filter), by asset, role and day.'
+    fields:
+      - name: Platform
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Platform"'
+      - name: Asset
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset"'
+      - name: Asset Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset Type"'
+      - name: Semantic Layer
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Semantic Layer"'
+      - name: Role
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Role"'
+      - name: Month Label
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Month Label"'
+      - name: Day
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Day"'
+      - name: Field
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Field"'
+      - name: Field Role
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Field Role"'
+      - name: Name Match
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Name Match"'
+      - name: Uses
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Uses"'
+  - name: Layer Fields
+    source: '"your_schema"."app_layer_fields"'
+    description: 'One row per semantic layer field from the metadata export, with its uses in the last 90 days (used, never used, not reported).'
+    fields:
+      - name: Semantic Layer
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Semantic Layer"'
+      - name: Platform
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Platform"'
+      - name: Field
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Field"'
+      - name: Field Role
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Field Role"'
+      - name: Usage Status
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Usage Status"'
+      - name: Uses
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Uses"'
+      - name: Assets Using
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Assets Using"'
+  - name: Snowflake
+    source: '"your_schema"."app_snowflake"'
+    description: 'Extension: ext_snowflake_query, one row per Snowflake query (warehouse, compilation and execution time, queueing, spill, credits, cache scan).'
+    fields:
+      - name: Platform
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Platform"'
+      - name: Asset
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset"'
+      - name: Asset Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset Type"'
+      - name: Object Path
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Object Path"'
+      - name: Role
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Role"'
+      - name: Day
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Day"'
+      - name: Month Label
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Month Label"'
+      - name: Hour
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Hour"'
+      - name: Weekday
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Weekday"'
+      - name: Warehouse
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Warehouse"'
+      - name: Warehouse Size
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Warehouse Size"'
+      - name: Compilation Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Compilation Ms"'
+      - name: Execution Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Execution Ms"'
+      - name: Queued Provisioning Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Queued Provisioning Ms"'
+      - name: Queued Overload Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Queued Overload Ms"'
+      - name: Spilled Local Bytes
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Spilled Local Bytes"'
+      - name: Spilled Remote Bytes
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Spilled Remote Bytes"'
+      - name: Compute Credits
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Compute Credits"'
+      - name: Cloud Services Credits
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Cloud Services Credits"'
+      - name: Pct Scanned From Cache
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Pct Scanned From Cache"'
+      - name: Query Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Query Count"'
+  - name: BigQuery
+    source: '"your_schema"."app_bigquery"'
+    description: 'Extension: ext_bigquery_job, one row per BigQuery job (project, priority, bytes processed and billed, slot time, error reason, labels).'
+    fields:
+      - name: Platform
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Platform"'
+      - name: Asset
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset"'
+      - name: Asset Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset Type"'
+      - name: Object Path
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Object Path"'
+      - name: Role
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Role"'
+      - name: Day
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Day"'
+      - name: Month Label
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Month Label"'
+      - name: Hour
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Hour"'
+      - name: Project
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Project"'
+      - name: Priority
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Priority"'
+      - name: Error Reason
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Error Reason"'
+      - name: Cache
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Cache"'
+      - name: Bytes Processed
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Bytes Processed"'
+      - name: Bytes Billed
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Bytes Billed"'
+      - name: Slot Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Slot Ms"'
+      - name: Dimension Labels
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Dimension Labels"'
+      - name: Query Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Query Count"'
+  - name: ClickHouse
+    source: '"your_schema"."app_clickhouse"'
+    description: 'Extension: ext_clickhouse_query, one row per ClickHouse query log entry (rows and bytes read, memory, CPU, marks, threads).'
+    fields:
+      - name: Platform
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Platform"'
+      - name: Asset
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset"'
+      - name: Asset Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset Type"'
+      - name: Object Path
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Object Path"'
+      - name: Role
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Role"'
+      - name: Day
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Day"'
+      - name: Month Label
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Month Label"'
+      - name: Hour
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Hour"'
+      - name: Log Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Log Type"'
+      - name: Query Cache
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Query Cache"'
+      - name: Read Rows
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Read Rows"'
+      - name: Read Bytes
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Read Bytes"'
+      - name: Result Rows
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Result Rows"'
+      - name: Memory Bytes
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Memory Bytes"'
+      - name: Cpu Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Cpu Ms"'
+      - name: Selected Marks
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Selected Marks"'
+      - name: Peak Threads
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Peak Threads"'
+      - name: Query Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Query Count"'
+  - name: Postgres
+    source: '"your_schema"."app_postgres"'
+    description: 'Extension: ext_postgres_statement, one row per 15-minute pg_stat_statements snapshot of a statement (calls, execution time, rows, buffer hits and reads).'
+    fields:
+      - name: Platform
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Platform"'
+      - name: Asset
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset"'
+      - name: Asset Type
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Asset Type"'
+      - name: Object Path
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Object Path"'
+      - name: Role
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Role"'
+      - name: Day
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Day"'
+      - name: Month Label
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Month Label"'
+      - name: Hour
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Hour"'
+      - name: Query Id
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Query Id"'
+      - name: Snapshot
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Snapshot"'
+      - name: Calls
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Calls"'
+      - name: Total Exec Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Total Exec Ms"'
+      - name: Max Exec Ms
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Max Exec Ms"'
+      - name: Rows
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Rows"'
+      - name: Blocks Hit
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Blocks Hit"'
+      - name: Blocks Read
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Blocks Read"'
+      - name: Snapshot Count
+        expression:
+          dialects:
+            - dialect: DUCKDB
+              expression: '"Snapshot Count"'

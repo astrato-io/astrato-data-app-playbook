@@ -1,0 +1,59 @@
+slug: unified-telemetry
+title: Astrato Telemetry
+company: Northbeam Logistics (fictional logistics company)
+layer: astrato-telemetry
+summary: >-
+  A data platform lead reads how their Astrato workspace queries its warehouses. The app shows who
+  queries, what, when and how fast, what it costs, and what to fix first. Every query Astrato
+  sends to Snowflake, BigQuery, ClickHouse or PostgreSQL is collected into one telemetry model: a
+  core that is the same on every warehouse, plus an extension table per platform. Seven pages on one
+  governed layer, with health recommendations from rules over the last 7 days against the 21 before.
+industry: technology
+function: operations
+persona: Data platform lead, mid-size company with four warehouses
+archetype: monitor
+look: >-
+  light by default with a dark toggle; a white header with the Astrato logo, a "Connected to" pill
+  picker and a pill tab bar; a sticky filter bar (month, asset type, role) with the date range at the
+  right; white cards on a pale page with a faint grid; Astrato red as the accent, with blue, green
+  and gold series; Inter; KPI tiles with a native sparkline and a last-7-days change
+tabs:
+  - Pulse: how much does the workspace query this connection, who, when, and is it getting slower or dearer?
+  - Health: what is spilling, queueing, slow or failing, what is drifting off-track this week, and what should we change?
+  - Data source: what do the shared core measures say by compute and layer, and what does only this platform's query log report?
+  - Assets: which asset types query most, and which objects are slowest and most expensive?
+  - People: how many sessions, how long, from which roles, and who is most active?
+  - Fields: which semantic layer fields are used, and which has nobody used in 90 days?
+  - Model: how do I collect this telemetry from my own warehouse?
+patterns:
+  - kpi-sparkline-comparison
+  - styled-controls
+  - xlsx-export
+charts: [kpi, sparkline, line, bar, stacked-bar, donut, heatmap, table]
+interactions: [filter-bar, connection-picker, tabs, dark-mode]
+workflows: []
+writeback: false
+exports: [xlsx, md]
+start_here:
+  - project/src/app.ts: the shell, the connection picker as an App-level filter on Platform, the filter bar, Export to Excel and dark mode
+  - project/src/ctx.ts: which filter-bar menus each view answers, and the filters each query gets
+  - project/src/health.ts: the recommendation rules, last 7 days against the 21 before
+  - project/src/content/model.md: the unified telemetry model and the set-up for each warehouse
+capabilities:
+  - excel-export — project/src/app.ts:192
+  - alerting — project/src/health.ts:60
+stealable:
+  - "One picker for the data connection, applied as an App-level filter on a shared Platform column, so one layer serves several sources without removing anything stored — project/src/app.ts:127"
+  - "A map from each view to the column each filter-bar menu filters, so one filter bar reaches eight views that share column names — project/src/ctx.ts:19"
+  - "Recommendations as rules over governed queries, comparing the last 7 days with the 21 before and raising a severity when a metric rises 25% or more — project/src/health.ts:60"
+  - "Columns named View|Field and measures by name, resolved against the layer's live field list at boot, with a readable error that lists what the layer has — project/src/catalog.ts:25"
+  - "KPI tile = governed number, last-7-days change and a native sparkline by day — project/src/kpi.ts:18"
+  - "A Markdown document rendered in the app with a contents list and a download — project/src/pages/model.ts:8"
+  - "A dependency-free .xlsx writer for the current page's tables — project/src/xlsx.ts:179"
+caveats:
+  - "Synthetic data for a fictional tenant: 90 days of telemetry (171k query executions) with planted stories, such as a drill-through table that spills and times out, an unpartitioned BigQuery table driving most of the bill, a ClickHouse pivot running out of memory and workbooks drifting off-track from 13 October. The generator is not included."
+  - "The layer has no stored business questions: charts are declared on measures and View|Field columns in the app. It falls short of the playbook's 'every object on a stored question' rule."
+  - "The sample keeps all four platforms in one set of tables. On real telemetry each data connection has its own query history, so the picker would choose the connection and not a filter value."
+  - "Measure formulas are not in layer.json (the export could not read the full snapshot); names, descriptions, fields and source columns are."
+  - "Runs on @astrato-io/visualizations 0.12, app-runtime 0.11 and sdk 0.8 with Vite and TypeScript. Builds; not checked with the kit smoke test."
+  - astrato.json carries a zero placeholder semanticLayerId; layer.json's datasource is a placeholder too.

@@ -3,7 +3,7 @@
 Build an Astrato Data App on your own governed data with a coding agent (Claude Code, Codex,
 Cursor). This repo gives the agent the standard (a [playbook](playbook/README.md) and a scoring
 [rubric](playbook/rubric.md)), a [verification kit](kit/README.md), version-tagged
-[knowledge](knowledge/README.md), and 31 finished reference examples with their semantic layers
+[knowledge](knowledge/README.md), and 32 finished reference examples with their semantic layers
 to copy techniques from.
 
 ## What you need
@@ -56,6 +56,7 @@ Agents: [AGENTS.md](AGENTS.md). People: [playbook](playbook/README.md), [rubric]
 | [land-registry-price-map](examples/land-registry-price-map/) | explorer | Real estate · strategy | Every Greater London home sale 2023–2025 on public HM Land Registry Price Paid data: a scrolling page with KPIs, a Leaflet borough and postcode price map, borough and street rankings, street search, price bands, and an outlier switch that swaps measures rather than filtering |
 | [nhs-ae-performance](examples/nhs-ae-performance/) | explorer | Healthcare · operations | An A&E four-hour board on synthetic data shaped like NHS England statistics: a metric switcher, a drill menu built from pending selections, dimension swaps through updateInstance, a trust table with sparklines, a capacity what-if with a mocked approval trail, Excel export |
 | [northwind-saas-billing](examples/northwind-saas-billing/) | command-centre | SaaS · finance | Subscription revenue for a fictional SaaS company: an MRR bridge, growth, churn and payments with KPI sparklines that follow the filters in place, and a revenue-ops page whose failed-payment actions and price-change approvals all write through Business Workflows |
+| [unified-telemetry](examples/unified-telemetry/) | monitor | technology · operations | Astrato's own query telemetry from four warehouses in one model: workspace pulse, rule-based health recommendations over the last 7 days against the 21 before, cost and latency by object, sessions, unused layer fields, and the set-up guide for each warehouse |
 | [price-slider](examples/price-slider/) | workbench | Retail · planning | One price slider over a governed 41-point price grid: units, revenue, profit and stock-out at the new price, the profit-maximising price, live guardrails, charts that follow the slider without remounting, a mocked approval and undo trail |
 | [recruitment-desk-market-pulse](examples/recruitment-desk-market-pulse/) | command-centre | HR · sales | Legal recruitment desk on synthetic lawyer moves: KPI row against the prior period with sparklines, a firm league table with trend column, a period picker with click-to-filter chips, a browser scenario model and a mocked approach queue |
 | [sexual-health-testing](examples/sexual-health-testing/) | explorer | Healthcare · operations | A remote testing service on synthetic data: KPI cards that switch the metric for every breakdown, returns and lab quality, access by region and deprivation, chart/table switch and CSV/Excel from every card |

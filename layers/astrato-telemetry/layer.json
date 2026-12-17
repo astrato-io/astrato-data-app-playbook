@@ -1,0 +1,899 @@
+{
+  "$comment": "Reconstructed from the Astrato MCP read tools (views, fields, source columns, types, measure names and descriptions) and the source tables' column list. Measure formulas and formats are not included: the full V3 snapshot is returned only as an MCP resource link, which the exporting client could not read. Which view a measure sits on is inferred from the app's queries. See README.md.",
+  "fileVersion": 3,
+  "name": "Astrato Telemetry (Unified)",
+  "datasource": "00000000-0000-0000-0000-000000000000",
+  "locale": {
+    "number": {
+      "decimalSep": ".",
+      "thousandSep": ","
+    },
+    "formats": {
+      "date": "yyyy-mm-dd",
+      "time": "hh:mm:ss",
+      "money": "$#,###.00",
+      "number": "#,##0.00",
+      "datetime": "yyyy-mm-dd hh:mm:ss",
+      "numberInt": "#,##0"
+    }
+  },
+  "views": {
+    "Queries": {
+      "description": "Core telemetry: one row per query (per statement snapshot on Postgres), every platform. Names (workbook, sheet, object, user, group, layer) are joined in from the metadata export; Data App queries carry the app name, business question and data action.",
+      "source": {
+        "type": "table",
+        "table": "app_query_events",
+        "schema": "your_schema"
+      },
+      "fields": {
+        "Platform": {
+          "source": "Platform",
+          "dataType": "string"
+        },
+        "Asset": {
+          "source": "Asset",
+          "dataType": "string"
+        },
+        "Asset Type": {
+          "source": "Asset Type",
+          "dataType": "string"
+        },
+        "Collection": {
+          "source": "Collection",
+          "dataType": "string"
+        },
+        "Semantic Layer": {
+          "source": "Semantic Layer",
+          "dataType": "string"
+        },
+        "Sheet": {
+          "source": "Sheet",
+          "dataType": "string"
+        },
+        "Object": {
+          "source": "Object",
+          "dataType": "string"
+        },
+        "Object Type": {
+          "source": "Object Type",
+          "dataType": "string"
+        },
+        "Object Path": {
+          "source": "Object Path",
+          "dataType": "string"
+        },
+        "User": {
+          "source": "User",
+          "dataType": "string"
+        },
+        "User Group": {
+          "source": "User Group",
+          "dataType": "string"
+        },
+        "Role": {
+          "source": "Role",
+          "dataType": "string"
+        },
+        "Day": {
+          "source": "Day",
+          "dataType": "string"
+        },
+        "Week": {
+          "source": "Week",
+          "dataType": "string"
+        },
+        "Month Label": {
+          "source": "Month Label",
+          "dataType": "string"
+        },
+        "Weekday": {
+          "source": "Weekday",
+          "dataType": "string"
+        },
+        "Hour": {
+          "source": "Hour",
+          "dataType": "string"
+        },
+        "Query Type": {
+          "source": "Query Type",
+          "dataType": "string"
+        },
+        "Asset State": {
+          "source": "Asset State",
+          "dataType": "string"
+        },
+        "Visualization": {
+          "source": "Visualization",
+          "dataType": "string"
+        },
+        "Business Question": {
+          "source": "Business Question",
+          "dataType": "string"
+        },
+        "Data Action": {
+          "source": "Data Action",
+          "dataType": "string"
+        },
+        "Status": {
+          "source": "Status",
+          "dataType": "string"
+        },
+        "Error Code": {
+          "source": "Error Code",
+          "dataType": "string"
+        },
+        "Error Message": {
+          "source": "Error Message",
+          "dataType": "string"
+        },
+        "Cache": {
+          "source": "Cache",
+          "dataType": "string"
+        },
+        "Duration Band": {
+          "source": "Duration Band",
+          "dataType": "string"
+        },
+        "Report": {
+          "source": "Report",
+          "dataType": "string"
+        },
+        "Delivery Method": {
+          "source": "Delivery Method",
+          "dataType": "string"
+        },
+        "Compute": {
+          "source": "Compute",
+          "dataType": "string"
+        },
+        "Event Grain": {
+          "source": "Event Grain",
+          "dataType": "string"
+        },
+        "Metadata Carrier": {
+          "source": "Metadata Carrier",
+          "dataType": "string"
+        },
+        "Event Id": {
+          "source": "Event Id",
+          "dataType": "string"
+        },
+        "Started At": {
+          "source": "Started At",
+          "dataType": "datetime"
+        },
+        "Execution Count": {
+          "source": "Execution Count",
+          "dataType": "int"
+        },
+        "Total Duration Ms": {
+          "source": "Total Duration Ms",
+          "dataType": "float"
+        },
+        "Queue Ms": {
+          "source": "Queue Ms",
+          "dataType": "float"
+        },
+        "Rows Returned": {
+          "source": "Rows Returned",
+          "dataType": "int"
+        },
+        "Bytes Scanned": {
+          "source": "Bytes Scanned",
+          "dataType": "int"
+        },
+        "Cost Usd": {
+          "source": "Cost Usd",
+          "dataType": "float"
+        },
+        "Failed Count": {
+          "source": "Failed Count",
+          "dataType": "int"
+        },
+        "Cache Hit Count": {
+          "source": "Cache Hit Count",
+          "dataType": "int"
+        },
+        "Cache Known Count": {
+          "source": "Cache Known Count",
+          "dataType": "int"
+        },
+        "Slow Count": {
+          "source": "Slow Count",
+          "dataType": "int"
+        }
+      }
+    },
+    "Sessions": {
+      "description": "One row per derived session: a user's queries on one asset with no gap longer than 5 minutes.",
+      "source": {
+        "type": "table",
+        "table": "app_sessions",
+        "schema": "your_schema"
+      },
+      "fields": {
+        "Session Id": {
+          "source": "Session Id",
+          "dataType": "string"
+        },
+        "Platform": {
+          "source": "Platform",
+          "dataType": "string"
+        },
+        "Asset": {
+          "source": "Asset",
+          "dataType": "string"
+        },
+        "Asset Type": {
+          "source": "Asset Type",
+          "dataType": "string"
+        },
+        "User": {
+          "source": "User",
+          "dataType": "string"
+        },
+        "User Group": {
+          "source": "User Group",
+          "dataType": "string"
+        },
+        "Role": {
+          "source": "Role",
+          "dataType": "string"
+        },
+        "Day": {
+          "source": "Day",
+          "dataType": "string"
+        },
+        "Week": {
+          "source": "Week",
+          "dataType": "string"
+        },
+        "Month Label": {
+          "source": "Month Label",
+          "dataType": "string"
+        },
+        "Session Seconds": {
+          "source": "Session Seconds",
+          "dataType": "int"
+        },
+        "Session Queries": {
+          "source": "Session Queries",
+          "dataType": "int"
+        },
+        "Session Count": {
+          "source": "Session Count",
+          "dataType": "int"
+        }
+      }
+    },
+    "Field Usage": {
+      "description": "One row per field a query named (dimension, measure or filter), by asset, role and day.",
+      "source": {
+        "type": "table",
+        "table": "app_field_usage",
+        "schema": "your_schema"
+      },
+      "fields": {
+        "Platform": {
+          "source": "Platform",
+          "dataType": "string"
+        },
+        "Asset": {
+          "source": "Asset",
+          "dataType": "string"
+        },
+        "Asset Type": {
+          "source": "Asset Type",
+          "dataType": "string"
+        },
+        "Semantic Layer": {
+          "source": "Semantic Layer",
+          "dataType": "string"
+        },
+        "Role": {
+          "source": "Role",
+          "dataType": "string"
+        },
+        "Month Label": {
+          "source": "Month Label",
+          "dataType": "string"
+        },
+        "Day": {
+          "source": "Day",
+          "dataType": "string"
+        },
+        "Field": {
+          "source": "Field",
+          "dataType": "string"
+        },
+        "Field Role": {
+          "source": "Field Role",
+          "dataType": "string"
+        },
+        "Name Match": {
+          "source": "Name Match",
+          "dataType": "string"
+        },
+        "Uses": {
+          "source": "Uses",
+          "dataType": "int"
+        }
+      }
+    },
+    "Layer Fields": {
+      "description": "One row per semantic layer field from the metadata export, with its uses in the last 90 days (used, never used, not reported).",
+      "source": {
+        "type": "table",
+        "table": "app_layer_fields",
+        "schema": "your_schema"
+      },
+      "fields": {
+        "Semantic Layer": {
+          "source": "Semantic Layer",
+          "dataType": "string"
+        },
+        "Platform": {
+          "source": "Platform",
+          "dataType": "string"
+        },
+        "Field": {
+          "source": "Field",
+          "dataType": "string"
+        },
+        "Field Role": {
+          "source": "Field Role",
+          "dataType": "string"
+        },
+        "Usage Status": {
+          "source": "Usage Status",
+          "dataType": "string"
+        },
+        "Uses": {
+          "source": "Uses",
+          "dataType": "int"
+        },
+        "Assets Using": {
+          "source": "Assets Using",
+          "dataType": "int"
+        }
+      }
+    },
+    "Snowflake": {
+      "description": "Extension: ext_snowflake_query, one row per Snowflake query (warehouse, compilation and execution time, queueing, spill, credits, cache scan).",
+      "source": {
+        "type": "table",
+        "table": "app_snowflake",
+        "schema": "your_schema"
+      },
+      "fields": {
+        "Platform": {
+          "source": "Platform",
+          "dataType": "string"
+        },
+        "Asset": {
+          "source": "Asset",
+          "dataType": "string"
+        },
+        "Asset Type": {
+          "source": "Asset Type",
+          "dataType": "string"
+        },
+        "Object Path": {
+          "source": "Object Path",
+          "dataType": "string"
+        },
+        "Role": {
+          "source": "Role",
+          "dataType": "string"
+        },
+        "Day": {
+          "source": "Day",
+          "dataType": "string"
+        },
+        "Month Label": {
+          "source": "Month Label",
+          "dataType": "string"
+        },
+        "Hour": {
+          "source": "Hour",
+          "dataType": "string"
+        },
+        "Weekday": {
+          "source": "Weekday",
+          "dataType": "string"
+        },
+        "Warehouse": {
+          "source": "Warehouse",
+          "dataType": "string"
+        },
+        "Warehouse Size": {
+          "source": "Warehouse Size",
+          "dataType": "string"
+        },
+        "Compilation Ms": {
+          "source": "Compilation Ms",
+          "dataType": "int"
+        },
+        "Execution Ms": {
+          "source": "Execution Ms",
+          "dataType": "int"
+        },
+        "Queued Provisioning Ms": {
+          "source": "Queued Provisioning Ms",
+          "dataType": "int"
+        },
+        "Queued Overload Ms": {
+          "source": "Queued Overload Ms",
+          "dataType": "int"
+        },
+        "Spilled Local Bytes": {
+          "source": "Spilled Local Bytes",
+          "dataType": "int"
+        },
+        "Spilled Remote Bytes": {
+          "source": "Spilled Remote Bytes",
+          "dataType": "int"
+        },
+        "Compute Credits": {
+          "source": "Compute Credits",
+          "dataType": "float"
+        },
+        "Cloud Services Credits": {
+          "source": "Cloud Services Credits",
+          "dataType": "float"
+        },
+        "Pct Scanned From Cache": {
+          "source": "Pct Scanned From Cache",
+          "dataType": "float"
+        },
+        "Query Count": {
+          "source": "Query Count",
+          "dataType": "int"
+        }
+      }
+    },
+    "BigQuery": {
+      "description": "Extension: ext_bigquery_job, one row per BigQuery job (project, priority, bytes processed and billed, slot time, error reason, labels).",
+      "source": {
+        "type": "table",
+        "table": "app_bigquery",
+        "schema": "your_schema"
+      },
+      "fields": {
+        "Platform": {
+          "source": "Platform",
+          "dataType": "string"
+        },
+        "Asset": {
+          "source": "Asset",
+          "dataType": "string"
+        },
+        "Asset Type": {
+          "source": "Asset Type",
+          "dataType": "string"
+        },
+        "Object Path": {
+          "source": "Object Path",
+          "dataType": "string"
+        },
+        "Role": {
+          "source": "Role",
+          "dataType": "string"
+        },
+        "Day": {
+          "source": "Day",
+          "dataType": "string"
+        },
+        "Month Label": {
+          "source": "Month Label",
+          "dataType": "string"
+        },
+        "Hour": {
+          "source": "Hour",
+          "dataType": "string"
+        },
+        "Project": {
+          "source": "Project",
+          "dataType": "string"
+        },
+        "Priority": {
+          "source": "Priority",
+          "dataType": "string"
+        },
+        "Error Reason": {
+          "source": "Error Reason",
+          "dataType": "string"
+        },
+        "Cache": {
+          "source": "Cache",
+          "dataType": "string"
+        },
+        "Bytes Processed": {
+          "source": "Bytes Processed",
+          "dataType": "int"
+        },
+        "Bytes Billed": {
+          "source": "Bytes Billed",
+          "dataType": "int"
+        },
+        "Slot Ms": {
+          "source": "Slot Ms",
+          "dataType": "int"
+        },
+        "Dimension Labels": {
+          "source": "Dimension Labels",
+          "dataType": "int"
+        },
+        "Query Count": {
+          "source": "Query Count",
+          "dataType": "int"
+        }
+      }
+    },
+    "ClickHouse": {
+      "description": "Extension: ext_clickhouse_query, one row per ClickHouse query log entry (rows and bytes read, memory, CPU, marks, threads).",
+      "source": {
+        "type": "table",
+        "table": "app_clickhouse",
+        "schema": "your_schema"
+      },
+      "fields": {
+        "Platform": {
+          "source": "Platform",
+          "dataType": "string"
+        },
+        "Asset": {
+          "source": "Asset",
+          "dataType": "string"
+        },
+        "Asset Type": {
+          "source": "Asset Type",
+          "dataType": "string"
+        },
+        "Object Path": {
+          "source": "Object Path",
+          "dataType": "string"
+        },
+        "Role": {
+          "source": "Role",
+          "dataType": "string"
+        },
+        "Day": {
+          "source": "Day",
+          "dataType": "string"
+        },
+        "Month Label": {
+          "source": "Month Label",
+          "dataType": "string"
+        },
+        "Hour": {
+          "source": "Hour",
+          "dataType": "string"
+        },
+        "Log Type": {
+          "source": "Log Type",
+          "dataType": "string"
+        },
+        "Query Cache": {
+          "source": "Query Cache",
+          "dataType": "string"
+        },
+        "Read Rows": {
+          "source": "Read Rows",
+          "dataType": "int"
+        },
+        "Read Bytes": {
+          "source": "Read Bytes",
+          "dataType": "int"
+        },
+        "Result Rows": {
+          "source": "Result Rows",
+          "dataType": "int"
+        },
+        "Memory Bytes": {
+          "source": "Memory Bytes",
+          "dataType": "int"
+        },
+        "Cpu Ms": {
+          "source": "Cpu Ms",
+          "dataType": "float"
+        },
+        "Selected Marks": {
+          "source": "Selected Marks",
+          "dataType": "int"
+        },
+        "Peak Threads": {
+          "source": "Peak Threads",
+          "dataType": "int"
+        },
+        "Query Count": {
+          "source": "Query Count",
+          "dataType": "int"
+        }
+      }
+    },
+    "Postgres": {
+      "description": "Extension: ext_postgres_statement, one row per 15-minute pg_stat_statements snapshot of a statement (calls, execution time, rows, buffer hits and reads).",
+      "source": {
+        "type": "table",
+        "table": "app_postgres",
+        "schema": "your_schema"
+      },
+      "fields": {
+        "Platform": {
+          "source": "Platform",
+          "dataType": "string"
+        },
+        "Asset": {
+          "source": "Asset",
+          "dataType": "string"
+        },
+        "Asset Type": {
+          "source": "Asset Type",
+          "dataType": "string"
+        },
+        "Object Path": {
+          "source": "Object Path",
+          "dataType": "string"
+        },
+        "Role": {
+          "source": "Role",
+          "dataType": "string"
+        },
+        "Day": {
+          "source": "Day",
+          "dataType": "string"
+        },
+        "Month Label": {
+          "source": "Month Label",
+          "dataType": "string"
+        },
+        "Hour": {
+          "source": "Hour",
+          "dataType": "string"
+        },
+        "Query Id": {
+          "source": "Query Id",
+          "dataType": "string"
+        },
+        "Snapshot": {
+          "source": "Snapshot",
+          "dataType": "string"
+        },
+        "Calls": {
+          "source": "Calls",
+          "dataType": "int"
+        },
+        "Total Exec Ms": {
+          "source": "Total Exec Ms",
+          "dataType": "float"
+        },
+        "Max Exec Ms": {
+          "source": "Max Exec Ms",
+          "dataType": "float"
+        },
+        "Rows": {
+          "source": "Rows",
+          "dataType": "int"
+        },
+        "Blocks Hit": {
+          "source": "Blocks Hit",
+          "dataType": "int"
+        },
+        "Blocks Read": {
+          "source": "Blocks Read",
+          "dataType": "int"
+        },
+        "Snapshot Count": {
+          "source": "Snapshot Count",
+          "dataType": "int"
+        }
+      }
+    }
+  },
+  "joins": [],
+  "dimensions": {},
+  "measures": {
+    "Active Users": {
+      "views": [
+        "Queries"
+      ]
+    },
+    "Assets Used": {
+      "views": [
+        "Queries"
+      ]
+    },
+    "Avg Compile Ms": {
+      "views": [
+        "Snowflake"
+      ]
+    },
+    "Avg Duration (s)": {
+      "description": "SUM(total duration) / SUM(executions), so snapshot and execution grains add up",
+      "views": [
+        "Queries"
+      ]
+    },
+    "Avg Execution Ms": {
+      "views": [
+        "Snowflake"
+      ]
+    },
+    "Avg Memory MB": {
+      "views": [
+        "ClickHouse"
+      ]
+    },
+    "Avg Session (min)": {
+      "views": [
+        "Sessions"
+      ]
+    },
+    "BigQuery Jobs": {
+      "views": [
+        "BigQuery"
+      ]
+    },
+    "Buffer Hit Ratio": {
+      "views": [
+        "Postgres"
+      ]
+    },
+    "Cache Hit Rate": {
+      "description": "Share of queries served from cache, where the platform reports it",
+      "views": [
+        "Queries"
+      ]
+    },
+    "ClickHouse Queries": {
+      "views": [
+        "ClickHouse"
+      ]
+    },
+    "Compute Credits": {
+      "views": [
+        "Snowflake"
+      ]
+    },
+    "CPU Seconds": {
+      "views": [
+        "ClickHouse"
+      ]
+    },
+    "Error Rate": {
+      "views": [
+        "Queries"
+      ]
+    },
+    "Est Cost USD": {
+      "views": [
+        "Queries"
+      ]
+    },
+    "Failed Queries": {
+      "views": [
+        "Queries"
+      ]
+    },
+    "Field Uses": {
+      "views": [
+        "Field Usage"
+      ]
+    },
+    "Field Uses (90 days)": {
+      "views": [
+        "Layer Fields"
+      ]
+    },
+    "GB Billed": {
+      "views": [
+        "BigQuery"
+      ]
+    },
+    "GB Processed": {
+      "views": [
+        "BigQuery"
+      ]
+    },
+    "GB Scanned": {
+      "views": [
+        "Queries"
+      ]
+    },
+    "Layer Fields": {
+      "views": [
+        "Layer Fields"
+      ]
+    },
+    "Local Spill GB": {
+      "views": [
+        "Snowflake"
+      ]
+    },
+    "Max Exec Ms": {
+      "views": [
+        "Postgres"
+      ]
+    },
+    "Mean Exec Ms": {
+      "views": [
+        "Postgres"
+      ]
+    },
+    "Peak Memory GB": {
+      "views": [
+        "ClickHouse"
+      ]
+    },
+    "Postgres Calls": {
+      "views": [
+        "Postgres"
+      ]
+    },
+    "Queries": {
+      "description": "Query executions (Postgres snapshots count their calls)",
+      "views": [
+        "Queries"
+      ]
+    },
+    "Queue Seconds": {
+      "views": [
+        "Queries"
+      ]
+    },
+    "Remote Spill GB": {
+      "views": [
+        "Snowflake"
+      ]
+    },
+    "Rows Read (M)": {
+      "views": [
+        "ClickHouse"
+      ]
+    },
+    "Session Users": {
+      "views": [
+        "Sessions"
+      ]
+    },
+    "Sessions": {
+      "views": [
+        "Sessions"
+      ]
+    },
+    "Slot Hours": {
+      "views": [
+        "BigQuery"
+      ]
+    },
+    "Slow Query Share": {
+      "description": "Share of executions taking 5 seconds or more",
+      "views": [
+        "Queries"
+      ]
+    },
+    "Snowflake Queries": {
+      "views": [
+        "Snowflake"
+      ]
+    },
+    "Statement Snapshots": {
+      "views": [
+        "Postgres"
+      ]
+    },
+    "Total Duration (h)": {
+      "views": [
+        "Queries"
+      ]
+    },
+    "Warehouse Queue (s)": {
+      "views": [
+        "Snowflake"
+      ]
+    }
+  },
+  "businessQuestions": {},
+  "dataActions": {}
+}

@@ -56,6 +56,7 @@ generated it are included: load your own data of the same shape.
 | [revenue-war-room](examples/revenue-war-room/) | [live-gallery](layers/live-gallery/) ("Four Businesses (demo)") | the tables in its `schema/ddl.sql`: `NB_*` (the SaaS business), plus `KR_*`, `HB_*` and `F1_*` for the layer's other fictional businesses (see its README) |
 | [sexual-health-testing](examples/sexual-health-testing/) | [sexual-health-testing](layers/sexual-health-testing/) | `TEST_KITS`, `TEST_CUSTOMERS`, `TEST_AREAS` |
 | [northwind-saas-billing](examples/northwind-saas-billing/) | [northwind-billing](layers/northwind-billing/) | `subscription_months`, and the writeback tables `price_proposals` and `dunning_actions` |
+| [unified-telemetry](examples/unified-telemetry/) | [astrato-telemetry](layers/astrato-telemetry/) | `app_query_events`, `app_sessions`, `app_field_usage`, `app_layer_fields`, and the per-platform `app_snowflake`, `app_bigquery`, `app_clickhouse` and `app_postgres` |
 | [support-service-desk](examples/support-service-desk/) | [support-desk](layers/support-desk/) | `BUGS`, `BUGS_HISTORY`, `COMMENTS`, `PRIORITY`, `STATUS`, `USERS`, and the writeback tables `BUGS_METADATA_WRITEBACK_CT` and `USERS_WRITEBACK` |
 | [crew-pocket](examples/crew-pocket/) | [crew-pocket](layers/crew-pocket/) | `JOBS_FLAT` |
 | [dispatch-board](examples/dispatch-board/) | [dispatch-board](layers/dispatch-board/) | `STOPS_FLAT`, `ROUTES_FLAT`, `GRID_FLAT`, `HISTORY_FLAT`, `DRIVER_HISTORY_FLAT` |
