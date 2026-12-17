@@ -304,7 +304,7 @@ begin
   with e as (
     select event_id, parse_json(metadata_raw) as m
     from TEL_QUERY_EVENT e
-    where source_platform = 'snowflake' and event_date >= to_date(:since)
+    where source_platform = 'snowflake' and event_date >= to_date(convert_timezone('UTC', :since))
       and not exists (select 1 from TEL_QUERY_FIELD f where f.event_id = e.event_id)
   ), r as (
     select event_id, 'dimension' as field_role, m:dimensions as a from e union all
@@ -325,7 +325,7 @@ begin
   from TEL_QUERY_EVENT e
   join snowflake.account_usage.query_history q
     on q.query_id = e.source_query_id and q.start_time >= :since
-  where e.source_platform = 'snowflake' and e.event_date >= to_date(:since)
+  where e.source_platform = 'snowflake' and e.event_date >= to_date(convert_timezone('UTC', :since))
     and not exists (select 1 from EXT_SNOWFLAKE_QUERY x where x.event_id = e.event_id);
 
   -- 4. compute credits per query (Enterprise edition and above; skipped where the view is missing)
@@ -345,7 +345,7 @@ begin
       set cost_quantity = x.credits_attributed_compute + coalesce(x.credits_used_cloud_services, 0)
     from EXT_SNOWFLAKE_QUERY x
     where x.event_id = e.event_id and x.credit_method = 'query_attribution_history'
-      and e.event_date >= to_date(:since);
+      and e.event_date >= to_date(convert_timezone('UTC', :since));
   exception
     when other then
       credit_note := 'cloud services credits only (QUERY_ATTRIBUTION_HISTORY not available)';
@@ -357,7 +357,7 @@ begin
   from DIM_PLATFORM_RATE r
   where r.source_platform = e.source_platform and r.cost_metric = e.cost_metric
     and e.event_date >= r.valid_from and (r.valid_to is null or e.event_date < r.valid_to)
-    and e.event_date >= to_date(:since);
+    and e.event_date >= to_date(convert_timezone('UTC', :since));
 
   return 'Added ' || added || ' queries. Cost: ' || credit_note || '.';
 end;
@@ -927,7 +927,8 @@ minutes and stores the **difference** since the last one. Each row in `tel_query
 statement ran N times in these 15 minutes" (`event_grain = 'statement_snapshot'`,
 `execution_count = N`). Totals and averages still add up, because the core always sums
 `total_duration_ms` and `execution_count`. The first snapshot, and the first after a statistics reset,
-covers everything since the reset: its `started_at` is the reset time, but its `event_date` is the day
+covers everything since the reset: its `started_at` is the reset time (or the previous snapshot,
+for a statement whose entry was evicted, when the exact restart is unknown), but its `event_date` is the day
 it was taken, so a daily chart shows that history as a spike on that day.
 
 ### Step 1: create the schema, tables and load function
@@ -1009,7 +1010,7 @@ language plpgsql
 set search_path = telemetry, public, extensions
 as $fn$
 declare
-  run_at   timestamptz := now();
+  run_at   timestamptz := clock_timestamp();
   reset_at timestamptz;
   added    integer;
 begin
@@ -1022,6 +1023,11 @@ begin
   from pg_stat_statements s
   where s.toplevel and s.query like '%-- {%';
 
+  -- a reset while the counters were being read: skip this run; the next one counts from the reset
+  if (select stats_reset from pg_stat_statements_info) is distinct from reset_at then
+    return 0;
+  end if;
+
   -- what changed since the last run; a drop in calls, or a reset after the last run, starts a new baseline
   drop table if exists pg_temp.delta;
   create temp table delta as
@@ -1031,8 +1037,10 @@ begin
          case when w.calls is null or c.calls < w.calls or reset_at > w.taken_at then c.total_exec_time
               else c.total_exec_time - w.total_exec_time end as d_exec_ms,
          case when w.calls is null or c.calls < w.calls or reset_at > w.taken_at then c.rows else c.rows - w.rows end as d_rows,
-         case when w.calls is null or c.calls < w.calls or reset_at > w.taken_at
-              then coalesce(reset_at, run_at - interval '15 minutes') else w.taken_at end as window_start
+         -- an entry evicted or reset on its own has no known restart time: start from the last run
+         case when w.calls is null then coalesce(reset_at, run_at - interval '15 minutes')
+              when reset_at > w.taken_at then reset_at
+              else w.taken_at end as window_start
   from cur c
   left join telemetry.pg_statement_watermark w using (queryid, dbid, userid)
   where c.m is not null;
@@ -1146,9 +1154,10 @@ from cron.job_run_details order by start_time desc limit 5;
   that SQL first, not to every caller. The workbook, sheet, chart or Data App on the row is an example
   too: two of them that send the same SQL share one row. Data action runs can't be counted here: use
   per-query logs for that.
-- **Counts can be missing.** If a statement without an Astrato comment runs first with the same SQL,
-  its entry keeps that text, the load does not recognise it, and later Astrato calls that share it are
-  not counted until the entry is reset or evicted. Treat snapshot totals as a lower bound.
+- **Counts can be off either way.** Calls with the same SQL from the same database and role share
+  one entry, whether or not they carry an Astrato comment. If an untagged call created the entry, the
+  load does not recognise it and later Astrato calls are not counted. If an Astrato call created it,
+  later untagged calls are counted as Astrato calls. Treat snapshot totals as approximate.
 - **No errors or bytes.** `pg_stat_statements` doesn't record failed queries or bytes read, so `status`
   is always `success` and `bytes_scanned` is NULL.
 - **A restart resets the counters.** The function sees the drop and starts a new baseline; nothing
