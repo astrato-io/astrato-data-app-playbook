@@ -351,7 +351,12 @@ begin
       and e.event_date >= to_date(convert_timezone('UTC', :since));
   exception
     when other then
-      credit_note := 'cloud services credits only (QUERY_ATTRIBUTION_HISTORY not available)';
+      -- only a missing view (002003) is expected here; anything else rolls the whole run back
+      if (sqlcode = 2003) then
+        credit_note := 'cloud services credits only (QUERY_ATTRIBUTION_HISTORY not available)';
+      else
+        raise;
+      end if;
   end;
 
   -- 5. dollars, from your rate table
