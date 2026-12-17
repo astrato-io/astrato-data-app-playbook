@@ -280,7 +280,7 @@ begin
     to_date(convert_timezone('UTC', s.start_time)),
     s.total_elapsed_time, s.total_elapsed_time,
     coalesce(s.queued_provisioning_time, 0) + coalesce(s.queued_overload_time, 0) + coalesce(s.queued_repair_time, 0),
-    case s.execution_status when 'SUCCESS' then 'success' when 'FAIL' then 'error'
+    case upper(s.execution_status) when 'SUCCESS' then 'success' when 'FAIL' then 'error'
                             when 'INCIDENT' then 'error' else 'cancelled' end,
     s.error_code::varchar, s.error_message, s.rows_produced, s.bytes_scanned,
     s.percentage_scanned_from_cache >= 1,
@@ -778,6 +778,7 @@ select
   ''                                                         as schema_name,
   'cpu_ms'                                                   as cost_metric,
   ProfileEvents['OSCPUVirtualTimeMicroseconds'] / 1000       as cost_quantity,
+  -- the current (open) rate; for a backfill across rate changes, recompute from cost_quantity
   cost_quantity * (select anyOrNull(usd_per_unit) from telemetry.dim_platform_rate
                    where source_platform = 'clickhouse' and cost_metric = 'cpu_ms' and valid_to is null)
                                                              as estimated_cost_usd,
@@ -1029,6 +1030,8 @@ declare
   reset_at timestamptz;
   added    integer;
 begin
+  -- one capture at a time, so two overlapping runs can't both count the same calls
+  perform pg_advisory_xact_lock(hashtext('telemetry.capture'));
   select stats_reset into reset_at from pg_stat_statements_info;
 
   -- the current counters for statements that carry an Astrato comment
@@ -1036,7 +1039,8 @@ begin
   create temp table cur as
   select s.*, telemetry.try_jsonb(substring(s.query from '--\s*(\{[^\n]*\})')) as m
   from pg_stat_statements s
-  where s.toplevel and s.query like '%-- {%';
+  where s.toplevel and s.query like '%-- {%'
+    and s.dbid = (select oid from pg_database where datname = current_database());  -- this database only
 
   -- a reset while the counters were being read: skip this run; the next one counts from the reset
   if (select stats_reset from pg_stat_statements_info) is distinct from reset_at then
@@ -1273,9 +1277,13 @@ on the same schedule as the telemetry load, from anywhere that can keep the toke
 2. **Build a semantic layer** on `tel_query_event`, joined on the keys in the table below.
 3. **Count with sums.** Make `Queries = SUM(execution_count)` and
    `Avg duration = SUM(total_duration_ms) / SUM(execution_count)`, never `COUNT(*)` or `AVG(duration_ms)`.
-   Then the same measures are right on Postgres snapshots too.
+   Then the same measures are right on Postgres snapshots too. Sum them at the `tel_query_event`
+   grain: `tel_query_field` and `tel_query_table` have several rows per query, so joining them
+   repeats each query. Count those in their own measures, or reduce them to one row per `event_id`
+   first, and use left joins so queries without them still count.
 4. **Name every asset the same way.** Make one `Asset` dimension:
-   `COALESCE(workbook NAME, app_name, asset_name_hint, asset_id)`, and an `Asset type` dimension from
+   `COALESCE(NULLIF(workbook NAME, ''), NULLIF(app_name, ''), NULLIF(asset_name_hint, ''), asset_id)`
+   (ClickHouse stores a missing name as an empty string), and an `Asset type` dimension from
    `asset_type` (Workbook, Report, Data App). For Data Apps, add `Visualization` (`object_type`),
    `Business question` (`business_question_name`) and `Data action` (`data_action`) as dimensions, and
    `Data action runs = COUNT(DISTINCT correlation_id)` as a measure.
