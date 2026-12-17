@@ -375,7 +375,8 @@ takes a few seconds on X-Small. For fewer warehouse wake-ups, use `'USING CRON 0
 
 ### Step 5: add names from Astrato
 
-Point Astrato's scheduled metadata export at `ASTRATO_QUERY_LOGS.ASTRATO_METADATA`: see
+Point Astrato's scheduled metadata export at `ASTRATO_QUERY_LOGS.ASTRATO_METADATA`, or fetch the
+same lists as JSON from Astrato's API and load them there: see
 [Names from Astrato's metadata export](#names-from-astratos-metadata-export).
 
 ### Step 6: check it worked
@@ -1176,6 +1177,32 @@ Workbooks, sheets and objects come from published versions only, so a query from
 an ID with no row. There is **no export table for Data Apps**: use `app_name` from the query. If you
 would rather not schedule an export, the same lists download as CSV from **Administration > Exports**;
 load each as a table named after its export.
+
+### Or fetch the names as JSON
+
+The same exports come back as JSON from Astrato's API, so a script can load names into the telemetry
+schema with no export schedule and no semantic layer. Call it with a
+[personal access token](https://docs.astrato.io/auth/#personal-access-tokens) created by an owner or
+administrator (see *Fetch exports over the API* on docs.astrato.io/administration-exports):
+
+```bash
+curl --silent --show-error --fail --output workbooks.json --config - <<CONFIG
+url = "https://app.astrato.io/api/sle/tenant-admin/exports/workbooks?format=json"
+header = "Authorization: Bearer ${ASTRATO_TOKEN}"
+CONFIG
+```
+
+The response is `{"items": [ … ]}`, one item per CSV row keyed by the CSV column names, with every
+value a string and an empty cell `""`. The export IDs are `users`, `group-members`, `workbooks`,
+`workbook-sheets`, `workbook-objects`, `collections`, `collection-access`, `data-views` and
+`data-view-access`. The keys are the export's column names (`id`, `name`, `objectId`, `sheetId`,
+`GroupId`…), so load each into a table named after its export (`users.json` into
+`ASTRATO_METADATA_USERS`, and so on) and the joins below work unchanged on a warehouse that ignores
+the case of unquoted names, such as Snowflake; on Postgres or ClickHouse, keep the keys' case.
+`data-views` is the list of semantic layers: join `workbooks.semanticLayerId` to its `id` for each
+workbook's layer name. Unlike the scheduled export,
+a fetch returns the current list rather than appending, so replace the table on each load. Run it
+on the same schedule as the telemetry load, from anywhere that can keep the token secret.
 
 ---
 
