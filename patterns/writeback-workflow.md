@@ -13,7 +13,8 @@ When one person acts and another must see it, the state must be shared: create t
 1. Model two views in the layer: **records** (one row per workflow item, with state) and **audit events** (actor, role, previous and new value, reason, timestamp).
 2. Every action is a writeback of the record plus an audit insert. Enforce maker–checker in the app: the author cannot approve their own item; mandates decide who may approve.
 3. Keep a labelled fallback to browser storage: hosted and public viewers cannot write.
-4. Ship a reset: seed copies of the tables and a "Reset demo" that restores them.
+4. A public demo never writes to the warehouse: keep the whole workflow in the visitor’s browser (see [Writeback](../knowledge/writeback.md#a-public-demo-must-not-write-to-the-warehouse)). Remove the Data Actions from the layer, label the save line "Saved in this browser only", and say it in the About page and any export.
+5. Ship a reset: seed copies of the tables and a "Reset demo" that restores them.
 
 ## Gotchas
 
