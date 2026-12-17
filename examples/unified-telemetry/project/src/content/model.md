@@ -232,9 +232,9 @@ create table if not exists DIM_PLATFORM_RATE (
 ### Step 3: create the load procedure
 
 The procedure reads the last 8 days of Snowflake query history, keeps the queries that carry an
-Astrato comment, and adds the ones it hasn't seen yet. Steps 2 and 3 fill in any query in the window
-that has no field or extension rows yet, so a run that fails part-way is completed by the next one.
-Running it twice is safe.
+Astrato comment, and adds the ones it hasn't seen yet. It writes in one transaction, so a run that
+fails leaves nothing behind: run it again with the same lookback. Steps 2 and 3 also fill in any
+query in the window that has no field or extension rows yet. Running it twice is safe.
 
 ```sql
 create or replace procedure LOAD_TELEMETRY(lookback_days number default 8)
@@ -248,6 +248,9 @@ begin
   let since timestamp_ltz := dateadd(day, -lookback_days, current_timestamp());
   let added number := 0;
   let credit_note varchar := 'compute credits from QUERY_ATTRIBUTION_HISTORY where Snowflake has them';
+
+  -- every write below commits together, or not at all
+  start transaction;
 
   -- 1. one row per Astrato query
   merge into TEL_QUERY_EVENT t
@@ -359,7 +362,12 @@ begin
     and e.event_date >= r.valid_from and (r.valid_to is null or e.event_date < r.valid_to)
     and e.event_date >= to_date(convert_timezone('UTC', :since));
 
+  commit;
   return 'Added ' || added || ' queries. Cost: ' || credit_note || '.';
+exception
+  when other then
+    rollback;
+    raise;
 end;
 $$;
 ```
