@@ -1030,12 +1030,13 @@ language plpgsql
 set search_path = telemetry, public, extensions
 as $fn$
 declare
-  run_at   timestamptz := clock_timestamp();
+  run_at   timestamptz;
   reset_at timestamptz;
   added    integer;
 begin
   -- one capture at a time, so two overlapping runs can't both count the same calls
   perform pg_advisory_xact_lock(hashtext('telemetry.capture'));
+  run_at := clock_timestamp();   -- after the lock, so a reset while waiting is seen below
   select stats_reset into reset_at from pg_stat_statements_info;
 
   -- the current counters for statements that carry an Astrato comment
