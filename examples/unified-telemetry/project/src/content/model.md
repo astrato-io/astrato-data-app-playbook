@@ -332,7 +332,17 @@ begin
     and not exists (select 1 from EXT_SNOWFLAKE_QUERY x where x.event_id = e.event_id);
 
   -- 4. compute credits per query (Enterprise edition and above; skipped where the view is missing)
+  --    first check the view can be read; errors from the writes below reach the rollback
+  let has_attribution boolean := true;
   begin
+    let probe resultset := (select 1 from snowflake.account_usage.query_attribution_history limit 1);
+  exception
+    when other then
+      has_attribution := false;
+      credit_note := 'cloud services credits only (QUERY_ATTRIBUTION_HISTORY not available)';
+  end;
+
+  if (has_attribution) then
     merge into EXT_SNOWFLAKE_QUERY x
     using (
       select query_id, sum(credits_attributed_compute) as credits
@@ -349,15 +359,7 @@ begin
     from EXT_SNOWFLAKE_QUERY x
     where x.event_id = e.event_id and x.credit_method = 'query_attribution_history'
       and e.event_date >= to_date(convert_timezone('UTC', :since));
-  exception
-    when other then
-      -- only a missing view (002003) is expected here; anything else rolls the whole run back
-      if (sqlcode = 2003) then
-        credit_note := 'cloud services credits only (QUERY_ATTRIBUTION_HISTORY not available)';
-      else
-        raise;
-      end if;
-  end;
+  end if;
 
   -- 5. dollars, from your rate table
   update TEL_QUERY_EVENT e
