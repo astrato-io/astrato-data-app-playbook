@@ -1172,7 +1172,7 @@ from cron.job_run_details order by start_time desc limit 5;
   is lost from earlier snapshots.
 - **Per-query logs instead:** for one row per query with the right user on each, turn on statement
   logging. The log then holds the full text of every statement that role runs, including literal
-  values from your data, so limit who can read the logs and how long you keep them. Turn it on for the
+  values and bind parameter values from your data, so limit who can read the logs and how long you keep them. Turn it on for the
   role your Astrato data connection uses
   (`alter role astrato_user set log_min_duration_statement = 0;`, with `astrato_user` replaced by that
   user), export the Postgres logs, and load each logged statement as `event_grain = 'execution'`,
