@@ -28,7 +28,7 @@ The sample data behind this App runs on this model in MotherDuck (DuckDB dialect
 
 ## How it works
 
-Astrato tags every query; only the place it puts the tag differs:
+Astrato tags the queries it sends; only the place it puts the tag differs:
 
 | Warehouse | Where Astrato puts the tag | Where your warehouse logs it |
 | --- | --- | --- |
@@ -83,10 +83,11 @@ Each query comes from one of these. The load sets `asset_type` from the keys the
 | `workbook` | `workbookId` is present | `workbookId` | `sheetId`, `objectId`, `workbookState` |
 | `report` | `reportRunId` is present | `workbookId` of the source workbook | `reportName`, `reportRunType`, `reportDeliveryMethod` |
 | `app` | `appId` is present and `workbookId` is not | `appId` | `appName`, `appUrl`, `objectType`, `businessQuestionName`; for data actions `dataAction`, `actionStatement`, `actionInputIndex`, `correlationId` |
-| `other` | none of the above | NULL | Astrato statements outside a workbook or App, such as SQL, writeback, export or a data action run elsewhere |
+| `other` | none of the above | NULL (empty on ClickHouse) | Astrato statements outside a workbook or App, such as SQL, writeback, export or a data action run elsewhere |
 
-A Data App query never carries a workbook, sheet or object ID, and the metadata export has no table
-for Data Apps. Its name comes from `appName` on the query. `objectType` is the native chart type
+A query from a Data App's native visualizations carries no workbook, sheet or object ID, and the
+metadata export has no table for Data Apps. A request the Data App makes itself can set `workbookId`,
+and the load then files it under `workbook`. Its name comes from `appName` on the query. `objectType` is the native chart type
 (`bar`, `line`, `table`, `number`, `filter`…), or `custom` for a request the App makes itself.
 `type` is `query` for queries and `dataAction` for the statements a data action runs. One run of a
 data action is several statements that share a `correlationId`, so count runs with
@@ -98,9 +99,6 @@ data action is several statements that share a `correlationId`, so count runs wi
 
 **You need:** `ACCOUNTADMIN` (once, for grants) and a warehouse for the job. An X-Small warehouse is
 plenty. Replace `MY_WH` in the scripts with its name.
-
-This sits beside Astrato's own `ASTRATO_LOGS` set-up and doesn't change it. Both read the same Snowflake
-history.
 
 ### Step 1: grants (run once as ACCOUNTADMIN)
 
@@ -115,7 +113,7 @@ grant imported privileges on database SNOWFLAKE to role ASTRATO_TELEMETRY;
 grant execute task on account to role ASTRATO_TELEMETRY;
 grant usage on warehouse MY_WH to role ASTRATO_TELEMETRY;
 
--- the same database Astrato's own telemetry set-up uses
+-- the database the telemetry tables live in
 create database if not exists ASTRATO_QUERY_LOGS;
 grant usage, create schema on database ASTRATO_QUERY_LOGS to role ASTRATO_TELEMETRY;
 ```
@@ -192,6 +190,15 @@ create table if not exists TEL_QUERY_FIELD (
   field_name_normalised varchar
 );
 
+-- the tables each query read; the load below leaves it empty (see the reference)
+create table if not exists TEL_QUERY_TABLE (
+  event_id        varchar(32) not null,
+  source_platform varchar     not null,
+  database_name   varchar,
+  schema_name     varchar,
+  table_name      varchar
+);
+
 create table if not exists EXT_SNOWFLAKE_QUERY (
   event_id                        varchar(32) not null primary key,
   source_platform                 varchar     not null,
@@ -225,7 +232,9 @@ create table if not exists DIM_PLATFORM_RATE (
 ### Step 3: create the load procedure
 
 The procedure reads the last 8 days of Snowflake query history, keeps the queries that carry an
-Astrato comment, and adds the ones it hasn't seen yet. Running it twice is safe.
+Astrato comment, and adds the ones it hasn't seen yet. Steps 2 and 3 fill in any query in the window
+that has no field or extension rows yet, so a run that fails part-way is completed by the next one.
+Running it twice is safe.
 
 ```sql
 create or replace procedure LOAD_TELEMETRY(lookback_days number default 8)
@@ -294,7 +303,9 @@ begin
   insert into TEL_QUERY_FIELD (event_id, source_platform, field_role, position, field_name, field_name_normalised)
   with e as (
     select event_id, parse_json(metadata_raw) as m
-    from TEL_QUERY_EVENT where source_platform = 'snowflake' and loaded_at = :run_at
+    from TEL_QUERY_EVENT e
+    where source_platform = 'snowflake' and event_date >= to_date(:since)
+      and not exists (select 1 from TEL_QUERY_FIELD f where f.event_id = e.event_id)
   ), r as (
     select event_id, 'dimension' as field_role, m:dimensions as a from e union all
     select event_id, 'measure', m:measures from e union all
@@ -314,7 +325,8 @@ begin
   from TEL_QUERY_EVENT e
   join snowflake.account_usage.query_history q
     on q.query_id = e.source_query_id and q.start_time >= :since
-  where e.source_platform = 'snowflake' and e.loaded_at = :run_at;
+  where e.source_platform = 'snowflake' and e.event_date >= to_date(:since)
+    and not exists (select 1 from EXT_SNOWFLAKE_QUERY x where x.event_id = e.event_id);
 
   -- 4. compute credits per query (Enterprise edition and above; skipped where the view is missing)
   begin
@@ -892,7 +904,9 @@ merged an overlap.
 
 **Older ClickHouse without refreshable views:** create the tables the same way, and run the four
 `select`s as `insert into … select …` statements from cron on any machine with `clickhouse-client`.
-The `not in` filters keep the reruns from adding duplicates.
+The `not in` filters keep reruns of the event and field queries from adding duplicates. The table
+and extension queries re-read their whole window each time, so keep `ReplacingMergeTree` and read
+them with `final`, as shown above.
 
 ---
 
@@ -903,14 +917,18 @@ The `not in` filters keep the reruns from adding duplicates.
 - `pg_stat_statements`, which collects query statistics. It's on by default in Supabase. Elsewhere it
   must be in `shared_preload_libraries`, which needs a restart.
 - `pg_cron`, which runs the load on a schedule. In Supabase, open **Database > Extensions** and switch
-  on `pg_cron`. Elsewhere, add it to `shared_preload_libraries` too.
+  on `pg_cron`. Elsewhere, add it to `shared_preload_libraries` too, set `cron.database_name` to the
+  database that holds the `telemetry` schema, and restart. Step 2 then creates the extension in that
+  database.
 
 **How Postgres differs:** Postgres doesn't log each query. `pg_stat_statements` keeps a **running
 total per distinct statement** (calls, total time, rows). So the load takes a snapshot every 15
 minutes and stores the **difference** since the last one. Each row in `tel_query_event` is then "this
 statement ran N times in these 15 minutes" (`event_grain = 'statement_snapshot'`,
 `execution_count = N`). Totals and averages still add up, because the core always sums
-`total_duration_ms` and `execution_count`.
+`total_duration_ms` and `execution_count`. The first snapshot, and the first after a statistics reset,
+covers everything since the reset: its `started_at` is the reset time, but its `event_date` is the day
+it was taken, so a daily chart shows that history as a spike on that day.
 
 ### Step 1: create the schema, tables and load function
 
@@ -946,6 +964,12 @@ create table if not exists telemetry.tel_query_field (
   source_platform text not null, field_role text not null, position integer not null,
   field_name text, field_name_normalised text,
   primary key (event_id, field_role, position)
+);
+
+-- the tables each query read; pg_stat_statements does not report them, so this stays empty
+create table if not exists telemetry.tel_query_table (
+  event_id char(32) not null references telemetry.tel_query_event on delete cascade,
+  source_platform text not null, database_name text, schema_name text, table_name text
 );
 
 create table if not exists telemetry.ext_postgres_statement (
@@ -998,16 +1022,16 @@ begin
   from pg_stat_statements s
   where s.toplevel and s.query like '%-- {%';
 
-  -- what changed since the last run; a drop in calls means the stats were reset
+  -- what changed since the last run; a drop in calls, or a reset after the last run, starts a new baseline
   drop table if exists pg_temp.delta;
   create temp table delta as
   select c.*,
          md5('postgres:' || c.queryid || ':' || c.dbid || '/' || c.userid || '/' || extract(epoch from run_at)::bigint) as event_id,
-         case when w.calls is null or c.calls < w.calls then c.calls else c.calls - w.calls end as d_calls,
-         case when w.calls is null or c.calls < w.calls then c.total_exec_time
+         case when w.calls is null or c.calls < w.calls or reset_at > w.taken_at then c.calls else c.calls - w.calls end as d_calls,
+         case when w.calls is null or c.calls < w.calls or reset_at > w.taken_at then c.total_exec_time
               else c.total_exec_time - w.total_exec_time end as d_exec_ms,
-         case when w.calls is null or c.calls < w.calls then c.rows else c.rows - w.rows end as d_rows,
-         case when w.calls is null or c.calls < w.calls
+         case when w.calls is null or c.calls < w.calls or reset_at > w.taken_at then c.rows else c.rows - w.rows end as d_rows,
+         case when w.calls is null or c.calls < w.calls or reset_at > w.taken_at
               then coalesce(reset_at, run_at - interval '15 minutes') else w.taken_at end as window_start
   from cur c
   left join telemetry.pg_statement_watermark w using (queryid, dbid, userid)
@@ -1089,7 +1113,10 @@ API**. Leave it out.
 
 ### Step 2: schedule it
 
+Run this in the database that holds the `telemetry` schema:
+
 ```sql
+create extension if not exists pg_cron;
 select cron.schedule('astrato-telemetry', '*/15 * * * *', 'select telemetry.capture()');
 ```
 
@@ -1116,15 +1143,22 @@ from cron.job_run_details order by start_time desc limit 5;
 - **One user per statement.** `pg_stat_statements` groups queries by their SQL with comments ignored,
   so every Astrato query with the same SQL shares one entry. That entry keeps the **first** comment it
   saw. So a snapshot row's user, role, workbook state, App URL and correlation ID belong to whoever ran
-  that SQL first, not to every caller. Charts, sheets, workbooks and Data Apps are still right, because
-  their SQL differs. Data action runs can't be counted here: use per-query logs for that.
+  that SQL first, not to every caller. The workbook, sheet, chart or Data App on the row is an example
+  too: two of them that send the same SQL share one row. Data action runs can't be counted here: use
+  per-query logs for that.
+- **Counts can be missing.** If a statement without an Astrato comment runs first with the same SQL,
+  its entry keeps that text, the load does not recognise it, and later Astrato calls that share it are
+  not counted until the entry is reset or evicted. Treat snapshot totals as a lower bound.
 - **No errors or bytes.** `pg_stat_statements` doesn't record failed queries or bytes read, so `status`
   is always `success` and `bytes_scanned` is NULL.
 - **A restart resets the counters.** The function sees the drop and starts a new baseline; nothing
   is lost from earlier snapshots.
 - **Per-query logs instead:** for one row per query with the right user on each, turn on statement
-  logging (`alter role "postgres" set log_statement = 'all'; alter role "postgres" set log_min_duration_statement = 0;`),
-  export the Postgres logs, and load each logged statement as `event_grain = 'execution'`,
+  logging. The log then holds the full text of every statement that role runs, including literal
+  values from your data, so limit who can read the logs and how long you keep them. Turn it on for the
+  role your Astrato data connection uses
+  (`alter role astrato_user set log_min_duration_statement = 0;`, with `astrato_user` replaced by that
+  user), export the Postgres logs, and load each logged statement as `event_grain = 'execution'`,
   `execution_count = 1`. Nothing downstream changes.
 
 ---
@@ -1302,13 +1336,13 @@ One row per query. On Postgres, one row per statement per 15-minute snapshot.
 | `cost_metric`, `cost_quantity` | the warehouse's cost driver and its amount: `credits`, `bytes_billed`, `cpu_ms`, `exec_ms` |
 | `estimated_cost_usd` | `cost_quantity × dim_platform_rate.usd_per_unit` |
 | `metadata_carrier`, `metadata_raw` | `sql_comment`, `job_labels` or `log_comment`, and the whole tag as text |
-| `astrato_query_type` | `query`, `filter`, `validation`, `sql`, `export`, `procedure`, `writeback`, `dataAction`, `report` |
-| `astrato_user_id`, `astrato_role_type` | the Astrato user (not the warehouse login) and their role: `owner`, `administrator`, `editor`, `viewer`… |
+| `astrato_query_type` | `query`, `sql`, `export`, `procedure`, `writeback`, `dataAction`, `report` |
+| `astrato_user_id`, `astrato_role_type` | the Astrato user (not the warehouse login) and their role: `owner`, `administrator`, `viewer`… |
 | `asset_type` | `workbook`, `report` (the tag has a report run ID), `app` (an App ID and no workbook ID) or `other` (neither) |
 | `asset_id`, `asset_state` | the workbook or Data App, and the workbook's `published`, `draft`, `readonly`, `shared_draft` or `unpublished` (NULL for Data Apps) |
 | `sheet_id`, `object_id` | the sheet and the chart (workbooks and reports only) |
 | `report_name`, `report_run_id`, `report_run_type`, `report_delivery_method` | scheduled reports only |
-| `asset_name_hint`, `sheet_name_hint`, `object_name_hint` | names, when the tag carries them (`appName` for Data Apps); prefer the export for workbooks |
+| `asset_name_hint`, `sheet_name_hint`, `object_name_hint` | `asset_name_hint` holds `appName` for Data Apps; Astrato sends no workbook, sheet or object names, so take those from the export |
 | `app_id`, `app_name`, `app_url` | the Data App, its name, and the page that sent the query (a publication URL, or the App builder) |
 | `business_question_name` | the stored Business Question a Data App query asked, by name; Business Questions have no ID |
 | `object_type` | the native visualization type a Data App query came from, or `custom` |
@@ -1326,7 +1360,8 @@ name, because BigQuery lower-cases and shortens label values.
 
 One row per warehouse table a query read: `event_id`, `source_platform`, `database_name`,
 `schema_name`, `table_name`. Filled on BigQuery (`referenced_tables`) and ClickHouse (`tables`).
-On Snowflake, `ACCESS_HISTORY` (Enterprise edition) gives the same list.
+The Snowflake and PostgreSQL scripts create it empty, so joins to it work on every warehouse. On
+Snowflake, `ACCESS_HISTORY` (Enterprise edition) gives the same list if you want to fill it.
 
 ### Tag keys
 
@@ -1362,7 +1397,7 @@ On Snowflake, `ACCESS_HISTORY` (Enterprise edition) gives the same list.
 | `bytes_scanned` | `BYTES_SCANNED` | `total_bytes_processed` | `read_bytes` | NULL |
 | `served_from_cache` | 100% scanned from cache | `cache_hit` | query cache hits | NULL |
 | `cost_metric` | `credits` | `bytes_billed` | `cpu_ms` | `exec_ms` |
-| measures, report keys, Data App keys | yes | yes, as labels | yes | yes |
+| measures, report keys, Data App keys | yes | yes, as labels | yes | yes, one example per SQL shape |
 
 ### Extension tables
 
