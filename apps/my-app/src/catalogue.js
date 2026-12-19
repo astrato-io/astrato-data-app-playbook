@@ -1,5 +1,5 @@
 /**
- * Every native object of "GO – Direction", declared once as data.
+ * Every native object of "GO Direction", declared once as data.
  *
  * Each tile names the stored business question it stands for (`q`): tools/questions.mjs turns
  * these declarations into the layer's stored questions, and tiles.js turns them into visualization

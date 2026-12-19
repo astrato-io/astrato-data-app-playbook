@@ -1,4 +1,4 @@
-# GO – Direction: design
+# GO Direction: design
 
 **Form:** a monthly briefing checked for the same handful of numbers every month: a headline
 and a row of KPI cards above a grid of charts, then two tabs that answer the next questions

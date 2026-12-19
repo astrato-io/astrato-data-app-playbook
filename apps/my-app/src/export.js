@@ -50,7 +50,7 @@ export const buildWorkbook = async ({ q, selFilters, selText, period }) => {
 
   const sheets = [
     { name: 'Summary', cols: [28, 16, 18, 14], rows: [
-      title('GO – Direction: monthly sales review'),
+      title('GO Direction: monthly sales review'),
       banner(`Cards: ${period.now} against ${period.before}. `),
       [],
       head(['Headline', period.now, period.before, 'Change']),
@@ -85,7 +85,7 @@ export const buildWorkbook = async ({ q, selFilters, selText, period }) => {
       ...Object.entries(NOTES).map(([a, b]) => [{ v: a, s: 'bold' }, { v: b, s: 'text' }]),
     ], merges: ['A1:B1'] },
   ];
-  const blob = workbookBlob({ sheets, title: 'GO – Direction', author: 'Groupe Ouellet' });
+  const blob = workbookBlob({ sheets, title: 'GO Direction', author: 'Groupe Ouellet' });
   lastInfo = { selections: sel, sheets: sheets.map((s) => s.name), kpis: kpis.map((r) => [r[0].v, r[1].v, r[2].v, r[3].v]) };
   return blob;
 };

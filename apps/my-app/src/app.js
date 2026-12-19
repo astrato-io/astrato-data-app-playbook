@@ -1,5 +1,5 @@
 /**
- * GO – Direction (Groupe Ouellet) — the commercial director's monthly sales review on the "Trading Company (1)"
+ * GO Direction (Groupe Ouellet) — the commercial director's monthly sales review on the "Trading Company (1)"
  * semantic layer: is growth holding, who moved it, and is shipping costing sales.
  *
  * Native Astrato objects only; every object stands for a stored business question

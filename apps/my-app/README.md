@@ -1,4 +1,4 @@
-# GO – Direction (built as Trading Desk)
+# GO Direction (built as Trading Desk)
 
 The commercial director's monthly sales review on the **Trading Company (1)** semantic layer
 (`0d660155-d8fe-46ac-bb33-483b4e18a021`). Plain JS on Vite, `@astrato-io/app-runtime` 0.10,

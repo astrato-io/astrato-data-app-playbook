@@ -13,7 +13,7 @@
 
 const RED = 'FF3CB44B'; // house accent (header fills, rules): Groupe Ouellet green
 // Shown in every sheet footer. Set it to your own brand; it is written into XML, so escape & as &amp;.
-export const FOOTER_BRAND = 'GO – Direction';
+export const FOOTER_BRAND = 'GO Direction';
 const AQUA = 'FF41B6E6';
 const INK = 'FF000000';
 const GREY = 'FF757575';
