@@ -1,26 +1,46 @@
-/* Trading Desk — light, warm paper, bottle-green band. Look chosen for this app (DESIGN.md, Look). Tokens first; everything reads them. */
+/* GO – Direction — Groupe Ouellet charte graphique (relevé 2026-12-18): black band, white cards, one green accent,
+   Open Sans only. Red (--go-red-price) is reserved for prices, so this app never uses it: bad news is black with ▼. */
 :root {
-  --page: #f5f3ee;
-  --surface: #ffffff;
-  --line: #e2ded4;
-  --ink: #1b2430;
-  --muted: #6b7280;
-  --accent: #2f5d50;
-  --accent-soft: #e6efeb;
-  --series-1: #2f5d50;
-  --series-2: #c7853f;
-  --series-3: #55657a;
-  --series-4: #a9c7bc;
-  --delta-up: #1e7b4f;
-  --delta-down: #b3261e;
-  --delta-good: #1e7b4f;
-  --delta-bad: #b3261e;
-  --warn: #9a5b13;
-  --radius: 10px;
-  --panel-shadow: 0 1px 2px rgb(27 36 48 / 6%), 0 10px 28px -20px rgb(27 36 48 / 35%);
+  /* Groupe Ouellet tokens, as given */
+  --go-black: #000000;
+  --go-white: #FFFFFF;
+  --go-green: #3CB44B;
+  --go-red-price: #EA0029;
+  --go-text-warm: #3C3836;
+  --go-text-muted: #757575;
+  --go-text-subtitle: #696969;
+  --go-border: #BBBBBB;
+  --go-border-light: #DDDDDD;
+  --go-bg-100: #F7F7F7;
+  --go-bg-200: #F0F0F0;
+  --go-bg-300: #DEDEDE;
+  --go-overlay: rgba(0, 0, 0, 0.8);
+  --go-font: "Open Sans", Arial, sans-serif;
+  --go-radius-btn: 5px;
+  --go-radius-sm: 3px;
+
+  /* App tokens, mapped onto the brand */
+  --page: var(--go-bg-100);
+  --surface: var(--go-white);
+  --line: var(--go-border-light);
+  --ink: var(--go-black);
+  --muted: var(--go-text-muted);
+  --accent: var(--go-green);
+  --accent-soft: var(--go-bg-200);
+  --series-1: #3CB44B;
+  --series-2: #000000;
+  --series-3: #757575;
+  --series-4: #BBBBBB;
+  --delta-up: var(--go-green);
+  --delta-down: var(--go-black);
+  --delta-good: var(--go-green);
+  --delta-bad: var(--go-black);
+  --radius: 4px;
+  --panel-shadow: none;
   --pane-w: 1400px;
-  --font: "IBM Plex Sans", Roboto, "Segoe UI", system-ui, sans-serif;
-  --font-display: "IBM Plex Sans", Roboto, system-ui, sans-serif;
+  --font: var(--go-font);
+  --font-display: var(--go-font);
+  --astrato-font-family: var(--go-font);
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -31,33 +51,41 @@ body { background: var(--page); color: var(--ink); font: 14px/1.35 var(--font); 
 .boot.error { color: var(--delta-bad); max-width: 70ch; }
 
 /* ---------------------------------------------------------------- header band */
-.top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 0 20px; height: 56px; background: var(--accent); color: #fff; }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand b { display: block; font: 600 16px var(--font-display); letter-spacing: .2px; }
-.brand .asof { display: block; color: #cfe0d9; font-size: 11.5px; white-space: nowrap; }
-.mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: #fff; color: var(--accent); font-weight: 700; font-size: 13px; }
+.top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 0 20px; height: 56px; background: var(--go-black); color: var(--go-white); }
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+/* GO wordmark in type (the logo file is not bundled): "GO" with a green dot in the O, a bar, GROUPE / OUELLET. */
+.go-mark { display: flex; align-items: center; gap: 6px; color: var(--go-white); }
+.go-letters { font: 700 26px/1 var(--go-font); letter-spacing: -1px; }
+.go-o { position: relative; width: 21px; height: 21px; border: 4px solid var(--go-white); border-radius: 50%; margin-left: -4px; }
+.go-o::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--go-green); }
+.go-bar { width: 1px; height: 26px; background: var(--go-white); margin: 0 4px; }
+.go-name { font: 400 9.5px/1.15 var(--go-font); letter-spacing: 1.6px; }
+.app-name { border-left: 1px solid var(--go-text-warm); padding-left: 14px; }
+.app-name b { display: block; font: 700 12px var(--go-font); text-transform: uppercase; letter-spacing: .8px; }
+.brand .asof { display: block; color: var(--go-border); font-size: 11.5px; white-space: nowrap; }
 .tabs { display: flex; gap: 2px; justify-content: center; }
-.tabs button { background: none; border: 0; color: #d7e5df; font: 500 13.5px var(--font); padding: 18px 14px 16px; border-bottom: 3px solid transparent; cursor: pointer; }
-.tabs button[aria-selected="true"] { color: #fff; border-bottom-color: var(--series-2); }
-.tabs button:hover { color: #fff; }
-.btn { background: #fff; color: var(--accent); border: 0; border-radius: 8px; padding: 8px 14px; font: 600 13px var(--font); cursor: pointer; white-space: nowrap; }
+.tabs button { background: none; border: 0; color: var(--go-white); opacity: .75; font: 700 12px var(--go-font); text-transform: uppercase; letter-spacing: .6px; padding: 19px 14px 16px; border-bottom: 3px solid transparent; cursor: pointer; }
+.tabs button[aria-selected="true"] { opacity: 1; border-bottom-color: var(--go-green); }
+.tabs button:hover { opacity: 1; }
+.btn { border: 0; border-radius: var(--go-radius-btn); padding: 9px 16px; font: 700 12px var(--go-font); text-transform: uppercase; letter-spacing: .4px; cursor: pointer; white-space: nowrap; }
+.btn-action { background: var(--go-green); color: var(--go-white); }
 .btn:disabled { opacity: .55; cursor: progress; }
 
 /* ---------------------------------------------------------------- selection bar (sticky) */
 .selbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 40px; padding: 6px 20px; background: #fff; border-bottom: 1px solid var(--line); font-size: 12.5px; }
 .selbar > b { color: var(--muted); font-weight: 600; }
 .selbar .none { color: var(--muted); }
-.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); border: 1px solid #c3d6ce; border-radius: 999px; padding: 2px 4px 2px 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--go-bg-200); border: 1px solid var(--go-border); border-radius: var(--go-radius-sm); padding: 2px 4px 2px 10px; }
 .chip i { font-style: normal; color: var(--muted); }
 .chip button { border: 0; background: #fff; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; color: var(--ink); line-height: 1; }
-.selbar .clear { margin-left: 4px; background: none; border: 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+.selbar .clear { margin-left: 4px; background: none; border: 0; color: var(--go-black); font-weight: 700; text-decoration: underline; cursor: pointer; }
 
 /* ---------------------------------------------------------------- panes (inactive panes off-screen, never display:none) */
 .content { position: relative; flex: 1; padding: 0 20px 6px; }
 .pane { width: 100%; }
 .pane:not(.on) { position: fixed; left: -40000px; top: 0; width: var(--pane-w); visibility: hidden; }
 .pane-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0 8px; }
-.pane-head h1 { margin: 0; font: 600 19px var(--font-display); letter-spacing: -.1px; }
+.pane-head h1 { margin: 0; font: 400 22.5px var(--go-font); }
 .filters { display: flex; gap: 8px; }
 .filter { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .filter-slot { width: 160px; height: 32px; }
@@ -72,33 +100,34 @@ body { background: var(--page); color: var(--ink); font: 14px/1.35 var(--font); 
 .pane-customers .grow, .pane-delivery .grow { height: calc(100vh - 56px - 40px - 50px - 26px - 16px); min-height: 520px; }
 
 /* ---------------------------------------------------------------- cards */
-.card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--panel-shadow); padding: 10px 12px; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.card { margin: 0; background: var(--surface); border: 1px solid var(--go-border-light); border-radius: var(--radius); box-shadow: var(--panel-shadow); padding: 10px 12px; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .card figcaption { display: flex; flex-direction: column; gap: 1px; margin-bottom: 4px; }
-.card .q { font-weight: 600; font-size: 13.5px; line-height: 1.25; }
-.card .sub { color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+.card .q { font-weight: 700; font-size: 14px; line-height: 1.25; color: var(--go-black); }
+.card .sub { color: var(--go-text-subtitle); font-size: 11.5px; line-height: 1.3; }
 .viz { position: relative; flex: 1; min-height: 0; min-width: 0; overflow: hidden; }
-.viz .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; background: repeating-linear-gradient(90deg, #faf9f6 0 12px, #fff 12px 24px); border-radius: 6px; }
+.viz .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 12px; background: var(--go-bg-100); border-radius: 6px; }
 .note { color: var(--muted); font-size: 12px; }
 
 /* ---------------------------------------------------------------- headline: the finding, then the next step */
-.headline { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--series-2); border-radius: var(--radius); padding: 10px 16px; box-shadow: var(--panel-shadow); min-height: 64px; }
+.headline { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--go-green); border-radius: var(--radius); padding: 10px 16px; box-shadow: var(--panel-shadow); min-height: 64px; }
 .headline p { margin: 0; font-size: 16.5px; line-height: 1.4; }
 .headline b { font-weight: 700; }
 .headline b.up { color: var(--delta-good); }
 .headline b.down { color: var(--delta-bad); }
-.headline .next { color: var(--accent); font-weight: 500; }
+.headline .next { color: var(--go-text-warm); font-weight: 600; }
 .headline[data-state="updating"] { opacity: .7; }
 .headline[data-state="updating"] p { color: var(--muted); }
 .verdict { flex: none; font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .6px; padding: 5px 10px; border-radius: 6px; }
-.verdict.none { background: #efede7; color: var(--muted); }
-.verdict.miss { background: #f8e1df; color: var(--delta-bad); }
-.verdict.warn { background: #f6e8d6; color: var(--warn); }
-.verdict.ok { background: #dcefe4; color: var(--delta-good); }
+.verdict { border-radius: var(--go-radius-sm); }
+.verdict.none { background: var(--go-bg-200); color: var(--go-text-muted); }
+.verdict.miss { background: var(--go-black); color: var(--go-white); }
+.verdict.warn { background: var(--go-bg-300); color: var(--go-black); }
+.verdict.ok { background: var(--go-green); color: var(--go-white); }
 
 /* ---------------------------------------------------------------- KPI cards */
 .kpis { display: flex; gap: 10px; height: 132px; }
 .kpi { flex: 1 1 0; padding: 8px 10px; }
-.kpi.hero { flex: 1.25 1 0; border-top: 3px solid var(--accent); }
+.kpi.hero { flex: 1.25 1 0; border-top: 3px solid var(--go-green); }
 .kpi figcaption { flex-direction: row; align-items: baseline; gap: 6px; }
 .kpi .unit { color: var(--muted); font-size: 11.5px; }
 .kpi-row { flex: 1; display: flex; gap: 6px; min-height: 0; }

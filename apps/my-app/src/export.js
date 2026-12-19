@@ -50,7 +50,7 @@ export const buildWorkbook = async ({ q, selFilters, selText, period }) => {
 
   const sheets = [
     { name: 'Summary', cols: [28, 16, 18, 14], rows: [
-      title('Trading Desk: monthly sales review'),
+      title('GO – Direction: monthly sales review'),
       banner(`Cards: ${period.now} against ${period.before}. `),
       [],
       head(['Headline', period.now, period.before, 'Change']),
@@ -85,7 +85,7 @@ export const buildWorkbook = async ({ q, selFilters, selText, period }) => {
       ...Object.entries(NOTES).map(([a, b]) => [{ v: a, s: 'bold' }, { v: b, s: 'text' }]),
     ], merges: ['A1:B1'] },
   ];
-  const blob = workbookBlob({ sheets, title: 'Trading Desk', author: 'Trading Desk' });
+  const blob = workbookBlob({ sheets, title: 'GO – Direction', author: 'Groupe Ouellet' });
   lastInfo = { selections: sel, sheets: sheets.map((s) => s.name), kpis: kpis.map((r) => [r[0].v, r[1].v, r[2].v, r[3].v]) };
   return blob;
 };
@@ -95,7 +95,7 @@ export const downloadWorkbook = async (ctx) => {
   const blob = await buildWorkbook(ctx);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `trading-desk-${new Date().toISOString().slice(0, 10)}.xlsx`;
+  a.download = `go-direction-${new Date().toISOString().slice(0, 10)}.xlsx`;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   window.__lastExport = { at: Date.now(), ...lastInfo };

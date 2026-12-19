@@ -1,11 +1,7 @@
-// Entry: fonts (Roboto is what charts draw in), the library's styles, then the app's, then the app.
-import '@fontsource/roboto/400.css';
-import '@fontsource/roboto/500.css';
-import '@fontsource/roboto/700.css';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-sans/700.css';
+// Entry: Open Sans (the only Groupe Ouellet typeface; charts draw in it too), the library's styles, then the app's, then the app.
+import '@fontsource/open-sans/400.css';
+import '@fontsource/open-sans/600.css';
+import '@fontsource/open-sans/700.css';
 import '@astrato-io/visualizations/styles.css';
 import './styles.css';
 

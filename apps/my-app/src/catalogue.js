@@ -1,5 +1,5 @@
 /**
- * Every native object of "Trading Desk", declared once as data.
+ * Every native object of "GO – Direction", declared once as data.
  *
  * Each tile names the stored business question it stands for (`q`): tools/questions.mjs turns
  * these declarations into the layer's stored questions, and tiles.js turns them into visualization
@@ -7,11 +7,15 @@
  *
  * Copied technique (not structure): the tile-as-data catalogue of the ed-wait-watch example.
  */
+/**
+ * Groupe Ouellet tokens (charte graphique, 2026-12-18), the only colours charts use. Green is the one
+ * accent; the brand keeps red for prices only, so bad news is black with a ▼, never red.
+ */
 export const C = {
-  ink: '#1B2430', green: '#2F5D50', greenSoft: '#A9C7BC', copper: '#C7853F', copperSoft: '#E8C9A3',
-  good: '#1E7B4F', bad: '#B3261E', grey: '#6B7280', line: '#E2DED4', page: '#F5F3EE', slate: '#55657A',
+  ink: '#000000', green: '#3CB44B', black: '#000000', muted: '#757575', border: '#BBBBBB', bg300: '#DEDEDE',
+  good: '#3CB44B', bad: '#000000', grey: '#757575', line: '#DDDDDD', page: '#F7F7F7',
 };
-export const SERIES = [C.green, C.copper, C.slate, C.greenSoft];
+export const SERIES = [C.green, C.black, C.muted, C.border];
 
 export const TABS = [
   { key: 'overview', label: 'Overview', question: 'Is sales growth holding up?' },
@@ -34,10 +38,10 @@ const kpi = (id, tab, label, unit, q, short, base, up, sparkQ, extra = {}) => [
 ];
 const KPI = {
   sales: ['Gross sales', 'USD', 'How much did we sell in the latest month, against the same month last year?', 'Gross Sales', 'Gross Sales', 'good', 'How have gross sales moved month by month?', { hero: true }],
-  orders: ['Orders', '', 'How many orders did we take in the latest month, against the same month last year?', 'Orders', 'Order Count', 'good', 'How many orders did we take each month?', { sparkColor: C.slate }],
-  cust: ['Active customers', '', 'How many customers ordered in the latest month, against the same month last year?', 'Active Customers', 'Active Customers', 'good', 'How many customers ordered each month?', { sparkColor: C.slate }],
-  spo: ['Sales per order', 'USD', 'How much was an average order worth in the latest month, against the same month last year?', 'Sales per Order', 'Sales per Order', 'good', 'How has the value of an average order moved month by month?', { sparkColor: C.copper }],
-  otd: ['Shipped on time', '% of orders', 'What share of the latest month\'s orders shipped on time, against the same month last year?', 'On-Time %', 'On-Time Delivery %', 'good', 'What share of orders shipped on time each month?', { cmp: 'On-Time pts Change YoY', pts: true, sparkColor: C.copper }],
+  orders: ['Orders', '', 'How many orders did we take in the latest month, against the same month last year?', 'Orders', 'Order Count', 'good', 'How many orders did we take each month?', { sparkColor: C.black }],
+  cust: ['Active customers', '', 'How many customers ordered in the latest month, against the same month last year?', 'Active Customers', 'Active Customers', 'good', 'How many customers ordered each month?', { sparkColor: C.black }],
+  spo: ['Sales per order', 'USD', 'How much was an average order worth in the latest month, against the same month last year?', 'Sales per Order', 'Sales per Order', 'good', 'How has the value of an average order moved month by month?', { sparkColor: C.black }],
+  otd: ['Shipped on time', '% of orders', 'What share of the latest month\'s orders shipped on time, against the same month last year?', 'On-Time %', 'On-Time Delivery %', 'good', 'What share of orders shipped on time each month?', { cmp: 'On-Time pts Change YoY', pts: true, sparkColor: C.black }],
 };
 const kpiOf = (id, tab, key, extra = {}) => { const [label, unit, q, short, base, up, sparkQ, x] = KPI[key]; return kpi(id, tab, label, unit, q, short, base, up, sparkQ, { ...x, ...extra }); };
 
@@ -50,11 +54,11 @@ export const TILES = [
   ...kpiOf('k-otd', 'overview', 'otd'),
   {
     id: 'c-trend', tab: 'overview', kind: 'chart', type: 'line', q: 'How do monthly gross sales compare with the same month a year earlier?',
-    sub: 'USD, the 12 months to the latest order date. Green: this year; copper: a year earlier. Points select nothing',
+    sub: 'USD, the 12 months to the latest order date. Green: this year; grey: a year earlier. Points select nothing',
     description: 'Gross sales for each of the trailing 12 months against the same month a year earlier (Trailing 12 Months axis).',
     dims: [{ d: 'Trailing 12 Months', ref: 'p' }],
     measures: [{ m: 'Gross Sales by Month (12m)', ref: 'v', label: 'This year' }, { m: 'Gross Sales Year Earlier (12m)', ref: 'py', label: 'A year earlier' }],
-    sort: [{ by: 'p', direction: 'asc' }], colors: { v: C.green, py: C.copper }, legend: true, compact: true,
+    sort: [{ by: 'p', direction: 'asc' }], colors: { v: C.green, py: C.muted }, legend: true, compact: true,
   },
   {
     id: 'c-growth', tab: 'overview', kind: 'chart', type: 'bar', q: 'Is year-on-year sales growth slowing?',
@@ -86,7 +90,7 @@ export const TILES = [
     sub: 'Latest month against the same month a year earlier, worst first',
     description: 'Gross sales growth by category in the Review Month against the same month a year earlier.',
     dims: [{ d: 'Category', ref: 'c' }], measures: [{ m: 'Gross Sales YoY %', ref: 'v' }],
-    sort: [{ by: 'v', direction: 'asc' }], color: C.copper, orientation: 'horizontal', clickField: 'Category', pct: true,
+    sort: [{ by: 'v', direction: 'asc' }], color: C.black, orientation: 'horizontal', clickField: 'Category', pct: true,
   },
   {
     id: 'c-country', tab: 'customers', kind: 'chart', type: 'bar', q: 'Which ten countries buy most?',
@@ -121,7 +125,7 @@ export const TILES = [
     description: 'Orders by delivery status (Early, On Time, Late, Not Shipped) for every order month.',
     dims: [{ d: 'Order Month', ref: 'p' }, { d: 'Delivery Status', ref: 's' }], measures: [{ m: 'Order Count', ref: 'v' }],
     sort: [{ by: 'p', direction: 'asc' }], stacked: true, legend: true, clickField: 'Delivery Status',
-    statusColors: { Early: C.green, 'On Time': C.greenSoft, Late: C.bad, 'Not Shipped': C.grey },
+    statusColors: { Early: C.green, 'On Time': C.border, Late: C.black, 'Not Shipped': C.bg300 },
   },
   {
     id: 't-shipper', tab: 'delivery', kind: 'table', type: 'table', q: 'How does each shipper perform on time, speed and cost?',
@@ -129,7 +133,7 @@ export const TILES = [
     description: 'Each shipper: orders, on-time delivery rate, average days to ship, late or unshipped orders and average freight per order, with the monthly trend of orders.',
     dims: [{ d: 'Shipper', ref: 's', label: 'Shipper' }],
     measures: [{ m: 'Order Count', ref: 'o', label: 'Orders' }, { m: 'On-Time Delivery %', ref: 'ot', label: 'On time' }, { m: 'Avg Days to Ship', ref: 'd', label: 'Days' }, { m: 'Late or Unshipped Orders', ref: 'l', label: 'Late' }, { m: 'Avg Freight Price', ref: 'f', label: 'Freight', fmt: 'usd' }],
-    sort: [{ by: 'ot', direction: 'asc' }], spark: { m: 'Order Count', ref: 'sp', label: 'Orders by month', color: C.slate }, clickField: 'Shipper',
+    sort: [{ by: 'ot', direction: 'asc' }], spark: { m: 'Order Count', ref: 'sp', label: 'Orders by month', color: C.black }, clickField: 'Shipper',
     widths: { o: 66, ot: 72, d: 56, l: 56, f: 70 }, rowHeight: 26, flex: { s: 130, sp: 110 }, fontSize: 12,
   },
   {
@@ -137,7 +141,7 @@ export const TILES = [
     sub: 'Share of each salesperson\'s orders shipped early or on time, every month on record, worst first',
     description: 'On-time delivery rate by the salesperson who took the order.',
     dims: [{ d: 'Salesperson', ref: 'r' }], measures: [{ m: 'On-Time Delivery %', ref: 'v' }],
-    sort: [{ by: 'v', direction: 'asc' }], color: C.copper, orientation: 'horizontal', clickField: 'Salesperson', pct: true,
+    sort: [{ by: 'v', direction: 'asc' }], color: C.black, orientation: 'horizontal', clickField: 'Salesperson', pct: true,
   },
 ];
 

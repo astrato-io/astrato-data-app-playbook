@@ -1,5 +1,5 @@
 {
-  "name": "trading-desk",
+  "name": "go-direction",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -19,8 +19,7 @@
     "@astrato-io/app-runtime": "^0.10.0",
     "@astrato-io/sdk": "^0.8.0",
     "@astrato-io/visualizations": "^0.11.0",
-    "@fontsource/ibm-plex-sans": "^5.3.0",
-    "@fontsource/roboto": "^5.3.0"
+    "@fontsource/open-sans": "^5.3.1"
   },
-  "description": "Trading Desk: the monthly sales review on the Trading Company (1) semantic layer, as an Astrato App."
+  "description": "GO – Direction: the monthly sales review on the Trading Company (1) semantic layer, in the Groupe Ouellet brand, as an Astrato App."
 }

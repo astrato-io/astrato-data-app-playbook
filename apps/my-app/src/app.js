@@ -1,5 +1,5 @@
 /**
- * Trading Desk — the commercial director's monthly sales review on the "Trading Company (1)"
+ * GO – Direction (Groupe Ouellet) — the commercial director's monthly sales review on the "Trading Company (1)"
  * semantic layer: is growth holding, who moved it, and is shipping costing sales.
  *
  * Native Astrato objects only; every object stands for a stored business question
@@ -116,11 +116,14 @@ const main = async () => {
   const tabsNav = el('nav', { class: 'tabs', role: 'tablist' });
   const selBar = el('div', { class: 'selbar', 'aria-live': 'polite' });
   const body = el('main', { class: 'content' });
-  const exportBtn = el('button', { class: 'btn', title: 'Download the sales-review pack as Excel, following the current selections' }, [el('span', { text: 'Excel report' })]);
+  const exportBtn = el('button', { class: 'btn btn-action', title: 'Download the sales-review pack as Excel, following the current selections' }, [el('span', { text: 'Excel report' })]);
   const asOf = el('small', { class: 'asof', text: 'Reading the latest month in the data…' });
   root.replaceChildren(
     el('header', { class: 'top' }, [
-      el('div', { class: 'brand' }, [el('span', { class: 'mark', 'aria-hidden': 'true', text: 'TD' }), el('div', {}, [el('b', { text: 'Trading Desk' }), asOf])]),
+      el('div', { class: 'brand' }, [
+        el('span', { class: 'go-mark', role: 'img', 'aria-label': 'Groupe Ouellet' }, [el('span', { class: 'go-letters', text: 'G' }), el('span', { class: 'go-o', 'aria-hidden': 'true' }), el('span', { class: 'go-bar', 'aria-hidden': 'true' }), el('span', { class: 'go-name', html: 'GROUPE<br>OUELLET' })]),
+        el('div', { class: 'app-name' }, [el('b', { text: 'Direction' }), asOf]),
+      ]),
       tabsNav,
       el('div', { class: 'tools' }, [exportBtn]),
     ]),

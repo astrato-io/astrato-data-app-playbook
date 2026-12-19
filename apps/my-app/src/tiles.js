@@ -10,7 +10,7 @@ import { compileVisualizationDefinition } from '@astrato-io/visualizations/defin
 import { applyOperations } from '@astrato-io/visualizations/operations';
 import { C } from './catalogue.js';
 
-const FONT = '"IBM Plex Sans", Roboto, "Segoe UI", system-ui, sans-serif';
+const FONT = '"Open Sans", Arial, sans-serif';
 const DATE_DIMS = new Set(['Order Month', 'Trailing 12 Months']);
 /** Measure display formats on charts: the layer's own pattern would print $40,000 on an axis. */
 const chartFormat = (tile) => (tile.pct ? { format: { formatType: 'percentage1Decimal' } } : tile.compact ? { format: { formatType: 'abbreviation1Decimal' } } : {});
@@ -53,8 +53,8 @@ export const definitionOf = (tile, fields) => {
       presentation: {
         body: { fontFamily: FONT, fontSize: tile.fontSize ?? 12, fontColor: C.ink, verticalAlign: 'middle' },
         header: { fontFamily: FONT, fontSize: 11, fontColor: C.grey, backgroundColor: '#FFFFFF', borderColor: C.line },
-        borders: { enabled: true, color: C.line, dividerColor: '#EFECE4', dividers: 'horizontal', radius: 0, strokeWidth: 1, lineStyle: 'line' },
-        highlight: { mode: 'row', backgroundColor: '#EEF4F1' },
+        borders: { enabled: true, color: C.line, dividerColor: '#F0F0F0', dividers: 'horizontal', radius: 0, strokeWidth: 1, lineStyle: 'line' },
+        highlight: { mode: 'row', backgroundColor: '#F7F7F7' },
         layout: { columnWidthBehavior: tile.widths ? 'static' : 'responsive', rowHeight: tile.rowHeight ?? 28 },
       },
     };

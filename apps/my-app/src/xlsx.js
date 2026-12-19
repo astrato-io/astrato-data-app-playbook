@@ -11,14 +11,14 @@
  * is a key of STYLES. `rows` may also carry `{ height, cells }`.
  */
 
-const RED = 'FF2F5D50'; // house accent (header fills, rules): Trading Desk bottle green
+const RED = 'FF3CB44B'; // house accent (header fills, rules): Groupe Ouellet green
 // Shown in every sheet footer. Set it to your own brand; it is written into XML, so escape & as &amp;.
-export const FOOTER_BRAND = 'Trading Desk';
+export const FOOTER_BRAND = 'GO – Direction';
 const AQUA = 'FF41B6E6';
-const INK = 'FF1B2430';
-const GREY = 'FF425563';
-const PALE = 'FFF6F4EF';
-const RULE = 'FFE2E2E2';
+const INK = 'FF000000';
+const GREY = 'FF757575';
+const PALE = 'FFF7F7F7';
+const RULE = 'FFDDDDDD';
 
 const FORMATS = {
   int: '#,##0',
@@ -72,8 +72,8 @@ for (const f of NUMERIC) {
   BASE[`${f}K`] = { fmt: f, font: { sz: 18, b: true, color: INK }, fill: PALE, align: { h: 'left' } };
 }
 BASE.textT = { font: { b: true }, fill: PALE, border: { top: INK, bottom: INK } };
-BASE.sub = { font: { b: true, color: INK }, fill: 'FFF5EFE4', border: { bottom: RULE } };
-for (const f of NUMERIC) BASE[`${f}S`] = { fmt: f, font: { b: true }, fill: 'FFF5EFE4', border: { bottom: RULE } };
+BASE.sub = { font: { b: true, color: INK }, fill: 'FFF0F0F0', border: { bottom: RULE } };
+for (const f of NUMERIC) BASE[`${f}S`] = { fmt: f, font: { b: true }, fill: 'FFF0F0F0', border: { bottom: RULE } };
 
 export const STYLES = Object.fromEntries(Object.keys(BASE).map((k, i) => [k, i]));
 

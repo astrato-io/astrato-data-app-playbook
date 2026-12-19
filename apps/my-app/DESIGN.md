@@ -1,4 +1,4 @@
-# Trading Desk: design
+# GO – Direction: design
 
 **Form:** a monthly briefing checked for the same handful of numbers every month: a headline
 and a row of KPI cards above a grid of charts, then two tabs that answer the next questions
@@ -24,14 +24,17 @@ costing sales**, now that year-on-year growth has stalled.
 
 Every figure on screen is a live query, so the headline follows the selections.
 
-## Look (five lines)
+## Look (Groupe Ouellet charte graphique, relevé 2026-12-18)
 
-- Light, warm paper page (`--page #F5F3EE`), white cards, bottle-green header band and accent
-  (`--accent #2F5D50`), copper second series (`--series-2 #C7853F`).
-- Ink `#1B2430`, muted `#6B7280`, hairlines `#E2DED4`; 10px radius, a soft shadow.
-- Good news `#1E7B4F`, bad news `#B3261E`; every KPI decides whether a rise is good.
-- IBM Plex Sans for text, Roboto for chart text (what the charts draw in).
-- Numbers short: $38k on axes, $37,637 in cards; dates as Jun 2023.
+- Black header band (`--go-black`) with a typeset GO wordmark (green dot in the O, then GROUPE / OUELLET),
+  menu tabs in white 12px bold capitals; white cards on a `--go-bg-100` page, `--go-border-light` hairlines.
+- One accent: `--go-green #3CB44B` (this-year series, active tab, the Excel action button, good news).
+  Red `#EA0029` is the brand's price colour only, so this app never uses it: bad news is **black with ▼**.
+- Chart series: green, black, `#757575`, `#BBBBBB`; delivery status Early green, On Time `#BBBBBB`,
+  Late black, Not Shipped `#DEDEDE`.
+- Open Sans only (400/600/700 from @fontsource; the charte also lists 200 and 900, unused), charts included.
+- Corners 5px on buttons, 3–4px elsewhere; no shadows. Titles 22.5px regular, card titles bold black,
+  subtitles `#696969`.
 
 ## Layout in words
 
