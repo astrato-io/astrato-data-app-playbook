@@ -1,0 +1,25 @@
+{
+  "name": "go-direction",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "compile-check": "node ../../kit/verify/compile-check.mjs tools/compile-adapter.mjs",
+    "questions": "node tools/questions.mjs > tools/questions-batch.json"
+  },
+  "devDependencies": {
+    "@astrato-io/cli": "^0.4.1",
+    "jsdom": "^31.0.1",
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "@astrato-io/app-runtime": "^0.10.0",
+    "@astrato-io/sdk": "^0.8.0",
+    "@astrato-io/visualizations": "^0.11.0",
+    "@fontsource/open-sans": "^5.3.1"
+  },
+  "description": "GO Direction: the monthly sales review on the Trading Company (1) semantic layer, in the Groupe Ouellet brand, as an Astrato App."
+}
