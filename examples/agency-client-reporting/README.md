@@ -133,7 +133,7 @@ If your layer lives on a different Astrato host than the CLI's default, pass `--
 
 `project/src/app-state.js` is a copy of the kit's `kit/verify/app-state.js`. Keep it in step with the kit: `app.js` calls `appState.exportProbe(...)`, and an older copy without that method stops the app at boot.
 
-Needs Node 24.18 or later. Web fonts load from a public font CDN at run time.
+Needs Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line. Web fonts load from a public font CDN at run time.
 
 ## Caveats
 

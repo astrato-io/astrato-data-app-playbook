@@ -113,7 +113,7 @@ node ../../../kit/verify/smoke.mjs "<that sign-in URL>"
 astrato build .
 ```
 
-Needs Node 24.18 or later. Writes use the layer id the runtime reports, so no second id needs
+Needs Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line. Writes use the layer id the runtime reports, so no second id needs
 setting; they need a runtime and layer that accept writeback, otherwise every change stays in the
 browser and is labelled as such.
 

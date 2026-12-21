@@ -119,7 +119,7 @@ node ../../../kit/verify/smoke.mjs "<that sign-in URL>" --widths 1440,1280,1024
 astrato build .
 ```
 
-Needs Node 24.18 or later. Add `?uni=<University (Short)>` to open on another university.
+Needs Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line. Add `?uni=<University (Short)>` to open on another university.
 [docs/brief.md](project/docs/brief.md) and [docs/data-brief.md](project/docs/data-brief.md) are the
 agent's own brief and data brief from the build.
 

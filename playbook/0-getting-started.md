@@ -15,7 +15,7 @@ Commands and package names change. The Astrato docs are the source of truth:
   A draft exposes nothing to query. If the data has no layer yet, [build one](build-the-layer.md)
   first through Astrato.
 - Nothing in this playbook asks you to create data. Build on what is in the warehouse.
-- Node.js 24.18 or later, below 25.
+- Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line. On Node.js 22, use Astrato CLI 0.6.1 or later.
 - A coding agent that supports skills and MCP (Claude Code, Codex).
 - Chrome, for the [verification kit](../kit/README.md).
 

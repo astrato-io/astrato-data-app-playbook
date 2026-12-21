@@ -92,7 +92,7 @@ node ../../../kit/verify/smoke.mjs "<that sign-in URL>" --scroll-ok
 astrato build .
 ```
 
-Needs Node 24.18 or later. Right-click any object for "View data…"
+Needs Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line. Right-click any object for "View data…"
 (the same governed query as a table), "Reset all filters" or "Reload object".
 
 ## Caveats

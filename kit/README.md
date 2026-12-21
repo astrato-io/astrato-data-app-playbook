@@ -16,7 +16,7 @@ meant to be copied unchanged. Each was verified on the versions noted in its hea
 | [verify/fixture/](verify/fixture/index.html) | A stand-in page for trying the smoke test; `?fail=1` breaks it in every way the test checks. Serve the repository's `kit/` folder, so it can load `ui/` |
 
 These implement [playbook step 5](../playbook/5-verify.md) and [step 6](../playbook/6-release.md).
-They need Node 24.18 or later (the same as the Astrato CLI) and Chrome. Only the compile check
+They need Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line (the same as the Astrato CLI), and Chrome. Only the compile check
 needs a package (`jsdom`).
 
 ### 0. Compile check, before any browser

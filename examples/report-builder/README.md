@@ -152,7 +152,7 @@ node ../../../kit/verify/smoke.mjs "<that sign-in URL>"
 astrato build .
 ```
 
-Needs Node 24.18 or later. Roboto is bundled from npm; nothing loads from a CDN.
+Needs Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line. Roboto is bundled from npm; nothing loads from a CDN.
 
 ## Caveats
 
