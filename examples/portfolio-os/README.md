@@ -87,7 +87,7 @@ node ../../../kit/verify/smoke.mjs "<that sign-in URL>"
 astrato build .
 ```
 
-Needs Node 24.18 or later.
+Needs Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line.
 
 Point `astrato.json` → `semanticLayerId` at your copy of the layer; `app.writeback` writes to the same layer (`app.dataBinding.semanticLayerId`). Writes need a runtime and layer that accept writeback. Otherwise every workflow change stays in the browser and is labelled as such.
 

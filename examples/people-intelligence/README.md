@@ -190,7 +190,7 @@ node ../../../kit/verify/smoke.mjs "<that sign-in URL>" --widths 1440,1280,1024 
 astrato build .
 ```
 
-Needs Node 24.18 or later. Web fonts load from a public font CDN and basemap tiles from a public
+Needs Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line. Web fonts load from a public font CDN and basemap tiles from a public
 tile service at run time. The persona choice is remembered in `localStorage`.
 
 ## Caveats

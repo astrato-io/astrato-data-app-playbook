@@ -75,7 +75,7 @@ node ../../../kit/verify/smoke.mjs "<that sign-in URL>"
 astrato build .
 ```
 
-Needs Node 24.18 or later.
+Needs Node.js 22.15 or later in the 22 line, or 24.18 or later in the 24 line.
 
 ## Caveats
 
