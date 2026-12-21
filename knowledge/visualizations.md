@@ -132,6 +132,14 @@ Node. Expose them on `window` in dev.
 - **Verified on:** visualizations 0.9.0, 2026-11-18 (a test run; found by the compile check).
 - **See also:** [A date axis shows 13-digit numbers](#a-date-axis-shows-13-digit-numbers-epoch-milliseconds).
 
+## A month format is refused on a text month field
+
+- **Symptom:** the published app logs rejected operations such as `setDimensionTemporalGrouping` and `setDimensionFormatType` with *"Formatter type date is not allowed for this data item"* on a month axis. The chart still draws, but a signed-out check that watches for rejected operations fails.
+- **Cause:** the month dimension is a text label (for example "Dec 25"), not a date, so it accepts no date level or date format.
+- **Fix:** do not send a date level or format for a text dimension. Keep the text label and order it in the layer. Check every chart’s rejected operations on the published app, not only on `astrato dev`.
+- **Verified on:** visualizations 0.12, 2026-12 (found by the signed-out check on the published app).
+- **See also:** [A date format is refused on a week-level dimension](#a-date-format-is-refused-on-a-week-level-dimension).
+
 ## Weekday or month names in calendar order
 
 - **Symptom:** Mon–Sun or Jan–Dec come out alphabetically.

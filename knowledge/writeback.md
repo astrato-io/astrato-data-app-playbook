@@ -122,3 +122,10 @@ timestamp and date columns (2026-11).
 - **Fix:** handle the form's `submit` event (`ev.submitter` tells which button); never use
   `prompt()` or `alert()` (an `alert` froze a tab).
 - **Verified on:** 2026-11.
+
+## A public demo must not write to the warehouse
+
+- **Symptom:** a gallery or other public app lets any visitor draft, approve or delete records in your warehouse tables.
+- **Cause:** a layer with Data Actions, or an app that calls `app.writeback` or `runDataAction`, gives every viewer a write path, public ones included.
+- **Fix:** keep the workflow in the visitor’s browser only (`localStorage`). Delete the Data Actions from the layer and publish it, and leave no `app.writeback` or `runDataAction` call in the app. Keep any views the app uses only to carry native tables. Say "Saved in this browser only" in the save line, the About page and exports. Role guards (maker–checker, refused self-approval) and the audit trail work the same on the browser copy. Verify in the network log that drafting a record sends only read queries.
+- **Verified on:** app-runtime 0.10, visualizations 0.12, CLI 0.5.0, 2026-12.
